@@ -59,6 +59,12 @@ test.describe('reading view, discovery, permalinks, trails and pins', () => {
     await page.locator('header.top .tr-btn').click();
     await expect(page).toHaveURL(/\?trail=turning-points$/);
     await expect(page.locator('#pickbar')).toBeVisible();
+    await expect(page.locator('#pickbar .pb-k')).toHaveText('산책로 1/3');
+    const [prevBox, nextBox] = await Promise.all([
+      page.locator('#pickbar .pb-prev').boundingBox(),
+      page.locator('#pickbar .pb-next').boundingBox(),
+    ]);
+    expect(nextBox!.x - (prevBox!.x + prevBox!.width)).toBeLessThanOrEqual(8);
 
     // Open the first chronological chip (ChatGPT launch) and step forward to #2 (GPT-4)
     await page.locator('#pickbar [data-bundle="trail-turning-points"] .pb-chip').first().click();

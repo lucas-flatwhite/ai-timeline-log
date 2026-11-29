@@ -44,7 +44,7 @@ export function initPickbar(): void {
     k.textContent = p.kind === 'era' ? d.era!.replace('{i}', String(at + 1)).replace('{n}', String(eras.length))
       : p.kind === 'edition' ? (d.editionK ?? '판')
       : p.kind === 'recent' ? (d.recent ?? '최근')
-      : p.kind === 'trail' ? (d.trail ?? '산책로')
+      : p.kind === 'trail' ? `${d.trail ?? '산책로'} ${tIdx + 1}/${trailSeq.length}`
       : p.kind === 'pins' ? (d.pins ?? '갈피')
       : p.kind === 'topic' ? d.topic!
       : p.kind === 'actor' ? (d.actor ?? '주체')

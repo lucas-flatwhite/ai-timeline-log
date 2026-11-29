@@ -15,8 +15,8 @@ const trailSeq = view.trails.map(tr => tr.id);
   data-boxes={p.boxes} data-box1={p.box1} data-none={p.none}>
   <div class="pb-row">
     <button class="pb-prev" type="button" aria-label={view.ui.eraPrev}>‹</button>
-    <p class="pb-t" aria-live="polite"><b class="pb-k"></b><span class="pb-name"></span><span class="pb-n"></span></p>
     <button class="pb-next" type="button" aria-label={view.ui.eraNext}>›</button>
+    <p class="pb-t" aria-live="polite"><b class="pb-k"></b><span class="pb-name"></span><span class="pb-n"></span></p>
     {/* 휴대폰에서 접힌 시기 글을 다시 펴는 단추(넓은 화면에서는 숨긴다) */}
     <button class="pb-more" type="button" aria-expanded="true" aria-controls="pb-body" aria-label={view.ui.eraText}>▾</button>
     <button class="pb-x" type="button" aria-label={p.clear}>×</button>

@@ -38,7 +38,8 @@ html.js[data-view="read"] #wall{display:none}
 /* 강조 띠: 위 막대 바로 아래에 붙어 있다. 시기를 고르면 그 시기 글과 앞뒤 시기 단추까지 */
 .pickbar{position:sticky;top:40px;z-index:9;padding:8px 0 10px;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));background:var(--paper);border-bottom:2px solid var(--ink)}
 .pickbar[hidden]{display:none}
-.pb-row{display:flex;align-items:center;gap:8px}
+.pb-row{display:flex;align-items:center;gap:8px;max-width:1080px;margin:0 auto}
+.pb-prev+.pb-next{margin-left:-4px}
 .pb-t{flex:1;min-width:0;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .pb-k{font:500 11.5px/1.4 var(--mono);letter-spacing:.04em;background:var(--ink);color:var(--paper);padding:1px 6px}
 .pb-name{font:600 15px/1.3 var(--body)}
@@ -47,7 +48,8 @@ html.js[data-view="read"] #wall{display:none}
 .pickbar button[hidden]{display:none}
 .pickbar button:disabled{color:var(--ghost);border-color:var(--ghost);cursor:default}
 .pickbar button:not(:disabled):hover,.pickbar button:focus-visible{background:var(--ink);color:var(--paper);outline:none}
-.pb-body{margin:6px 0 0;max-width:72ch;font-size:13.5px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.pb-body{max-width:1080px;margin:6px auto 0;font-size:13.5px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.pb-era,.pb-summary{max-width:72ch}
 .pickbar:not(.era):not(.edition):not(.recent):not(.trail):not(.pins) .pb-body{display:none}
 .pb-body [hidden]{display:none!important}
 .pb-summary{margin:0 0 6px}
