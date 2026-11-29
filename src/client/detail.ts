@@ -1,5 +1,5 @@
 import { boxSpec, carveTile, readPics } from './tiles.ts';
-import { currentPick, pickedSeq } from './pick.ts';
+import { currentPick, pickedSeq, scrollToPicked, setPick } from './pick.ts';
 
 /* 상세 창. 글은 #details의 article을 복제해 쓴다(문구는 모두 빌드 때 마크업에 들어 있다).
    주소: 장면 id, 사건 주소(li id), year-YYYY, 장면 별칭. 열면 주소를 바꾸고 닫으면 지운다(방문 기록은 쌓지 않는다) */
@@ -111,7 +111,25 @@ export function initDetail(): void {
     if (b && show(b.dataset.addr!)) e.preventDefault();
   });
   const itemOf = (e: Event) => (e.target as Element).closest<HTMLElement>('ol.items > li')?.dataset.addr;
-  body.addEventListener('click', e => { const a = itemOf(e); if (a) show(a); });
+  body.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const tp = (e.target as Element).closest<HTMLAnchorElement>('.dtopics a[data-topic]');
+    if (tp) {
+      e.preventDefault();
+      dlg.close();
+      setPick({ kind: 'topic', id: tp.dataset.topic! });
+      scrollToPicked();
+      return;
+    }
+    const rel = (e.target as Element).closest<HTMLAnchorElement>('.drel-a[data-scene]');
+    if (rel) {
+      e.preventDefault();
+      if (show(rel.dataset.scene!)) dlg.scrollTop = 0;
+      return;
+    }
+    const a = itemOf(e);
+    if (a) show(a);
+  });
   body.addEventListener('keydown', e => {
     const a = itemOf(e);
     if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(a); }

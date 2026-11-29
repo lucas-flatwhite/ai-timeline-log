@@ -24,8 +24,17 @@ const u = view.ui;
         <li><button type="button" data-topic="">{u.topicAll}</button></li>
         {view.topics.map(t => <li><button type="button" data-topic={t.id} data-name={t.name}><span class="tp-t">{t.name}</span><span class="tp-s">{t.count}</span></button></li>)}
       </ul>
+      {view.actors.length > 0 && (
+        <>
+          <h3 class="tp-h">{u.actors}</h3>
+          <ul>
+            {view.actors.map(a => <li><button type="button" data-actor={a.id} data-name={a.name}><span class="tp-t">{a.name}</span><span class="tp-s">{a.count}</span></button></li>)}
+          </ul>
+        </>
+      )}
     </div>
   </div>
+  <button class="vm-btn" type="button" aria-pressed="false" data-read={u.viewRead} data-wall={u.viewWall}>{u.viewRead}</button>
   <a class="gh" href={view.repo.href} target="_blank" rel="noopener" aria-label={view.repo.label} title={view.repo.label}><GithubIcon /></a>
   <LangSwitch view={view} />
   <a class="report" href={view.report.href} target="_blank" rel="noopener" data-report aria-haspopup="dialog">{view.report.label}</a>

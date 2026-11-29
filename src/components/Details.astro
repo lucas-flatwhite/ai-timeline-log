@@ -1,31 +1,80 @@
 ---
-import type { PageView, SourceView } from '../lib/view.ts';
+import type { PageView, SceneDetail, SourceView, YearDetail } from '../lib/view.ts';
 const { view } = Astro.props as { view: PageView };
 const label = view.dialog.sources;
 const same = (a: SourceView[], b: SourceView[]) => a.length === b.length && a.every((x, i) => x.url === b[i].url);
+
+/* 연도 순서(최신 연도부터)대로 그 해의 요약(있으면)과 장면들을 차례로 놓는다 */
+const yearByNum = new Map<string, YearDetail>(view.years.map(y => [y.year, y]));
+const groups: { year: string; summary?: YearDetail; scenes: SceneDetail[] }[] = [];
+for (const s of view.scenes) {
+  let g = groups.at(-1);
+  if (!g || g.year !== s.year) {
+    g = { year: s.year, summary: yearByNum.get(s.year), scenes: [] };
+    groups.push(g);
+  }
+  g.scenes.push(s);
+}
 ---
 <section id="details" aria-label={view.aria.details}>
-  {view.scenes.map(s => (
-    <article class="detail" id={s.id} data-addr={s.id} data-aliases={s.aliases.join(' ')} data-fix={s.fix}>
-      <p class="meta">{s.meta}</p>
-      <h2>{s.title}</h2>
-      <p class="lede">{s.lede}</p>
-      <ol class="items">{s.items.map(it => (
-        <li id={it.addr} data-addr={it.addr} data-meta={it.meta} data-fix={it.fix}><span class="date">{it.date}</span><span class="text">{it.text}</span></li>
-      ))}</ol>
-      {s.corrections.map(x => <p class="corr">{x}</p>)}
-      {s.sources.length > 0 && <p class="src" data-label={label}>{s.sources.map(x => <a href={x.url} target="_blank" rel="noopener">{x.title}</a>)}</p>}
-      {/* 사건 출처는 장면 출처와 다를 때만 둔다. 없으면 상세 창이 장면 출처를 보인다 */}
-      {s.items.filter(it => it.sources.length > 0 && !same(it.sources, s.sources)).map(it => (
-        <p class="src" data-for={it.addr} data-label={`${label} · ${it.date}`}>{it.sources.map(x => <a href={x.url} target="_blank" rel="noopener">{x.title}</a>)}</p>
+  {groups.map(g => (
+    <>
+      {g.summary && (
+        <article class="detail year" id={g.summary.addr} data-addr={g.summary.addr} data-year={g.summary.year}>
+          <h2><span class="y">{g.summary.year}</span> {g.summary.title}</h2>
+          <p>{g.summary.body}</p>
+        </article>
+      )}
+      {g.scenes.map(s => (
+        <article
+          class="detail"
+          id={s.id}
+          data-addr={s.id}
+          data-year={s.year}
+          data-aliases={s.aliases.join(' ')}
+          data-fix={s.fix}
+          data-topics={s.topics.length ? s.topics.map(t => t.id).join(' ') : undefined}
+          data-added={s.added}
+          data-recent={s.recent ? '1' : undefined}
+          data-edition={s.edition !== undefined ? String(s.edition) : undefined}
+        >
+          <div class="dhead">
+            <p class="meta">{s.meta}</p>
+            <span class="dglyph" aria-hidden="true">{s.glyph}</span>
+          </div>
+          <h2>{s.title}</h2>
+          {s.topics.length > 0 && (
+            <p class="dtopics">
+              {s.topics.map(tp => <a href={`?topic=${tp.id}`} data-topic={tp.id}>{tp.name}</a>)}
+            </p>
+          )}
+          <p class="lede">{s.lede}</p>
+          <ol class="items">{s.items.map(it => (
+            <li id={it.addr} data-addr={it.addr} data-meta={it.meta} data-fix={it.fix}><span class="date">{it.date}</span><span class="text">{it.text}</span></li>
+          ))}</ol>
+          {s.corrections.map(x => <p class="corr">{x}</p>)}
+          {s.sources.length > 0 && <p class="src" data-label={label}>{s.sources.map(x => <a href={x.url} target="_blank" rel="noopener">{x.title}</a>)}</p>}
+          {/* 사건 출처는 장면 출처와 다를 때만 둔다. 없으면 상세 창이 장면 출처를 보인다 */}
+          {s.items.filter(it => it.sources.length > 0 && !same(it.sources, s.sources)).map(it => (
+            <p class="src" data-for={it.addr} data-label={`${label} · ${it.date}`}>{it.sources.map(x => <a href={x.url} target="_blank" rel="noopener">{x.title}</a>)}</p>
+          ))}
+          {s.related.length > 0 && (
+            <div class="drel" data-label={view.ui.related}>
+              {s.related.map(r => (
+                <a href={`#${r.id}`} class="drel-a" data-scene={r.id}>
+                  <span class="drel-k">{r.relLabel}</span>
+                  <span class="drel-t">{r.title}</span>
+                  <span class="drel-d">{r.date}</span>
+                </a>
+              ))}
+            </div>
+          )}
+          <p class="dfoot">
+            <a href={`#${s.id}`} class="dopen" data-open={s.id}>{view.ui.openScene}</a>
+          </p>
+        </article>
       ))}
-    </article>
-  ))}
-  {view.years.map(y => (
-    <article class="detail year" id={y.addr} data-addr={y.addr}>
-      <h2><span class="y">{y.year}</span> {y.title}</h2>
-      <p>{y.body}</p>
-    </article>
+    </>
   ))}
 </section>
 <script type="application/json" id="pics" is:inline set:html={JSON.stringify(view.pics).replace(/</g, '\\u003c')}></script>

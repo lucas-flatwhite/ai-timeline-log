@@ -29,7 +29,18 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
 
     <h2 class="sub">{o.ledgerTitle}</h2>
     <p class="note">{o.ledgerNote}</p>
-    <div class="ledger" id="ledger">{o.ledger.map(l => <div class="lab"><h3>{l.lab}</h3><ol>{l.models.map(m => <li>{m.name}<time>{m.date}</time></li>)}</ol></div>)}</div>
+    <div class="ledger" id="ledger">{o.ledger.map(l => {
+      const lHref = view.ledgerLinks.labHref[l.lab];
+      return (
+        <div class="lab">
+          <h3>{lHref ? <a class="lab-go" href={lHref} data-ledger>{l.lab}</a> : l.lab}</h3>
+          <ol>{l.models.map(m => {
+            const mHref = view.ledgerLinks.modelHref[`${l.lab}::${m.name}`];
+            return <li>{mHref ? <a class="mdl-go" href={mHref} data-ledger>{m.name}</a> : m.name}<time>{m.date}</time></li>;
+          })}</ol>
+        </div>
+      );
+    })}</div>
 
     {/* 포스터와 데이터: 포스터(파일은 GitHub Releases, 미리보기만 사이트), AI에게 건네기, 피드 */}
     <section class="take" id="take" aria-labelledby="takeH">

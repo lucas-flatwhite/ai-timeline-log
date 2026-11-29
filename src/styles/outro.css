@@ -18,6 +18,9 @@ html:not(.js) .arcs .arc-go{display:none}
 .lab:last-child{border-bottom:1px solid var(--ink)}
 @media (min-width:760px){.lab{grid-template-columns:9.5rem 1fr;gap:24px;align-items:baseline}}
 .lab h3{margin:0;font:400 17px/1.3 var(--display)}
+.lab-go,.mdl-go{color:inherit;text-decoration:none}
+.lab-go:hover,.mdl-go:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+html:not(.js) .lab-go{pointer-events:none}
 .lab ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;row-gap:4px;font-size:14.5px;line-height:1.5;min-width:0}
 .lab li{white-space:nowrap}
 .lab li+li::before{content:"→";margin:0 8px;color:var(--ink-2)}

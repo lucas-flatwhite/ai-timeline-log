@@ -7,7 +7,7 @@ const p = view.ui.pick;
 const seq = [...view.editions.map(e => `edition-${e.n}`), 'recent'];
 ---
 <div class="pickbar" id="pickbar" hidden
-  data-era={p.era} data-topic={p.topic} data-find={p.find} data-new={p.new} data-recent={view.ui.recentShow}
+  data-era={p.era} data-topic={p.topic} data-actor={p.actor} data-trail={p.trail} data-pins={p.pins} data-find={p.find} data-new={p.new} data-recent={view.ui.recentShow}
   data-edition-k={view.lang === 'ko' ? '판' : 'Edition'}
   data-seq={JSON.stringify(seq)}
   data-boxes={p.boxes} data-box1={p.box1} data-none={p.none}>

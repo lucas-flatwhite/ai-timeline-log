@@ -3,6 +3,7 @@ import Page from '../layouts/Page.astro';
 import TopBar from '../components/TopBar.astro';
 import PickBar from '../components/PickBar.astro';
 import Wall from '../components/Wall.astro';
+import Scrubber from '../components/Scrubber.astro';
 import Details from '../components/Details.astro';
 import DetailDialog from '../components/DetailDialog.astro';
 import ReportDialog from '../components/ReportDialog.astro';
@@ -16,6 +17,7 @@ const view = buildView(loadContent(), 'en');
 <TopBar view={view} />
 <PickBar view={view} />
 <Wall view={view} />
+<Scrubber view={view} />
 <Details view={view} />
 <Outro view={view} />
 <DetailDialog view={view} />

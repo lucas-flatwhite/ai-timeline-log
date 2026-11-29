@@ -10,6 +10,8 @@ import { initVisits } from './visits.ts';
 import { initReport } from './report.ts';
 import { initGuide } from './guide.ts';
 import { initCopy } from './copy.ts';
+import { initViewMode } from './viewmode.ts';
+import { initScrub } from './scrub.ts';
 
 /* 단계마다 오류를 따로 받는다. 어느 단계가 실패해도 다음 단계는 돌고, 끝에는 반드시 data-ready="1"이 된다 */
 async function step(f: () => unknown): Promise<void> {
@@ -21,6 +23,8 @@ try {
   await step(initReport);
   /* 0. 포스터와 데이터 칸의 복사 버튼. 판과 상관없으니 바로 붙인다 */
   await step(initCopy);
+  /* 0. 벽 ↔ 글 읽기 보기 전환(?view=read). 읽기 모드로 들어왔으면 판을 먼저 그리지 않고 글을 바로 보인다 */
+  await step(initViewMode);
   /* 1. 일수를 보는 날로 다시 채운다(표지 판이 data-glyph를 읽기 전) */
   await step(applyLiveDays);
   /* 2. 판 글꼴만 기다린다(대체 서체는 빼고). 오지 않으면 3.5초 뒤 대체 서체로라도 새긴다 */
@@ -43,8 +47,9 @@ try {
   await step(initFind);
   /* 6. 상세 창. 주소로 들어왔으면 글꼴이 준비된 지금 연다 */
   await step(initDetail);
-  /* 7. 맺음의 쓰는 법. 상세 창과 찾기 창이 붙은 뒤에 눌러야 그 창을 연다 */
+  /* 7. 맺음의 쓰는 법과 연도 눈금자·계보 연결 */
   await step(initGuide);
+  await step(initScrub);
 } finally {
   root.dataset.ready = '1';
 }

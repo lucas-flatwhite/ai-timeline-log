@@ -31,7 +31,7 @@ try {
       const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
       // 표지와 위 막대를 치우고 격자를 화면 맨 위에 붙인다
       const s = document.createElement('style');
-      s.textContent = '.top,.cover{display:none!important}.wall{padding-top:0!important}';
+      s.textContent = '.top,.cover,.pickbar,.since,.scrub{display:none!important}.wall{padding-top:0!important}';
       document.head.append(s);
       // 치운 자리로 올라온 상자가 모두 새겨질 때까지 기다린다
       const wall = $('.wall'), top = wall.getBoundingClientRect().top + scrollY;

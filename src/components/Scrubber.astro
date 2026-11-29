@@ -1,0 +1,17 @@
+---
+import type { PageView } from '../lib/view.ts';
+const { view } = Astro.props as { view: PageView };
+const max = Math.max(1, ...view.yearCounts.map(y => y.count));
+---
+<nav class="scrub" aria-label={view.ui.scrubLabel}>
+  <ol>
+    {view.yearCounts.map(y => (
+      <li>
+        <a href={`#${y.addr}`} data-scrub-year={y.year} title={`${y.year} (${y.count})`}>
+          <span class="sc-y">{y.year}</span>
+          <span class="sc-bar" style={`--w:${Math.max(18, Math.round((y.count / max) * 100))}%`} aria-hidden="true"></span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

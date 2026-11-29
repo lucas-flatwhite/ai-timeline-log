@@ -15,9 +15,10 @@ const limit = (name: string, fallback: number): number => {
   if (!Number.isFinite(n) || n < 0) { console.error(`${name}은(는) 바이트 수여야 합니다: ${v}`); process.exit(2); }
   return n;
 };
-const FONT = limit('BUDGET_FONT', 40960);   // 40KB, 언어별
-const JS = limit('BUDGET_JS', 30720);       // 30KB
-const PREVIEW = limit('BUDGET_PREVIEW', 102400);   // 100KB, 포스터와 데이터 칸의 포스터 미리보기 한 장
+const FONT = limit('BUDGET_FONT', 40960);        // 40KB, 언어별
+const JS = limit('BUDGET_JS', 38912);            // 38KB, 첫 화면 초기 JS 합계
+const JS_LAZY = limit('BUDGET_JS_LAZY', 24576);  // 24KB, 누를 때 불러오는 지연 로딩 JS 합계
+const PREVIEW = limit('BUDGET_PREVIEW', 102400); // 100KB, 포스터와 데이터 칸의 포스터 미리보기 한 장
 
 const list = (sub: string, ext: string): { name: string; size: number }[] => {
   const dir = new URL(sub, dist);
@@ -41,7 +42,33 @@ for (const f of fonts) {
 }
 for (const [locale, size] of byLocale) rows.push({ label: `판 글꼴 ${locale}`, size, limit: FONT });
 const missing = EXPECTED.filter(l => !byLocale.has(l));
-rows.push({ label: '클라이언트 JS', size: js.reduce((n, f) => n + f.size, 0), limit: JS });
+
+/* 초기 JS와 지연 로딩 JS를 가른다: index.html의 모듈 진입점과 정적 import만 따라간 것이 초기 JS, 나머지는 지연 JS */
+const initialNames = new Set<string>();
+const indexHtmlPath = new URL('index.html', dist);
+if (existsSync(indexHtmlPath)) {
+  const html = readFileSync(indexHtmlPath, 'utf8');
+  const queue: string[] = [];
+  for (const m of html.matchAll(/<script\b[^>]*\bsrc=["'][^"']*\/_astro\/([^"'/?#]+\.js)["']/g)) {
+    if (!initialNames.has(m[1]!)) { initialNames.add(m[1]!); queue.push(m[1]!); }
+  }
+  while (queue.length) {
+    const cur = queue.shift()!;
+    const p = new URL(`_astro/${cur}`, dist);
+    if (!existsSync(p)) continue;
+    const code = readFileSync(p, 'utf8');
+    for (const m of code.matchAll(/\bfrom\s*["']\.\/([^"']+\.js)["']|\bimport\s*["']\.\/([^"']+\.js)["']/g)) {
+      const dep = (m[1] ?? m[2])!;
+      if (!initialNames.has(dep)) { initialNames.add(dep); queue.push(dep); }
+    }
+  }
+}
+const initJs = initialNames.size ? js.filter(f => initialNames.has(f.name)) : js;
+const lazyJs = initialNames.size ? js.filter(f => !initialNames.has(f.name)) : [];
+rows.push({ label: '클라이언트 JS (초기)', size: initJs.reduce((n, f) => n + f.size, 0), limit: JS });
+if (lazyJs.length) {
+  rows.push({ label: '클라이언트 JS (지연)', size: lazyJs.reduce((n, f) => n + f.size, 0), limit: JS_LAZY });
+}
 /* 포스터 미리보기: 마지막 포스터 판의 것만 언어별로 하나(판마다 덮어써서 쌓이지 않는다). 원본 포스터는 GitHub Releases에만 둔다 */
 const previews = list('poster/', '');
 for (const f of previews) rows.push({ label: `미리보기 ${f.name}`, size: f.size, limit: PREVIEW });

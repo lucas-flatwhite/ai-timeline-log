@@ -32,6 +32,7 @@ export const sceneSchema = z.object({
   updated: dayDate.optional(),
   aliases: z.array(z.string()).default([]),
   topics: z.array(z.string()).default([]),
+  related: z.array(z.string()).default([]),
   print: z.object({
     pattern: z.enum(['h', 'd', 'w', 'c']),
     angle: z.number().optional(),
