@@ -10,6 +10,7 @@ export function initDetail(): void {
   const $ = <T extends Element>(s: string) => dlg.querySelector<T>(s)!;
   const cv = $<HTMLCanvasElement>('.dcv'), body = $<HTMLElement>('.dbody'), src = $<HTMLElement>('.dsrc');
   const fix = $<HTMLAnchorElement>('a.fix'), prev = $<HTMLButtonElement>('.prev'), next = $<HTMLButtonElement>('.next'), pos = $<HTMLElement>('.pos');
+  const dtools = dlg.querySelector<HTMLElement>('.dtools');
   const pics = readPics(), langs = [...document.querySelectorAll<HTMLAnchorElement>('nav.lang a')];
   const boxOf = new Map([...wall.querySelectorAll<HTMLElement>('a.box')].map(b => [b.dataset.addr!, b]));
   /* 앞뒤 순서는 격자의 DOM 순서(최신이 앞, 연도 판 제외). 앞(이전 인덱스)이 다음 사건, 뒤가 이전(과거) 사건.
@@ -81,8 +82,15 @@ export function initDetail(): void {
     src.replaceChildren(...(from ? [...from.children].map(x => x.cloneNode(true)) : []));
     const label = li && !own ? src.dataset.borrowed : from?.dataset.label;
     if (label) src.dataset.label = label;
-    /* 정정 링크·앞뒤: 연도 판에는 없다 */
+    /* 정정 링크·공유 도구·앞뒤: 연도 판에는 없다 */
     fix.hidden = year;
+    if (dtools) {
+      dtools.hidden = year;
+      dtools.querySelectorAll<HTMLButtonElement>('button[data-share]').forEach(b => {
+        delete b.dataset.state;
+        if (b.dataset.label) b.textContent = b.dataset.label;
+      });
+    }
     if (!year) fix.href = (li ?? article).dataset.fix!;
     const order = orderFor(at), i = year ? -1 : order.indexOf(at);
     prev.disabled = i < 0 || i >= order.length - 1;
@@ -96,6 +104,7 @@ export function initDetail(): void {
     cur = at;
     setUrl('#' + at);
     syncLang('#' + at);
+    document.dispatchEvent(new CustomEvent('detail-open', { detail: at }));
     if (!dlg!.open) { opener = back === undefined ? box : back ?? undefined; dlg!.showModal(); }
     return true;
   }
@@ -137,6 +146,24 @@ export function initDetail(): void {
   prev.addEventListener('click', () => step(1));
   next.addEventListener('click', () => step(-1));
   $<HTMLButtonElement>('.x').addEventListener('click', () => dlg.close());
+
+  /* 공유 도구: 링크 복사, 인용 복사, 판화 카드(PNG) 지연 합성 저장 */
+  const flashBtn = (btn: HTMLButtonElement) => {
+    btn.dataset.state = 'done';
+    if (btn.dataset.ok) btn.textContent = btn.dataset.ok;
+    window.setTimeout(() => {
+      delete btn.dataset.state;
+      if (btn.dataset.label) btn.textContent = btn.dataset.label;
+    }, 1500);
+  };
+  dtools?.addEventListener('click', async e => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-share]');
+    if (!btn || !cur) return;
+    try {
+      const { runDetailShare } = await import('./share-card.ts');
+      if (await runDetailShare(btn.dataset.share!, cur, dlg, body, src, boxOf)) flashBtn(btn);
+    } catch { /* 무시 */ }
+  });
   /* ← 과거, → 최신. 끝에서 버튼이 꺼지면 초점이 창 밖으로 빠질 수 있어 문서에서 듣는다 */
   document.addEventListener('keydown', e => {
     if (!dlg.open || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;

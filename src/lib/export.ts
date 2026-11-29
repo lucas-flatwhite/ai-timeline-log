@@ -19,6 +19,12 @@ const pagePath = (locale: Locale) => ORIGIN + localePath(locale);
 export function sceneUrl(locale: Locale, id: string): string {
   return `${pagePath(locale)}#${id}`;
 }
+export function sceneShareUrl(locale: Locale, id: string): string {
+  return `${pagePath(locale)}s/${id}/`;
+}
+export function sceneOgUrl(locale: Locale, id: string): string {
+  return `${ORIGIN}og/s/${locale}/${id}.png`;
+}
 export function posterUrl(repo: string, n: number, locale: Locale, ext: 'pdf' | 'png'): string {
   return `${repo}/releases/download/edition-${n}/poster-${locale}.${ext}`;
 }

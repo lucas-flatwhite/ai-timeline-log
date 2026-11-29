@@ -107,6 +107,10 @@ export interface PageView {
     pick: { era: string; topic: string; actor: string; trail: string; pins: string; find: string; new: string; clear: string; boxes: string; box1: string; none: string };
   };
   dialog: { prev: string; next: string; close: string; fix: string; sources: string; sceneSources: string };
+  share: {
+    copyLink: string; copyCite: string; saveCard: string; copied: string; saved: string;
+    pin: string; pinned: string;
+  };
   /** 격자(main)와 상세 글 묶음(section)의 이름 */
   aria: { wall: string; details: string };
   langNav: string; langs: LangView[];
@@ -409,6 +413,10 @@ export function buildView(c: Content, locale: Locale, today: string = todayISO()
       },
     },
     dialog: { prev: t.prev, next: t.next, close: t.close, fix: t.fix, sources: t.sources, sceneSources: t.sceneSources },
+    share: {
+      copyLink: t.copyLink, copyCite: t.copyCite, saveCard: t.saveCard, copied: t.shareCopied, saved: t.cardSaved,
+      pin: t.pin, pinned: t.pinned,
+    },
     aria: { wall: t.wall, details: t.details },
     langNav: t.langNav,
     langs: locales.map(l => (ui[l.code]

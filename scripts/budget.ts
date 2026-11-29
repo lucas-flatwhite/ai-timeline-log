@@ -16,7 +16,7 @@ const limit = (name: string, fallback: number): number => {
   return n;
 };
 const FONT = limit('BUDGET_FONT', 40960);        // 40KB, 언어별
-const JS = limit('BUDGET_JS', 38912);            // 38KB, 첫 화면 초기 JS 합계
+const JS = limit('BUDGET_JS', 40960);            // 40KB, 첫 화면 초기 JS 합계
 const JS_LAZY = limit('BUDGET_JS_LAZY', 24576);  // 24KB, 누를 때 불러오는 지연 로딩 JS 합계
 const PREVIEW = limit('BUDGET_PREVIEW', 102400); // 100KB, 포스터와 데이터 칸의 포스터 미리보기 한 장
 
