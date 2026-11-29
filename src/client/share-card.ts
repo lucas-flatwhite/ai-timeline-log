@@ -133,10 +133,25 @@ export async function saveShareCard(p: CardPayload): Promise<boolean> {
 
   const blob = await new Promise<Blob | null>(resolve => cv.toBlob(resolve, 'image/png'));
   if (!blob) return false;
+  const fileName = `${p.addr.replace(/~/g, '-')}.png`;
+
+  /* 터치 기기에서 파일 공유 시트를 지원하면 공유 창을 먼저 띄운다 */
+  if (matchMedia('(pointer: coarse)').matches && typeof navigator.canShare === 'function' && typeof File === 'function') {
+    const file = new File([blob], fileName, { type: 'image/png' });
+    if (navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: p.title, url: p.shareUrl });
+        return true;
+      } catch (err) {
+        if ((err as Error)?.name === 'AbortError') return false;
+      }
+    }
+  }
+
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `${p.addr.replace(/~/g, '-')}.png`;
+  a.download = fileName;
   document.body.append(a);
   a.click();
   a.remove();

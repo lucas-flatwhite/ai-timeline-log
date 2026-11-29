@@ -8,7 +8,7 @@ export function initScrub(): void {
     const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[data-scrub-year]')];
     const targetFor = (year: string): HTMLElement | null =>
       isReadView()
-        ? document.querySelector<HTMLElement>(`#details article.detail[data-year="${year}"]`)
+        ? document.querySelector<HTMLElement>(`#details [data-year-group="${year}"]`)
         : document.querySelector<HTMLElement>(`.wall .box[data-addr="year-${year}"]`);
 
     nav.addEventListener('click', e => {
@@ -27,8 +27,10 @@ export function initScrub(): void {
     const sync = () => {
       raf = 0;
       const line = innerHeight * 0.28;
-      let active = links[0]?.dataset.scrubYear ?? '';
-      for (const a of links) {
+      const asc = isReadView() && document.getElementById('details')?.dataset.order === 'asc';
+      const ordered = asc ? [...links].reverse() : links;
+      let active = ordered[0]?.dataset.scrubYear ?? '';
+      for (const a of ordered) {
         const y = a.dataset.scrubYear!;
         const t = targetFor(y);
         if (t && t.getBoundingClientRect().top <= line) active = y;

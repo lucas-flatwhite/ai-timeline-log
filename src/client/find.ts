@@ -60,7 +60,16 @@ export function initFind(): void {
   });
   document.addEventListener('click', e => { if (!list.hidden && !tp.contains(e.target as Node)) open(false); });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !list.hidden) close();
+    if (e.key === 'Escape' && !list.hidden) { close(); return; }
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !document.querySelector('dialog[open]')) {
+      const a = document.activeElement;
+      if (!a || !a.matches('input, textarea, [contenteditable]')) {
+        e.preventDefault();
+        open(true);
+        input.focus();
+        input.select();
+      }
+    }
   });
   document.addEventListener('pick', () => {
     const p = currentPick();

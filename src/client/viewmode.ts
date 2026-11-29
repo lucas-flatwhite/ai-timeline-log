@@ -1,11 +1,11 @@
 import { scrollToPicked, setPick } from './pick.ts';
 
-/* 벽(격자) ↔ 글(연대기 목록) 보기 전환. 주소에는 ?view=read로 남기고 기본(벽)일 때는 지운다 */
-function syncUrl(read: boolean): void {
+/* 벽(격자) ↔ 글(연대기 목록) 보기 전환과 글 정렬(최신순·시간순). 주소에는 ?view=read, ?order=asc로 남긴다 */
+function syncParam(key: string, val: string | null): void {
   const apply = (href: string): string => {
     const u = new URL(href, location.href);
-    if (read) u.searchParams.set('view', 'read');
-    else u.searchParams.delete('view');
+    if (val) u.searchParams.set(key, val);
+    else u.searchParams.delete(key);
     return u.pathname + u.search + u.hash;
   };
   try { history.replaceState(null, '', apply(location.href)); } catch { /* 무시 */ }
@@ -24,7 +24,19 @@ export function setReadView(read: boolean): void {
     btn.setAttribute('aria-pressed', String(read));
     btn.textContent = read ? btn.dataset.wall! : btn.dataset.read!;
   });
-  syncUrl(read);
+  syncParam('view', read ? 'read' : null);
+  document.dispatchEvent(new CustomEvent('viewchange'));
+}
+
+export function setReadOrder(asc: boolean): void {
+  const details = document.getElementById('details');
+  if (!details) return;
+  if (asc) details.dataset.order = 'asc';
+  else delete details.dataset.order;
+  details.querySelectorAll<HTMLButtonElement>('.rd-ord[data-order-set]').forEach(b => {
+    b.setAttribute('aria-pressed', String((b.dataset.orderSet === 'asc') === asc));
+  });
+  syncParam('order', asc ? 'asc' : null);
   document.dispatchEvent(new CustomEvent('viewchange'));
 }
 
@@ -32,7 +44,10 @@ export function initViewMode(): void {
   const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]')];
   const details = document.getElementById('details');
   if (!btns.length) return;
-  if (new URLSearchParams(location.search).get('view') === 'read') setReadView(true);
+  const q = new URLSearchParams(location.search);
+  if (q.get('order') === 'asc') setReadOrder(true);
+  if (q.get('view') === 'read') setReadView(true);
+
   btns.forEach(btn => {
     btn.addEventListener('click', () => {
       setReadView(!isReadView());
@@ -45,9 +60,13 @@ export function initViewMode(): void {
     });
   });
 
-  /* 글로 읽기 화면에서 주제 칩, 이어지는 장면, 판화로 열기 단추 동작 */
   details?.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const ord = (e.target as Element).closest<HTMLButtonElement>('.rd-ord[data-order-set]');
+    if (ord) {
+      setReadOrder(ord.dataset.orderSet === 'asc');
+      return;
+    }
     const tp = (e.target as Element).closest<HTMLAnchorElement>('.dtopics a[data-topic]');
     if (tp) {
       e.preventDefault();

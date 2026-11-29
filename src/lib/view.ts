@@ -114,9 +114,9 @@ export interface PageView {
     topic: string; topicAll: string; topicClear: string; newLine: string; newShow: string; newLabel: string;
     newFirstLine: string; newFirstLabel: string; recentShow: string;
     find: string; findLabel: string; findPlaceholder: string; eras: string; eraShow: string; eraPrev: string; eraNext: string; eraText: string;
-    viewRead: string; viewWall: string; openScene: string; related: string; scrubLabel: string; actors: string;
+    viewRead: string; viewWall: string; orderNewest: string; orderOldest: string; openScene: string; related: string; scrubLabel: string; actors: string;
     trails: string; trailStart: string;
-    pinsShow: string; pinsShare: string; pinsTable: string; pinsClearAll: string; tableCols: [string, string, string];
+    pinsTop: string; pinsShow: string; pinsShare: string; pinsTable: string; pinsClearAll: string; tableCols: [string, string, string];
     pick: { era: string; topic: string; actor: string; trail: string; pins: string; find: string; new: string; clear: string; boxes: string; box1: string; none: string };
   };
   dialog: { prev: string; next: string; close: string; fix: string; sources: string; sceneSources: string };
@@ -442,9 +442,10 @@ export function buildView(c: Content, locale: Locale, today: string = todayISO()
       topic: t.topic, topicAll: t.topicAll, topicClear: t.topicClear, newLine: t.newLine, newShow: t.newShow, newLabel: t.newLabel,
       newFirstLine: t.newFirstLine, newFirstLabel: t.newFirstLabel, recentShow: t.recentShow,
       find: t.find, findLabel: t.findLabel, findPlaceholder: t.findPlaceholder, eras: t.eras, eraShow: t.eraShow, eraPrev: t.eraPrev, eraNext: t.eraNext, eraText: t.eraText,
-      viewRead: t.viewRead, viewWall: t.viewWall, openScene: t.openScene, related: t.related, scrubLabel: t.scrubLabel, actors: t.actors,
+      viewRead: t.viewRead, viewWall: t.viewWall, orderNewest: t.orderNewest, orderOldest: t.orderOldest,
+      openScene: t.openScene, related: t.related, scrubLabel: t.scrubLabel, actors: t.actors,
       trails: t.trails, trailStart: t.trailStart,
-      pinsShow: t.pinsShow, pinsShare: t.pinsShare, pinsTable: t.pinsTable, pinsClearAll: t.pinsClearAll, tableCols: t.tableCols,
+      pinsTop: t.pinsTop, pinsShow: t.pinsShow, pinsShare: t.pinsShare, pinsTable: t.pinsTable, pinsClearAll: t.pinsClearAll, tableCols: t.tableCols,
       pick: {
         era: t.pickEra('{i}', '{n}'), topic: t.pickTopic, actor: t.pickActor, trail: t.pickTrail, pins: t.pickPins,
         find: t.pickFind, new: t.pickNew, clear: t.pickClear,

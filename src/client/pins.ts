@@ -30,6 +30,7 @@ export function initPinsAndTrails(): void {
   let saved = loadSaved(validScenes), curScene = '';
 
   const tpPins = document.querySelector<HTMLElement>('.tp-pins');
+  const pnTopBtn = document.querySelector<HTMLButtonElement>('.pn-btn');
   const chipsEl = document.getElementById('pins-chips');
   const dlgBtn = document.querySelector<HTMLButtonElement>('#detail [data-pin-btn]');
 
@@ -59,6 +60,10 @@ export function initPinsAndTrails(): void {
       const b = tpPins.querySelector('button');
       if (b && tpPins.dataset.tpl) b.textContent = tpPins.dataset.tpl.replace('{n}', String(saved.length));
     }
+    if (pnTopBtn) {
+      pnTopBtn.hidden = !saved.length;
+      if (pnTopBtn.dataset.tpl) pnTopBtn.textContent = pnTopBtn.dataset.tpl.replace('{n}', String(saved.length));
+    }
   };
 
   const toggle = (id: string) => {
@@ -78,10 +83,21 @@ export function initPinsAndTrails(): void {
     if (b) toggle(b.dataset.pinScene!);
   });
   document.addEventListener('detail-open', e => { curScene = (e as CustomEvent<string>).detail.split('~')[0]!; sync(); });
-  document.addEventListener('show-pins', () => { if (saved.length) { renderChips(saved); setPick({ kind: 'pins', ids: [...saved] }); scrollToPicked(); } });
+  const openPins = () => {
+    if (!saved.length) return;
+    renderChips(saved);
+    setPick({ kind: 'pins', ids: [...saved] });
+    scrollToPicked();
+  };
+  document.addEventListener('show-pins', openPins);
+  pnTopBtn?.addEventListener('click', () => {
+    if (currentPick()?.kind === 'pins') setPick(null);
+    else openPins();
+  });
   document.addEventListener('pick', () => {
     const p = currentPick();
     trBtn?.setAttribute('aria-pressed', String(p?.kind === 'trail'));
+    pnTopBtn?.setAttribute('aria-pressed', String(p?.kind === 'pins'));
     if (p?.kind === 'pins') renderChips(p.ids);
   });
 

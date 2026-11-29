@@ -23,6 +23,16 @@ test.describe('reading view, discovery, permalinks, trails and pins', () => {
     await expect(page).toHaveURL(/view=read.*topic=agents|topic=agents.*view=read/);
     const visibleArticles = page.locator('#details article.detail:not(.year):visible');
     expect(await visibleArticles.count()).toBe(14);
+
+    // Clear filter and switch reading view to chronological order
+    await page.locator('#pickbar .pb-x').click();
+    await page.locator('#details .rd-ord[data-order-set="asc"]').click();
+    await expect(page).toHaveURL(/order=asc/);
+    const [y22, y26] = await Promise.all([
+      page.locator('#details [data-year-group="2022"]').boundingBox(),
+      page.locator('#details [data-year-group="2026"]').boundingBox(),
+    ]);
+    expect(y22!.y).toBeLessThan(y26!.y);
   });
 
   test('connected scenes and topic chips work inside detail dialog', async ({ page }) => {
@@ -86,6 +96,14 @@ test.describe('reading view, discovery, permalinks, trails and pins', () => {
     await expect(pinBtn).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.wall .box.scene[data-addr="2025-01-deepseek"]')).toHaveClass(/\bpinned\b/);
     await page.locator('#detail .x').click();
+    await expect(page.locator('header.top .pn-btn')).toBeVisible();
+    await expect(page.locator('header.top .pn-btn')).toHaveText('갈피 1');
+
+    // Pressing '/' opens the Find menu and focuses the search input
+    await page.keyboard.press('/');
+    await expect(page.locator('#tp-list')).toBeVisible();
+    await expect(page.locator('#tp-list input[type="search"]')).toBeFocused();
+    await page.keyboard.press('Escape');
 
     // Visiting a shared pins URL highlights those scenes without wiping saved pins
     await page.goto('./ko/?pins=2023-03-gpt-4,2024-05-gpt-4o');

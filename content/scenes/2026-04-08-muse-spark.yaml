@@ -8,6 +8,7 @@ aliases:
   - 2026-09-always-on~20260908
   - 2026-09-open-weights~20261015
 topics: [models, open]
+related: [2023-07-llama-2]
 print:
   pattern: d
   angle: -14

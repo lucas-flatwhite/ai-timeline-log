@@ -1,9 +1,16 @@
 /* ── 상세 글: 장면·연도마다 하나. JS가 있으면 기본(벽 보기)에서는 숨기고 상세 창이 이 글을 복제해 쓴다.
    글로 읽기(data-view="read")나 JS가 없을 때는 목록으로 보이고, 강조 필터(.pick)도 그대로 반영한다 ── */
 html.js:not([data-view="read"]) #details { display: none }
-#details{max-width:900px;margin:0 auto;padding:6vh 0 0;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
-#details.pick article.detail:not(.on){display:none}
-#details .detail,#details li{scroll-margin-top:8px}   /* html의 scroll-padding-top(위 막대)에 더해진다 */
+#details{max-width:900px;margin:0 auto;padding:4vh 0 0;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+#details.pick article.detail:not(.on),#details.pick .yr-group:not(.on){display:none}
+html:not(.js) .rd-bar,html:not(.js) .rd-yhead{display:none}
+.rd-bar{display:flex;justify-content:flex-end;gap:4px;margin:0 0 12px}
+.rd-ord{font:500 11.5px/1.2 var(--mono);padding:5px 9px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.rd-ord[aria-pressed="true"],.rd-ord:hover,.rd-ord:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+.rd-yhead{padding:36px 0 22px;border-top:4px solid var(--ink);font:400 30px/1.15 var(--display)}
+#details[data-order="asc"] .rd-groups,#details[data-order="asc"] .yr-scenes,#details[data-order="asc"] .detail .items{display:flex;flex-direction:column-reverse}
+#details[data-order="asc"] .detail .items{gap:10px}
+#details .detail,#details li,.rd-yhead{scroll-margin-top:8px}   /* html의 scroll-padding-top(위 막대)에 더해진다 */
 #details .detail{padding:28px 0;border-top:2px solid var(--ink)}
 #details .detail.year{padding:36px 0 22px;border-top:4px solid var(--ink)}
 .detail .dhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
