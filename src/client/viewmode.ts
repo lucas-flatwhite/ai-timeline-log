@@ -20,23 +20,29 @@ export function setReadView(read: boolean): void {
   const html = document.documentElement;
   if (read) html.dataset.view = 'read';
   else delete html.dataset.view;
-  const btn = document.querySelector<HTMLButtonElement>('.vm-btn');
-  if (btn) {
+  document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]').forEach(btn => {
     btn.setAttribute('aria-pressed', String(read));
     btn.textContent = read ? btn.dataset.wall! : btn.dataset.read!;
-  }
+  });
   syncUrl(read);
   document.dispatchEvent(new CustomEvent('viewchange'));
 }
 
 export function initViewMode(): void {
-  const btn = document.querySelector<HTMLButtonElement>('.vm-btn');
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]')];
   const details = document.getElementById('details');
-  if (!btn) return;
+  if (!btns.length) return;
   if (new URLSearchParams(location.search).get('view') === 'read') setReadView(true);
-  btn.addEventListener('click', () => {
-    setReadView(!isReadView());
-    scrollTo({ top: 0, behavior: 'auto' });
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      setReadView(!isReadView());
+      const tpList = document.getElementById('tp-list');
+      if (tpList && !tpList.hidden) {
+        tpList.hidden = true;
+        document.querySelector('.tp-btn')?.setAttribute('aria-expanded', 'false');
+      }
+      scrollTo({ top: 0, behavior: 'auto' });
+    });
   });
 
   /* 글로 읽기 화면에서 주제 칩, 이어지는 장면, 판화로 열기 단추 동작 */

@@ -5,13 +5,13 @@ import type { z } from 'astro/zod';
 import { toUTC } from './dates.ts';
 import { checkContent } from './checks.ts';
 import {
-  sceneSchema, siteSchema, yearsSchema, arcsSchema, ledgerSchema, sourcesSchema, picsSchema, topicsSchema, editionsSchema,
-  type Scene, type Site, type Years, type Arc, type Lab, type Source, type Pics, type Topics, type Edition,
+  sceneSchema, siteSchema, yearsSchema, arcsSchema, ledgerSchema, sourcesSchema, picsSchema, topicsSchema, editionsSchema, trailsSchema,
+  type Scene, type Site, type Years, type Arc, type Lab, type Source, type Pics, type Topics, type Edition, type Trail,
 } from './schema.ts';
 
 export interface Content {
   site: Site; scenes: Scene[]; years: Years; arcs: Arc[]; ledger: Lab[]; sources: Source[]; pics: Pics;
-  topics: Topics; editions: Edition[];
+  topics: Topics; editions: Edition[]; trails?: Trail[];
 }
 
 /** 용어집의 한 줄(고유명사의 공식 영문명). 빌드 검사 대상은 아니다 */
@@ -45,6 +45,9 @@ export function loadContent(dir: string = join(process.cwd(), 'content')): Conte
   const pics = check(picsSchema, read('pics.yaml'), 'pics.yaml');
   const topics = check(topicsSchema, read('topics.yaml'), 'topics.yaml');
   const editions = check(editionsSchema, read('editions.yaml'), 'editions.yaml');
+  const trails = existsSync(join(dir, 'trails.yaml'))
+    ? check(trailsSchema, read('trails.yaml'), 'trails.yaml')
+    : [];
 
   const scenes: Scene[] = [];
   const seen = new Map<string, string>();
@@ -80,13 +83,13 @@ export function loadContent(dir: string = join(process.cwd(), 'content')): Conte
     }
   }
 
-  if (!site || !years || !arcs || !ledger || !sources || !pics || !topics || !editions) {
+  if (!site || !years || !arcs || !ledger || !sources || !pics || !topics || !editions || !trails) {
     throw new Error(`Content errors:\n- ${errors.join('\n- ')}`);
   }
 
   scenes.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.order - b.order));
   for (const lab of ledger) lab.models.sort((a, b) => toUTC(a.date) - toUTC(b.date));
-  const content: Content = { site, scenes, years, arcs, ledger, sources, pics, topics, editions };
+  const content: Content = { site, scenes, years, arcs, ledger, sources, pics, topics, editions, ...(trails.length ? { trails } : {}) };
 
   // 스키마 검사를 통과한 뒤의 내용 검사. 오류는 위의 오류와 한데 모아 던지고, 경고는 출력만 한다.
   const checked = checkContent(content);

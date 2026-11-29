@@ -15,6 +15,7 @@ export function initPickbar(): void {
   if (!el) return;
   const d = el.dataset, eras = readEras();
   const seq: string[] = JSON.parse(d.seq || '[]');
+  const trailSeq: string[] = JSON.parse(d.trailSeq || '[]');
   const $ = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
   const k = $('.pb-k'), name = $('.pb-name'), n = $('.pb-n'), body = $('.pb-body');
   const prev = $<HTMLButtonElement>('.pb-prev'), next = $<HTMLButtonElement>('.pb-next'), more = $<HTMLButtonElement>('.pb-more');
@@ -36,6 +37,7 @@ export function initPickbar(): void {
     at = p.kind === 'era' ? eras.findIndex(e => e.from === p.from) : -1;
     const bId = p.kind === 'edition' ? `edition-${p.n}` : p.kind === 'recent' ? 'recent' : p.kind === 'trail' ? `trail-${p.id}` : p.kind === 'pins' ? 'pins' : '';
     const bIdx = (p.kind === 'edition' || p.kind === 'recent') && bId ? seq.indexOf(bId) : -1;
+    const tIdx = p.kind === 'trail' ? trailSeq.indexOf(p.id) : -1;
     fold(false);
     const era = eras[at];
     const bundle = bId ? el.querySelector<HTMLElement>(`[data-bundle="${CSS.escape(bId)}"]`) : null;
@@ -62,9 +64,9 @@ export function initPickbar(): void {
       bundle.hidden = false;
       body.prepend(bundle);
     }
-    prev.hidden = next.hidden = !era && bIdx < 0;
-    prev.disabled = era ? at <= 0 : bIdx <= 0;
-    next.disabled = era ? at >= eras.length - 1 : bIdx >= seq.length - 1;
+    prev.hidden = next.hidden = !era && bIdx < 0 && tIdx < 0;
+    prev.disabled = era ? at <= 0 : tIdx >= 0 ? tIdx <= 0 : bIdx <= 0;
+    next.disabled = era ? at >= eras.length - 1 : tIdx >= 0 ? tIdx >= trailSeq.length - 1 : bIdx >= seq.length - 1;
   };
   document.addEventListener('pick', render);
   $('.pb-x').addEventListener('click', () => setPick(null));
@@ -83,6 +85,14 @@ export function initPickbar(): void {
       if (nextAt >= 0 && nextAt < eras.length) pickEra(eras[nextAt].from);
     } else {
       const p = currentPick();
+      if (p?.kind === 'trail') {
+        const nextIdx = trailSeq.indexOf(p.id) + dir;
+        if (nextIdx >= 0 && nextIdx < trailSeq.length) {
+          setPick({ kind: 'trail', id: trailSeq[nextIdx]! });
+          scrollToPicked();
+        }
+        return;
+      }
       const bId = p?.kind === 'edition' ? `edition-${p.n}` : p?.kind === 'recent' ? 'recent' : '';
       const bIdx = bId ? seq.indexOf(bId) : -1;
       const nextIdx = bIdx + dir;

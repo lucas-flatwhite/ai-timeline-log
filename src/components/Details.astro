@@ -30,9 +30,9 @@ for (const s of view.scenes) {
           class="detail"
           id={s.id}
           data-addr={s.id}
-          data-year={s.year}
           data-aliases={s.aliases.join(' ')}
           data-fix={s.fix}
+          data-year={s.year}
           data-topics={s.topics.length ? s.topics.map(t => t.id).join(' ') : undefined}
           data-added={s.added}
           data-recent={s.recent ? '1' : undefined}
@@ -71,6 +71,7 @@ for (const s of view.scenes) {
           )}
           <p class="dfoot">
             <a href={`#${s.id}`} class="dopen" data-open={s.id}>{view.ui.openScene}</a>
+            <button type="button" class="dpin" data-pin-scene={s.id} data-pin={view.share.pin} data-pinned={view.share.pinned} aria-pressed="false">{view.share.pin}</button>
           </p>
         </article>
       ))}

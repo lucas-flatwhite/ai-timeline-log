@@ -8,10 +8,9 @@ import { initEras } from './eras.ts';
 import { initFind } from './find.ts';
 import { initVisits } from './visits.ts';
 import { initReport } from './report.ts';
-import { initGuide } from './guide.ts';
 import { initCopy } from './copy.ts';
 import { initViewMode } from './viewmode.ts';
-import { initScrub } from './scrub.ts';
+import { initPinsAndTrails } from './pins.ts';
 
 /* 단계마다 오류를 따로 받는다. 어느 단계가 실패해도 다음 단계는 돌고, 끝에는 반드시 data-ready="1"이 된다 */
 async function step(f: () => unknown): Promise<void> {
@@ -45,11 +44,15 @@ try {
   await step(initSearch);
   await step(initEras);
   await step(initFind);
+  await step(initPinsAndTrails);
   /* 6. 상세 창. 주소로 들어왔으면 글꼴이 준비된 지금 연다 */
   await step(initDetail);
-  /* 7. 맺음의 쓰는 법과 연도 눈금자·계보 연결 */
-  await step(initGuide);
-  await step(initScrub);
+  /* 7. 첫 화면 판화가 끝난 뒤 맺음의 쓰는 법·연도 눈금자·계보 연결을 지연 불러온다 */
+  await step(async () => {
+    const [{ initGuide }, { initScrub }] = await Promise.all([import('./guide.ts'), import('./scrub.ts')]);
+    initGuide();
+    initScrub();
+  });
 } finally {
   root.dataset.ready = '1';
 }

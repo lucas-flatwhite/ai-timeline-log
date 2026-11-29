@@ -9,10 +9,13 @@
 
 /* 찾기 창: 찾는 말, 시기, 주제. 스크립트가 있을 때만. 위 막대 아래 왼쪽에 펼쳐지고 길면 창 안에서 굴린다 */
 .tp{position:relative;flex:none}
-html:not(.js) .tp,html:not(.js) .vm-btn{display:none}
-.tp-btn,.vm-btn{font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--ink);padding:5px 7px;cursor:pointer;white-space:nowrap}
-.tp-btn[aria-pressed="true"],.vm-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.tp-btn:focus-visible,.vm-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+html:not(.js) .tp,html:not(.js) .vm-btn,html:not(.js) .tr-btn{display:none}
+.tp-btn,.vm-btn,.tr-btn{font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--ink);padding:5px 7px;cursor:pointer;white-space:nowrap}
+.tp-btn[aria-pressed="true"],.vm-btn[aria-pressed="true"],.tr-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tp-btn:focus-visible,.vm-btn:focus-visible,.tr-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* 휴대폰에서는 제목(.name)이 잘리지 않도록 위 막대의 보조 단추를 숨기고 찾기 창(.tp-mode)에서 고르게 한다 */
+@media (max-width:560px){.top .vm-btn,.top .tr-btn{display:none}}
+@media (min-width:561px){.tp-mode{display:none}}
 html.js[data-view="read"] #wall{display:none}
 .tp-list{position:fixed;top:48px;left:max(16px,env(safe-area-inset-left));z-index:11;margin:0;padding:12px 0 6px;width:min(380px,calc(100vw - 32px));max-height:calc(100svh - 64px);overflow:auto;overscroll-behavior:contain;background:var(--paper);border:2px solid var(--ink)}
 .tp-list[hidden]{display:none}
@@ -49,6 +52,8 @@ html.js[data-view="read"] #wall{display:none}
 .pb-body [hidden]{display:none!important}
 .pb-summary{margin:0 0 6px}
 .pb-chips{display:flex;flex-wrap:wrap;gap:4px 6px;margin:6px 0 0}
+.pb-acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.pickbar .pb-act{min-width:0;min-height:28px;padding:2px 9px;font:500 11.5px/1.3 var(--mono);border-width:1px}
 .pb-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;font:500 12px/1.3 var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--ghost);text-decoration:none;border-radius:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pb-chip:hover,.pb-chip:focus-visible{border-color:var(--ink);background:var(--ink);color:var(--paper);outline:none}
 .pb-chip-glyph{font-weight:600;font-size:11px;opacity:.7}
@@ -122,9 +127,11 @@ html.js .cover .cv{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-
   .wall.focus .box:not(.rel) canvas { opacity: .25 }
   .wall.focus .box:not(.rel) .g{opacity:.25}
 }
-/* 지난 방문 이후 새 상자: 오른쪽 위에 작은 먹 삼각형 */
+/* 지난 방문 이후 새 상자: 오른쪽 위에 작은 먹 삼각형. 갈피 상자: 왼쪽 위에 작은 먹 테두리 표식 */
 .box.new::after{content:"";position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 10px 10px 0;border-color:transparent var(--ink) transparent transparent;pointer-events:none}
 .box.scene.new::after{border-width:0 14px 14px 0}
+.box.pinned::before{content:"";position:absolute;top:3px;left:3px;width:6px;height:6px;background:var(--paper);border:1.5px solid var(--ink);z-index:2;pointer-events:none}
+.box.scene.pinned::before{top:5px;left:5px;width:8px;height:8px;border-width:2px}
 /* 주제·새 상자 강조: 고른 상자(.on)만 두고 나머지를 흐리게. 터치 기기에서도 보이도록 hover 밖에 둔다.
    같은 장면 강조(.focus .rel)가 켜져 있으면 그쪽이 우선한다. 강조 중에는 키보드 초점만 .focus를 켠다(wall.ts) */
 .wall.pick .box:not(.on) canvas,.wall.pick .box:not(.on) .g{opacity:.25}
