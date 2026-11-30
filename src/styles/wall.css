@@ -9,15 +9,15 @@
 
 /* 찾기 창: 찾는 말, 시기, 주제. 스크립트가 있을 때만. 위 막대 아래 왼쪽에 펼쳐지고 길면 창 안에서 굴린다 */
 .tp{position:relative;flex:none;display:inline-flex;align-items:center}
-html:not(.js) .tp,html:not(.js) .vm-btn,html:not(.js) .tr-btn,html:not(.js) .pn-btn{display:none}
-.tp-btn,.vm-btn,.tr-btn,.pn-btn{display:inline-flex;align-items:center;height:24px;font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--ink);padding:0 7px;cursor:pointer;white-space:nowrap}
+html:not(.js) .tp,html:not(.js) .vm-btn,html:not(.js) .pn-btn{display:none}
+.tp-btn,.vm-btn,.pn-btn{display:inline-flex;align-items:center;height:24px;font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--ink);padding:0 7px;cursor:pointer;white-space:nowrap}
 .tp-kbd{display:inline-flex;align-items:center;height:24px;padding:0 5px;border:1px solid var(--ink);border-left:0;font:500 11px/1 var(--mono);color:var(--ink-2);cursor:pointer;user-select:none}
 .pn-btn[data-empty="1"]{visibility:hidden;pointer-events:none}
-.tp-btn[aria-pressed="true"],.vm-btn[aria-pressed="true"],.tr-btn[aria-pressed="true"],.pn-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.tp-btn:focus-visible,.vm-btn:focus-visible,.tr-btn:focus-visible,.pn-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tp-btn[aria-pressed="true"],.vm-btn[aria-pressed="true"],.pn-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tp-btn:focus-visible,.vm-btn:focus-visible,.pn-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* 휴대폰에서는 제목(.name)이 잘리지 않도록 위 막대의 보조 단추를 숨기고 찾기 창(.tp-mode, .tp-pins)에서 고르게 한다 */
 @media (hover:none),(max-width:680px){.tp-kbd{display:none}}
-@media (max-width:560px){.top .vm-btn,.top .tr-btn,.top .pn-btn{display:none!important}}
+@media (max-width:560px){.top .vm-btn,.top .pn-btn{display:none!important}}
 @media (max-width:680px){.top .pn-btn{display:none!important}}
 @media (min-width:561px){.tp-mode{display:none}}
 html.js[data-view="read"] #wall{display:none}
@@ -54,7 +54,7 @@ html.js[data-view="read"] #wall{display:none}
 .pickbar button:not(:disabled):hover,.pickbar button:focus-visible{background:var(--ink);color:var(--paper);outline:none}
 .pb-body{max-width:1080px;margin:6px auto 0;font-size:13.5px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
 .pb-era,.pb-summary{max-width:72ch}
-.pickbar:not(.era):not(.edition):not(.recent):not(.trail):not(.pins) .pb-body{display:none}
+.pickbar:not(.era):not(.edition):not(.recent):not(.pins) .pb-body{display:none}
 .pb-body [hidden]{display:none!important}
 .pb-summary{margin:0 0 6px}
 .pb-chips{display:flex;flex-wrap:wrap;gap:4px 6px;margin:6px 0 0}
@@ -68,10 +68,10 @@ html.js[data-view="read"] #wall{display:none}
 /* 시기·판 글 접기: 휴대폰에서만. 넓은 화면은 글이 짧게 들어가서 늘 펴 둔다 */
 .pickbar .pb-more{display:none;font-size:14px;transition:transform .15s}
 @media (max-width:720px){
-  .pickbar:is(.era,.edition,.recent,.trail,.pins) .pb-more{display:block}
+  .pickbar:is(.era,.edition,.recent,.pins) .pb-more{display:block}
   /* 글은 띠 아래에 겹쳐 띄운다. 접어도 띠 높이가 그대로라 굴리는 중에 벽이 튀지 않는다 */
   .pickbar .pb-body{position:absolute;left:0;right:0;top:100%;margin:0;padding:8px max(16px,env(safe-area-inset-left)) 10px;background:var(--paper);border-bottom:2px solid var(--ink);max-height:calc(100dvh - 40px - 100% - var(--bot));overflow-y:auto;overscroll-behavior:contain}
-  .pickbar:is(.era,.edition,.recent,.trail,.pins).tight .pb-body{display:none}
+  .pickbar:is(.era,.edition,.recent,.pins).tight .pb-body{display:none}
   .pickbar .pb-more[aria-expanded="true"]{transform:rotate(180deg)}
 }
 @media (prefers-reduced-motion:reduce){.pickbar .pb-more{transition:none}}

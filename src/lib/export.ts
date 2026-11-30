@@ -58,7 +58,7 @@ export interface TimelineJson {
     items: { addr: string; date: string; url: { ko: string; en: string }; ko: string; en: string; glyph: { ko: string; en: string }; sources: Src[] }[];
   }[];
   years: Content['years']; arcs: Content['arcs']; ledger: Content['ledger']; glossary: GlossaryEntry[];
-  editions: Omit<Edition, 'files'>[]; trails?: Content['trails'];
+  editions: Omit<Edition, 'files'>[];
 }
 
 const text = (t: Scene['ko']) => ({ kicker: t.kicker, title: t.title, lede: t.lede });
@@ -87,7 +87,6 @@ export function buildTimeline(c: Content, glossary: GlossaryEntry[]): TimelineJs
     // 판의 files(포스터 파일 크기)는 사이트의 받기 버튼용이라 내보내지 않는다
     years: c.years, arcs: c.arcs, ledger: c.ledger, glossary,
     editions: c.editions.map(({ files: _, ...e }) => e),
-    ...(c.trails?.length ? { trails: c.trails } : {}),
   };
 }
 

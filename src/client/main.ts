@@ -43,7 +43,7 @@ try {
   await step(initSearch);
   await step(initEras);
   await step(initFind);
-  await step(() => import('./pins.ts').then(m => m.initPinsAndTrails()));
+  await step(() => import('./pins.ts').then(m => m.initPins()));
   /* 6. 상세 창. 주소로 들어왔으면 글꼴이 준비된 지금 연다 */
   await step(initDetail);
   /* 7. 첫 화면 판화가 끝난 뒤 맺음의 쓰는 법·연도 눈금자·계보 연결을 지연 불러온다 */

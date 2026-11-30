@@ -15,11 +15,10 @@ export function initPickbar(): void {
   if (!el) return;
   const d = el.dataset, eras = readEras();
   const seq: string[] = JSON.parse(d.seq || '[]');
-  const trailSeq: string[] = JSON.parse(d.trailSeq || '[]');
   const $ = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
   const k = $('.pb-k'), name = $('.pb-name'), n = $('.pb-n'), body = $('.pb-body');
   const prev = $<HTMLButtonElement>('.pb-prev'), next = $<HTMLButtonElement>('.pb-next'), more = $<HTMLButtonElement>('.pb-more');
-  /* 휴대폰: 시기·판 글은 고른 직후에만 펴 두고, 손으로 벽을 굴리면 접어서 제목 줄만 위에 남긴다(접는 모양은 CSS가 좁은 화면에서만 따른다) */
+  /* 휴대폰: 시기·판·갈피 글은 고른 직후에만 펴 두고, 손으로 벽을 굴리면 접어서 제목 줄만 위에 남긴다(접는 모양은 CSS가 좁은 화면에서만 따른다) */
   const fold = (v: boolean) => { el.classList.toggle('tight', v); more.setAttribute('aria-expanded', String(!v)); };
   const topicName = (id: string) => document.querySelector<HTMLElement>(`.tp-list button[data-topic="${CSS.escape(id)}"]`)?.dataset.name ?? id;
   const actorName = (id: string) => document.querySelector<HTMLElement>(`.tp-list button[data-actor="${CSS.escape(id)}"]`)?.dataset.name ?? id;
@@ -31,27 +30,23 @@ export function initPickbar(): void {
     el.classList.toggle('era', p?.kind === 'era');
     el.classList.toggle('edition', p?.kind === 'edition');
     el.classList.toggle('recent', p?.kind === 'recent');
-    el.classList.toggle('trail', p?.kind === 'trail');
     el.classList.toggle('pins', p?.kind === 'pins');
     if (!p) return;
     at = p.kind === 'era' ? eras.findIndex(e => e.from === p.from) : -1;
-    const bId = p.kind === 'edition' ? `edition-${p.n}` : p.kind === 'recent' ? 'recent' : p.kind === 'trail' ? `trail-${p.id}` : p.kind === 'pins' ? 'pins' : '';
+    const bId = p.kind === 'edition' ? `edition-${p.n}` : p.kind === 'recent' ? 'recent' : p.kind === 'pins' ? 'pins' : '';
     const bIdx = (p.kind === 'edition' || p.kind === 'recent') && bId ? seq.indexOf(bId) : -1;
-    const tIdx = p.kind === 'trail' ? trailSeq.indexOf(p.id) : -1;
     fold(false);
     const era = eras[at];
     const bundle = bId ? el.querySelector<HTMLElement>(`[data-bundle="${CSS.escape(bId)}"]`) : null;
     k.textContent = p.kind === 'era' ? d.era!.replace('{i}', String(at + 1)).replace('{n}', String(eras.length))
       : p.kind === 'edition' ? (d.editionK ?? '판')
       : p.kind === 'recent' ? (d.recent ?? '최근')
-      : p.kind === 'trail' ? `${d.trail ?? '산책로'} ${tIdx + 1}/${trailSeq.length}`
       : p.kind === 'pins' ? (d.pins ?? '갈피')
       : p.kind === 'topic' ? d.topic!
       : p.kind === 'actor' ? (d.actor ?? '주체')
       : p.kind === 'q' ? d.find! : d.new!;
     name.textContent = p.kind === 'era' ? `${era?.title ?? ''} · ${era?.span ?? ''}`
       : p.kind === 'edition' ? (bundle?.dataset.label ?? `제 ${p.n}판`)
-      : p.kind === 'trail' ? (bundle?.dataset.label ?? p.id)
       : p.kind === 'topic' ? topicName(p.id)
       : p.kind === 'actor' ? actorName(p.id)
       : p.kind === 'q' ? `“${p.q.trim()}”` : '';
@@ -64,9 +59,9 @@ export function initPickbar(): void {
       bundle.hidden = false;
       body.prepend(bundle);
     }
-    prev.hidden = next.hidden = !era && bIdx < 0 && tIdx < 0;
-    prev.disabled = era ? at <= 0 : tIdx >= 0 ? tIdx <= 0 : bIdx <= 0;
-    next.disabled = era ? at >= eras.length - 1 : tIdx >= 0 ? tIdx >= trailSeq.length - 1 : bIdx >= seq.length - 1;
+    prev.hidden = next.hidden = !era && bIdx < 0;
+    prev.disabled = era ? at <= 0 : bIdx <= 0;
+    next.disabled = era ? at >= eras.length - 1 : bIdx >= seq.length - 1;
   };
   document.addEventListener('pick', render);
   $('.pb-x').addEventListener('click', () => setPick(null));
@@ -74,7 +69,7 @@ export function initPickbar(): void {
   /* 벽을 손가락·휠로 굴릴 때만 접는다. 목록 안의 스크롤은 그대로 둔다 */
   const onUser = (e: Event) => {
     if (e.target instanceof Node && body.contains(e.target)) return;
-    if (!el.hidden && (el.classList.contains('era') || el.classList.contains('edition') || el.classList.contains('recent') || el.classList.contains('trail') || el.classList.contains('pins')) && !el.classList.contains('tight')) fold(true);
+    if (!el.hidden && (el.classList.contains('era') || el.classList.contains('edition') || el.classList.contains('recent') || el.classList.contains('pins')) && !el.classList.contains('tight')) fold(true);
   };
   addEventListener('touchmove', onUser, { passive: true });
   addEventListener('wheel', onUser, { passive: true });
@@ -85,19 +80,11 @@ export function initPickbar(): void {
       if (nextAt >= 0 && nextAt < eras.length) pickEra(eras[nextAt].from);
     } else {
       const p = currentPick();
-      if (p?.kind === 'trail') {
-        const nextIdx = trailSeq.indexOf(p.id) + dir;
-        if (nextIdx >= 0 && nextIdx < trailSeq.length) {
-          setPick({ kind: 'trail', id: trailSeq[nextIdx]! });
-          scrollToPicked();
-        }
-        return;
-      }
       const bId = p?.kind === 'edition' ? `edition-${p.n}` : p?.kind === 'recent' ? 'recent' : '';
       const bIdx = bId ? seq.indexOf(bId) : -1;
       const nextIdx = bIdx + dir;
       if (nextIdx >= 0 && nextIdx < seq.length) {
-        const id = seq[nextIdx];
+        const id = seq[nextIdx]!;
         if (id === 'recent') setPick({ kind: 'recent' });
         else setPick({ kind: 'edition', n: Number(id.replace('edition-', '')) });
         scrollToPicked();

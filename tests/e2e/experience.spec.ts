@@ -3,7 +3,7 @@ import { test, expect, type Page } from '@playwright/test';
 const ready = (page: Page, timeout = 15_000) =>
   page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout });
 
-test.describe('reading view, discovery, permalinks, trails and pins', () => {
+test.describe('reading view, discovery, permalinks and pins', () => {
   test('switches between wall and reading view and filters scenes in reading mode', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 860 });
     await page.goto('./ko/');
@@ -51,7 +51,7 @@ test.describe('reading view, discovery, permalinks, trails and pins', () => {
     await expect.poll(() => page.evaluate(() => location.hash)).toBe(`#${targetScene}`);
   });
 
-  test('lab filter and scrubber work on desktop', async ({ page }) => {
+  test('lab filter, scrubber and grouped PickBar stepper buttons work on desktop', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 860 });
     await page.goto('./?actor=deepseek');
     await ready(page);
@@ -59,40 +59,23 @@ test.describe('reading view, discovery, permalinks, trails and pins', () => {
     await expect(page.locator('#pickbar')).toBeVisible();
     await expect(page.locator('#pickbar .pb-name')).toHaveText('DeepSeek');
     expect(await page.locator('.wall .box.scene.on').count()).toBe(7);
-
     await expect(page.locator('nav.scrub')).toBeVisible();
-  });
 
-  test('starter trail steps chronologically through detail dialog', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 860 });
-    await page.goto('./ko/');
+    await page.goto('./ko/?era=2022-11');
     await ready(page);
-
-    await page.locator('header.top .tr-btn').click();
-    await expect(page).toHaveURL(/\?trail=turning-points$/);
-    await expect(page.locator('#pickbar')).toBeVisible();
-    await expect(page.locator('#pickbar .pb-k')).toHaveText('산책로 1/3');
     const [prevBox, nextBox] = await Promise.all([
       page.locator('#pickbar .pb-prev').boundingBox(),
       page.locator('#pickbar .pb-next').boundingBox(),
     ]);
     expect(nextBox!.x - (prevBox!.x + prevBox!.width)).toBeLessThanOrEqual(8);
-
-    // Open the first chronological chip (ChatGPT launch) and step forward to #2 (GPT-4)
-    await page.locator('#pickbar [data-bundle="trail-turning-points"] .pb-chip').first().click();
-    await expect(page.locator('#detail')).toHaveAttribute('open', '');
-    await expect(page.locator('#detail .pos')).toHaveText('1 / 10');
-    await page.locator('#detail .next').click();
-    await expect(page.locator('#detail .pos')).toHaveText('2 / 10');
-    await expect.poll(() => page.evaluate(() => location.hash)).toBe('#2023-03-gpt-4');
   });
 
-  test('pins persist locally and shared ?pins= URL highlights the set without overwriting local storage', async ({ page }) => {
+  test('pins persist locally, top bar stays shift-free, and shared ?pins= URL highlights without overwriting storage', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 860 });
     await page.goto('./ko/');
     await ready(page);
     const beforeBoxes = await Promise.all(
-      ['.top .tp-btn', '.top .vm-btn', '.top .tr-btn', '.top a.gh'].map(s => page.locator(s).boundingBox()),
+      ['.top .tp-btn', '.top .vm-btn', '.top a.gh'].map(s => page.locator(s).boundingBox()),
     );
     await expect(page.locator('.top .tp-kbd')).toHaveText('/');
 
@@ -108,7 +91,7 @@ test.describe('reading view, discovery, permalinks, trails and pins', () => {
 
     // Adding the first pin causes zero layout shift on existing top-bar controls
     const afterBoxes = await Promise.all(
-      ['.top .tp-btn', '.top .vm-btn', '.top .tr-btn', '.top a.gh'].map(s => page.locator(s).boundingBox()),
+      ['.top .tp-btn', '.top .vm-btn', '.top a.gh'].map(s => page.locator(s).boundingBox()),
     );
     expect(afterBoxes).toEqual(beforeBoxes);
 
@@ -154,7 +137,6 @@ test.describe('reading view, discovery, permalinks, trails and pins', () => {
     });
     await page.goto('./ko/#2025-01-deepseek');
     await ready(page);
-    // Allow dialog pre-warming to load share-card module and prepare the PNG
     await page.waitForTimeout(80);
     await page.locator('#detail button[data-share="card"]').tap();
     await expect.poll(() => page.evaluate(() => (window as unknown as { __shared: unknown[] }).__shared.length)).toBe(1);

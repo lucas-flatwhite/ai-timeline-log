@@ -1,4 +1,4 @@
-import { addMatch, currentPick, scrollToPicked, setPick } from './pick.ts';
+import { currentPick, scrollToPicked, setPick } from './pick.ts';
 
 const PIN_KEY = 'atl:pins';
 
@@ -16,15 +16,7 @@ function storeSaved(ids: string[]): void {
   } catch { /* 저장소 차단 시 메모리만 유지 */ }
 }
 
-export function initPinsAndTrails(): void {
-  addMatch('trail', (b, p) => (b.dataset.trails ?? '').split(' ').includes(p.id));
-  const validTrails = new Set([...document.querySelectorAll<HTMLElement>('.tp-list button[data-trail]')].map(b => b.dataset.trail!));
-  const trBtn = document.querySelector<HTMLButtonElement>('.tr-btn');
-  trBtn?.addEventListener('click', () => {
-    if (currentPick()?.kind === 'trail') setPick(null);
-    else if (trBtn.dataset.firstTrail) { setPick({ kind: 'trail', id: trBtn.dataset.firstTrail }); scrollToPicked(); }
-  });
-
+export function initPins(): void {
   const sceneMap = new Map([...document.querySelectorAll<HTMLElement>('#details article.detail:not(.year)')].map(a => [a.dataset.addr!, a]));
   const validScenes = new Set(sceneMap.keys());
   let saved = loadSaved(validScenes), curScene = '';
@@ -105,7 +97,6 @@ export function initPinsAndTrails(): void {
   });
   document.addEventListener('pick', () => {
     const p = currentPick();
-    trBtn?.setAttribute('aria-pressed', String(p?.kind === 'trail'));
     pnTopBtn?.setAttribute('aria-pressed', String(p?.kind === 'pins'));
     if (p?.kind === 'pins') renderChips(p.ids);
   });
@@ -135,9 +126,8 @@ export function initPinsAndTrails(): void {
   });
 
   sync();
-  const q = new URLSearchParams(location.search), tr = q.get('trail'), pn = q.get('pins');
-  if (tr && validTrails.has(tr)) { setPick({ kind: 'trail', id: tr }); scrollToPicked(); }
-  else if (pn) {
+  const pn = new URLSearchParams(location.search).get('pins');
+  if (pn) {
     const ids = pn.split(',').map(s => s.trim()).filter(id => validScenes.has(id));
     if (ids.length) { renderChips(ids); setPick({ kind: 'pins', ids }); scrollToPicked(); }
   }

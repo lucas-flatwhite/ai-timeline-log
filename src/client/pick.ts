@@ -4,7 +4,6 @@
 export type Pick =
   | { kind: 'topic'; id: string }
   | { kind: 'actor'; id: string }
-  | { kind: 'trail'; id: string }
   | { kind: 'pins'; ids: string[] }
   | { kind: 'era'; from: string }
   | { kind: 'q'; q: string }
@@ -32,15 +31,14 @@ let cur: Pick = null;
 const param = (p: Pick): [string, string] | null =>
   p?.kind === 'topic' ? ['topic', p.id]
     : p?.kind === 'actor' ? ['actor', p.id]
-      : p?.kind === 'trail' ? ['trail', p.id]
-        : p?.kind === 'pins' && p.ids.length ? ['pins', p.ids.join(',')]
-          : p?.kind === 'era' ? ['era', `${p.from.slice(0, 4)}-${p.from.slice(4)}`]
-            : p?.kind === 'q' ? ['q', p.q] : null;
+      : p?.kind === 'pins' && p.ids.length ? ['pins', p.ids.join(',')]
+        : p?.kind === 'era' ? ['era', `${p.from.slice(0, 4)}-${p.from.slice(4)}`]
+          : p?.kind === 'q' ? ['q', p.q] : null;
 
 /* 주소와 언어 링크의 쿼리만 바꾼다(해시는 그대로) */
 function withPick(href: string): string {
   const u = new URL(href, location.href);
-  for (const k of ['topic', 'actor', 'trail', 'pins', 'era', 'q']) u.searchParams.delete(k);
+  for (const k of ['topic', 'actor', 'pins', 'era', 'q']) u.searchParams.delete(k);
   const kv = param(cur);
   if (kv) u.searchParams.set(kv[0], kv[1]);
   return u.pathname + u.search + u.hash;

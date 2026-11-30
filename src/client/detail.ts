@@ -20,16 +20,11 @@ export function initDetail(): void {
   const items = new Set(all.filter(b => b.dataset.kind === 'item').map(b => b.dataset.addr!));
   const inSceneBundle = (addr: string) => {
     const p = currentPick();
-    return (p?.kind === 'recent' || p?.kind === 'edition' || p?.kind === 'trail' || p?.kind === 'pins') && !!boxOf.get(addr)?.matches('.scene.on');
+    return (p?.kind === 'recent' || p?.kind === 'edition' || p?.kind === 'pins') && !!boxOf.get(addr)?.matches('.scene.on');
   };
-  /* 강조(주제·시기·검색·새 상자·판·최근·산책로·갈피)가 켜져 있고 지금 주소가 그 안에 있으면 그 사건(또는 장면)들 사이에서만 움직인다. 밖이면 전체 순서 */
+  /* 강조(주제·시기·검색·새 상자·판·최근·갈피)가 켜져 있고 지금 주소가 그 안에 있으면 그 사건(또는 장면)들 사이에서만 움직인다. 밖이면 전체 순서 */
   const orderFor = (addr: string) => {
-    const p = currentPick();
     if (inSceneBundle(addr)) {
-      if (p?.kind === 'trail') {
-        const chips = [...document.querySelectorAll<HTMLAnchorElement>(`#pickbar [data-bundle="trail-${CSS.escape(p.id)}"] .pb-chip[data-scene]`)];
-        if (chips.length) return chips.map(c => c.dataset.scene!).reverse();
-      }
       return [...wall.querySelectorAll<HTMLElement>('.box.scene.on')].map(b => b.dataset.addr!);
     }
     const ps = pickedSeq(), inPick = !!ps && ps.includes(addr);

@@ -21,8 +21,6 @@ export interface BoxView {
   topics: string[];
   /** 장면의 관련 주체(연구소·기업). 연도 판은 [] */
   actors: string[];
-  /** 장면이 속한 추천 산책로 id 목록. 연도 판은 [] */
-  trails: string[];
   /** 장면이 추가된 날. 지난 방문 이후 새 상자 표시에 쓴다. 연도 판에는 없다 */
   added?: string;
   /** 최근 2주 이내 추가 여부 */
@@ -50,13 +48,6 @@ export interface RecentBundleView {
   count: number;
   since: string;
   summary: string;
-  scenes: EditionSceneView[];
-}
-export interface TrailView {
-  id: string;
-  title: string;
-  summary: string;
-  count: number;
   scenes: EditionSceneView[];
 }
 export interface SourceView { url: string; title: string }
@@ -95,8 +86,6 @@ export interface PageView {
   editions: EditionView[];
   /** 최근 2주 업데이트 묶음 */
   recent: RecentBundleView;
-  /** 추천 산책로 묶음 */
-  trails: TrailView[];
   /** 주제 목록(topics.yaml 순서)과 장면 수 */
   topics: { id: string; name: string; count: number }[];
   /** 주요 주체(연구소·기업) 목록과 장면 수 */
@@ -115,9 +104,8 @@ export interface PageView {
     newFirstLine: string; newFirstLabel: string; recentShow: string;
     find: string; findLabel: string; findPlaceholder: string; eras: string; eraShow: string; eraPrev: string; eraNext: string; eraText: string;
     viewRead: string; viewWall: string; orderNewest: string; orderOldest: string; openScene: string; related: string; scrubLabel: string; actors: string;
-    trails: string; trailStart: string;
     pinsTop: string; pinsShow: string; pinsShare: string; pinsTable: string; pinsClearAll: string; tableCols: [string, string, string];
-    pick: { era: string; topic: string; actor: string; trail: string; pins: string; find: string; new: string; clear: string; boxes: string; box1: string; none: string };
+    pick: { era: string; topic: string; actor: string; pins: string; find: string; new: string; clear: string; boxes: string; box1: string; none: string };
   };
   dialog: { prev: string; next: string; close: string; fix: string; sources: string; sceneSources: string };
   share: {
@@ -223,14 +211,6 @@ export function buildView(c: Content, locale: Locale, today: string = todayISO()
   const scenes: SceneDetail[] = [];
   const sceneIndexById = new Map(c.scenes.map((s, idx) => [s.id, idx]));
   const sceneActorsMap = new Map(c.scenes.map(s => [s.id, actorsForScene(s)]));
-  const sceneTrailsMap = new Map<string, string[]>();
-  for (const tr of c.trails ?? []) {
-    for (const sid of tr.scenes) {
-      const list = sceneTrailsMap.get(sid) ?? [];
-      list.push(tr.id);
-      sceneTrailsMap.set(sid, list);
-    }
-  }
 
   const buildRelated = (s: Content['scenes'][number], idx: number): RelatedSceneView[] => {
     const out: RelatedSceneView[] = [];
@@ -278,7 +258,6 @@ export function buildView(c: Content, locale: Locale, today: string = todayISO()
     const sceneEdition = editionByDate.get(s.added);
 
     const sceneActors = sceneActorsMap.get(s.id) ?? [];
-    const sceneTrails = sceneTrailsMap.get(s.id) ?? [];
     // 최근 추가·보강 표시: 장면 날짜 줄과 그 사건들의 날짜 줄 끝에 똑같이 붙인다
     let mark = '';
     if (isAddedRecent) mark += ` · ${t.added(formatDot(s.added))}`;
@@ -288,7 +267,7 @@ export function buildView(c: Content, locale: Locale, today: string = todayISO()
       box: {
         kind: 'scene', addr: s.id, date: sceneDate, glyph: text.glyph ?? s.print.glyph,
         pattern: s.print.pattern, angle: s.print.angle, motif: s.print.motif, seed: hashSeed(s.id),
-        scene: s.id, label: `${sceneDate} · ${text.title}`, off: false, topics: s.topics, actors: sceneActors, trails: sceneTrails, added: s.added,
+        scene: s.id, label: `${sceneDate} · ${text.title}`, off: false, topics: s.topics, actors: sceneActors, added: s.added,
         recent: isAddedRecent, edition: sceneEdition,
       },
     });
@@ -303,7 +282,7 @@ export function buildView(c: Content, locale: Locale, today: string = todayISO()
           kind: 'item', addr, date, glyph: glyphFor(it.glyph, locale),
           pattern: s.print.pattern === 'c' ? 'h' : s.print.pattern, angle: s.print.angle, motif: 'none',
           seed: hashSeed(addr), pic: it.pic, scene: s.id, label: `${date} · ${body}`, off: false,
-          topics: s.topics, actors: sceneActors, trails: sceneTrails, added: s.added,
+          topics: s.topics, actors: sceneActors, added: s.added,
           recent: isAddedRecent, edition: sceneEdition,
         },
       });
@@ -335,7 +314,7 @@ export function buildView(c: Content, locale: Locale, today: string = todayISO()
       kind: 'year', date: y, order: 0, seq: +y,
       box: {
         kind: 'year', addr: `year-${y}`, date: y, glyph: y, pattern: 'd', angle: +y % 2 ? -22 : 22,
-        motif: 'none', seed: +y, label: yt ? `${y} · ${yt.title}` : y, off: !yt, topics: [], actors: [], trails: [],
+        motif: 'none', seed: +y, label: yt ? `${y} · ${yt.title}` : y, off: !yt, topics: [], actors: [],
         recent: false, edition: undefined,
       },
     });
@@ -387,21 +366,6 @@ export function buildView(c: Content, locale: Locale, today: string = todayISO()
     scenes: recentScenesList,
   };
 
-  const sceneById = new Map(c.scenes.map(s => [s.id, s]));
-  const trails: TrailView[] = (c.trails ?? []).map(tr => {
-    const trScenes = tr.scenes
-      .map(id => sceneById.get(id))
-      .filter((s): s is Content['scenes'][number] => !!s)
-      .map(toShortcut);
-    return {
-      id: tr.id,
-      title: tr[locale].title,
-      summary: tr[locale].summary,
-      count: trScenes.length,
-      scenes: trScenes,
-    };
-  });
-
   const title = site.name;
   const poster = latestPosterEdition(c);
   // 시기: from·to는 주소(?era=)에 맞춰 YYYYMM. 화면에는 YYYY.MM으로 적고, 끝이 없는 시기는 마지막으로 고친 날(asOf)까지.
@@ -425,7 +389,7 @@ export function buildView(c: Content, locale: Locale, today: string = todayISO()
     },
     cover: { glyph: fill(st.heroGlyph.wide, vars), tpl: st.heroGlyph.wide, start: site.start, lede: fill(st.lede, vars), ledeTpl: fill(st.lede, { ...vars, todayLong: '{todayLong}' }) },
     boxes, scenes, years, pics: c.pics,
-    editions, recent, trails,
+    editions, recent,
     topics: Object.entries(c.topics).map(([id, v]) => ({ id, name: v[locale], count: c.scenes.filter(s => s.topics.includes(id)).length })),
     actors: ACTORS
       .map(a => ({ id: a.id, name: a.name, count: c.scenes.filter(s => sceneActorsMap.get(s.id)?.includes(a.id)).length }))
@@ -444,10 +408,9 @@ export function buildView(c: Content, locale: Locale, today: string = todayISO()
       find: t.find, findLabel: t.findLabel, findPlaceholder: t.findPlaceholder, eras: t.eras, eraShow: t.eraShow, eraPrev: t.eraPrev, eraNext: t.eraNext, eraText: t.eraText,
       viewRead: t.viewRead, viewWall: t.viewWall, orderNewest: t.orderNewest, orderOldest: t.orderOldest,
       openScene: t.openScene, related: t.related, scrubLabel: t.scrubLabel, actors: t.actors,
-      trails: t.trails, trailStart: t.trailStart,
       pinsTop: t.pinsTop, pinsShow: t.pinsShow, pinsShare: t.pinsShare, pinsTable: t.pinsTable, pinsClearAll: t.pinsClearAll, tableCols: t.tableCols,
       pick: {
-        era: t.pickEra('{i}', '{n}'), topic: t.pickTopic, actor: t.pickActor, trail: t.pickTrail, pins: t.pickPins,
+        era: t.pickEra('{i}', '{n}'), topic: t.pickTopic, actor: t.pickActor, pins: t.pickPins,
         find: t.pickFind, new: t.pickNew, clear: t.pickClear,
         boxes: t.boxes('{n}'), box1: t.boxes('1'), none: t.noBoxes,
       },

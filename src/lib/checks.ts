@@ -147,20 +147,6 @@ export function checkContent(c: Content): { errors: string[]; warnings: string[]
     warnings.push(`editions.yaml: edition ${lastPoster.n} has no files yet; after the Release run npm run poster:pull -- --edition ${lastPoster.n}`);
   }
 
-  // 산책로: 중복 id, 모르는 장면 id 검사 및 문체 검사
-  const trailIds = new Set<string>();
-  for (const tr of c.trails ?? []) {
-    if (trailIds.has(tr.id)) errors.push(`trails.yaml: duplicate trail id "${tr.id}"`);
-    trailIds.add(tr.id);
-    for (const sid of tr.scenes) {
-      if (!sceneById.has(sid)) errors.push(`trails.yaml ${tr.id}: scene "${sid}" does not exist`);
-    }
-    for (const loc of ['ko', 'en'] as const) {
-      add(`trails.yaml ${tr.id}.${loc}.title`, tr[loc].title, true);
-      add(`trails.yaml ${tr.id}.${loc}.summary`, tr[loc].summary, true);
-    }
-  }
-
   // 사이트 소개글은 "현재까지"처럼 상대 시간을 써도 된다(relative=false)
   for (const loc of ['ko', 'en'] as const) {
     const t = c.site[loc];

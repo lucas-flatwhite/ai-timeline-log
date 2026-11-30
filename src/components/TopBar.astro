@@ -19,14 +19,6 @@ const u = view.ui;
       {/* 지난 방문 이후 새 상자가 있으면 스크립트가 문구를 채워 보인다(알림 쪽지를 닫은 뒤에도 고를 수 있게) */}
       <ul class="tp-new" hidden><li><button type="button" data-new></button></li></ul>
       <ul class="tp-pins" hidden data-tpl={u.pinsShow}><li><button type="button" data-pins></button></li></ul>
-      {view.trails.length > 0 && (
-        <>
-          <h3 class="tp-h">{u.trails}</h3>
-          <ul>
-            {view.trails.map(tr => <li><button type="button" data-trail={tr.id} data-name={tr.title}><span class="tp-t">{tr.title}</span><span class="tp-s">{tr.count}</span></button></li>)}
-          </ul>
-        </>
-      )}
       <h3 class="tp-h">{u.eras}</h3>
       <ul>{view.eras.map((e, i) => <li><button type="button" data-era={e.from}><span class="tp-i">{i + 1}</span><span class="tp-t">{e.title}</span><span class="tp-s">{e.span}</span></button></li>)}</ul>
       <h3 class="tp-h">{u.topic}</h3>
@@ -45,7 +37,6 @@ const u = view.ui;
     </div>
   </div>
   <button class="vm-btn" type="button" data-view-toggle aria-pressed="false" data-read={u.viewRead} data-wall={u.viewWall}>{u.viewRead}</button>
-  {view.trails.length > 0 && <button class="tr-btn" type="button" aria-pressed="false" data-first-trail={view.trails[0]!.id}>{u.trailStart}</button>}
   <button class="pn-btn" type="button" data-empty="1" tabindex="-1" aria-hidden="true" aria-pressed="false" data-tpl={u.pinsTop}>{u.pinsTop.replace('{n}', '0')}</button>
   <a class="gh" href={view.repo.href} target="_blank" rel="noopener" aria-label={view.repo.label} title={view.repo.label}><GithubIcon /></a>
   <LangSwitch view={view} />

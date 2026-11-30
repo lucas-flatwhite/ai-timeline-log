@@ -81,13 +81,6 @@ export const editionsSchema = z.array(z.object({
   n: z.number().int().positive(), date: dayDate, poster: z.boolean().default(false), ko: text, en: text,
   files: z.object({ ko: posterFileSet, en: posterFileSet }).optional(),
 })).min(1);
-const trailText = z.object({ title: text, summary: text });
-export const trailsSchema = z.array(z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/),
-  ko: trailText,
-  en: trailText,
-  scenes: z.array(text).min(3),
-}));
 
 export type Scene = z.output<typeof sceneSchema>;
 export type Site = z.output<typeof siteSchema>;
@@ -100,4 +93,3 @@ export type Pics = z.output<typeof picsSchema>;
 export type Source = z.output<typeof sourcesSchema>[number];
 export type Topics = z.output<typeof topicsSchema>;
 export type Edition = z.output<typeof editionsSchema>[number];
-export type Trail = z.output<typeof trailsSchema>[number];

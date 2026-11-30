@@ -28,16 +28,13 @@ export function initFind(): void {
   btn.addEventListener('click', () => open(list.hidden));
   tp.querySelector('.tp-kbd')?.addEventListener('click', () => open(list.hidden));
   list.addEventListener('click', e => {
-    const b = (e.target as Element).closest<HTMLButtonElement>('button[data-topic], button[data-actor], button[data-trail], button[data-pins], button[data-era], button[data-new]');
+    const b = (e.target as Element).closest<HTMLButtonElement>('button[data-topic], button[data-actor], button[data-pins], button[data-era], button[data-new]');
     if (!b) return;
     if (b.dataset.topic !== undefined) {
       const id = b.dataset.topic;
       setPick(id ? { kind: 'topic', id } : null);
     } else if (b.dataset.actor !== undefined) {
       setPick({ kind: 'actor', id: b.dataset.actor });
-      scrollToPicked();
-    } else if (b.dataset.trail !== undefined) {
-      setPick({ kind: 'trail', id: b.dataset.trail });
       scrollToPicked();
     } else if (b.dataset.pins !== undefined) {
       document.dispatchEvent(new CustomEvent('show-pins'));
@@ -77,8 +74,6 @@ export function initFind(): void {
     btn.setAttribute('aria-pressed', String(!!p && p.kind !== 'new' && p.kind !== 'recent'));
     topics.forEach(b => b.setAttribute('aria-current', String(p?.kind === 'topic' && b.dataset.topic === p.id)));
     actors.forEach(b => b.setAttribute('aria-current', String(p?.kind === 'actor' && b.dataset.actor === p.id)));
-    list.querySelectorAll<HTMLButtonElement>('button[data-trail]').forEach(b =>
-      b.setAttribute('aria-current', String(p?.kind === 'trail' && b.dataset.trail === p.id)));
     list.querySelector('button[data-pins]')?.setAttribute('aria-current', String(p?.kind === 'pins'));
     list.querySelector('button[data-new]')?.setAttribute('aria-current', String(p?.kind === 'new' || p?.kind === 'recent'));
     list.querySelectorAll<HTMLButtonElement>('button[data-era]').forEach(b =>
