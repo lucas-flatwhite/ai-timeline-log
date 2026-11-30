@@ -24,15 +24,17 @@ test.describe('reading view, discovery, permalinks, trails and pins', () => {
     const visibleArticles = page.locator('#details article.detail:not(.year):visible');
     expect(await visibleArticles.count()).toBe(14);
 
-    // Clear filter and switch reading view to chronological order
+    // Clear filter and switch reading view to chronological order (verifies real DOM order)
     await page.locator('#pickbar .pb-x').click();
     await page.locator('#details .rd-ord[data-order-set="asc"]').click();
     await expect(page).toHaveURL(/order=asc/);
-    const [y22, y26] = await Promise.all([
-      page.locator('#details [data-year-group="2022"]').boundingBox(),
-      page.locator('#details [data-year-group="2026"]').boundingBox(),
-    ]);
-    expect(y22!.y).toBeLessThan(y26!.y);
+    const groupYears = await page.locator('#details .yr-group').evaluateAll(
+      els => els.map(e => (e as HTMLElement).dataset.yearGroup),
+    );
+    expect(groupYears).toEqual(['2022', '2023', '2024', '2025', '2026']);
+    await expect(page.locator('#details article.detail:not(.year)').first()).toHaveAttribute('id', '2022-11-chatgpt');
+    const itemDates = await page.locator('#details [id="2022-11-chatgpt"] ol.items > li .date').allTextContents();
+    expect(itemDates[0]! <= itemDates.at(-1)!).toBe(true);
   });
 
   test('connected scenes and topic chips work inside detail dialog', async ({ page }) => {
@@ -87,9 +89,14 @@ test.describe('reading view, discovery, permalinks, trails and pins', () => {
 
   test('pins persist locally and shared ?pins= URL highlights the set without overwriting local storage', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 860 });
-    await page.goto('./ko/#2025-01-deepseek');
+    await page.goto('./ko/');
     await ready(page);
+    const beforeBoxes = await Promise.all(
+      ['.top .tp-btn', '.top .vm-btn', '.top .tr-btn', '.top a.gh'].map(s => page.locator(s).boundingBox()),
+    );
+    await expect(page.locator('.top .tp-kbd')).toHaveText('/');
 
+    await page.locator('a.box[href="#2025-01-deepseek"]').click();
     const pinBtn = page.locator('#detail [data-pin-btn]');
     await expect(pinBtn).toHaveAttribute('aria-pressed', 'false');
     await pinBtn.click();
@@ -98,6 +105,12 @@ test.describe('reading view, discovery, permalinks, trails and pins', () => {
     await page.locator('#detail .x').click();
     await expect(page.locator('header.top .pn-btn')).toBeVisible();
     await expect(page.locator('header.top .pn-btn')).toHaveText('갈피 1');
+
+    // Adding the first pin causes zero layout shift on existing top-bar controls
+    const afterBoxes = await Promise.all(
+      ['.top .tp-btn', '.top .vm-btn', '.top .tr-btn', '.top a.gh'].map(s => page.locator(s).boundingBox()),
+    );
+    expect(afterBoxes).toEqual(beforeBoxes);
 
     // Pressing '/' opens the Find menu and focuses the search input
     await page.keyboard.press('/');
@@ -119,6 +132,35 @@ test.describe('reading view, discovery, permalinks, trails and pins', () => {
     await ready(page);
     await expect.poll(() => page.evaluate(() => location.pathname + location.hash)).toBe('/ai-timeline-log/ko/#2025-01-deepseek');
     await expect(page.locator('#detail')).toHaveAttribute('open', '');
+  });
+
+  test('touch card share invokes navigator.share synchronously while user activation is active', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    await page.addInitScript(() => {
+      const w = window as unknown as { __shared: { active: boolean; files: number }[] };
+      w.__shared = [];
+      Object.defineProperty(navigator, 'canShare', { value: () => true, configurable: true });
+      Object.defineProperty(navigator, 'share', {
+        value: (data: { files?: File[] }) => {
+          w.__shared.push({
+            active: !!navigator.userActivation?.isActive,
+            files: data.files?.length ?? 0,
+          });
+          return Promise.resolve();
+        },
+        configurable: true,
+      });
+    });
+    await page.goto('./ko/#2025-01-deepseek');
+    await ready(page);
+    // Allow dialog pre-warming to load share-card module and prepare the PNG
+    await page.waitForTimeout(80);
+    await page.locator('#detail button[data-share="card"]').tap();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __shared: unknown[] }).__shared.length)).toBe(1);
+    const shared = await page.evaluate(() => (window as unknown as { __shared: { active: boolean; files: number }[] }).__shared[0]);
+    expect(shared).toEqual({ active: true, files: 1 });
+    await context.close();
   });
 });
 

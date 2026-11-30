@@ -61,7 +61,16 @@ export function initPinsAndTrails(): void {
       if (b && tpPins.dataset.tpl) b.textContent = tpPins.dataset.tpl.replace('{n}', String(saved.length));
     }
     if (pnTopBtn) {
-      pnTopBtn.hidden = !saved.length;
+      const has = saved.length > 0;
+      if (has) {
+        delete pnTopBtn.dataset.empty;
+        pnTopBtn.removeAttribute('tabindex');
+        pnTopBtn.removeAttribute('aria-hidden');
+      } else {
+        pnTopBtn.dataset.empty = '1';
+        pnTopBtn.tabIndex = -1;
+        pnTopBtn.setAttribute('aria-hidden', 'true');
+      }
       if (pnTopBtn.dataset.tpl) pnTopBtn.textContent = pnTopBtn.dataset.tpl.replace('{n}', String(saved.length));
     }
   };

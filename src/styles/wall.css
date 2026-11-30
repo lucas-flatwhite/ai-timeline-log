@@ -8,12 +8,15 @@
 @media (max-width:380px){.top{gap:6px}.top .gh{margin-right:-2px;padding-inline:2px}}
 
 /* 찾기 창: 찾는 말, 시기, 주제. 스크립트가 있을 때만. 위 막대 아래 왼쪽에 펼쳐지고 길면 창 안에서 굴린다 */
-.tp{position:relative;flex:none}
+.tp{position:relative;flex:none;display:inline-flex;align-items:center}
 html:not(.js) .tp,html:not(.js) .vm-btn,html:not(.js) .tr-btn,html:not(.js) .pn-btn{display:none}
-.tp-btn,.vm-btn,.tr-btn,.pn-btn{font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--ink);padding:5px 7px;cursor:pointer;white-space:nowrap}
+.tp-btn,.vm-btn,.tr-btn,.pn-btn{display:inline-flex;align-items:center;height:24px;font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--ink);padding:0 7px;cursor:pointer;white-space:nowrap}
+.tp-kbd{display:inline-flex;align-items:center;height:24px;padding:0 5px;border:1px solid var(--ink);border-left:0;font:500 11px/1 var(--mono);color:var(--ink-2);cursor:pointer;user-select:none}
+.pn-btn[data-empty="1"]{visibility:hidden;pointer-events:none}
 .tp-btn[aria-pressed="true"],.vm-btn[aria-pressed="true"],.tr-btn[aria-pressed="true"],.pn-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .tp-btn:focus-visible,.vm-btn:focus-visible,.tr-btn:focus-visible,.pn-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* 휴대폰에서는 제목(.name)이 잘리지 않도록 위 막대의 보조 단추를 숨기고 찾기 창(.tp-mode, .tp-pins)에서 고르게 한다 */
+@media (hover:none),(max-width:680px){.tp-kbd{display:none}}
 @media (max-width:560px){.top .vm-btn,.top .tr-btn,.top .pn-btn{display:none!important}}
 @media (max-width:680px){.top .pn-btn{display:none!important}}
 @media (min-width:561px){.tp-mode{display:none}}

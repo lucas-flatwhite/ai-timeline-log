@@ -41,6 +41,7 @@ export function initDetail(): void {
     a.dataset.aliases!.split(/\s+/).filter(Boolean).forEach(k => alias.set(k, a.dataset.addr!)));
   /* cur: 지금 보이는 주소. opener: 창을 연 상자(앞뒤로 옮겨 다녀도 바뀌지 않는다. 닫으면 여기로 초점을 돌린다) */
   let cur: string | null = null, opener: HTMLElement | undefined;
+  let shareMod: typeof import('./share-card.ts') | null = null;
 
   /* 주소를 글(장면·연도 article, 사건이면 그 li)로 바꾼다. 모르는 주소면 null */
   function resolve(addr: string): { article: HTMLElement; li?: HTMLElement } | null {
@@ -65,6 +66,10 @@ export function initDetail(): void {
     c.removeAttribute('id');
     c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
     c.querySelectorAll('.src').forEach(e => e.remove());
+    if (document.getElementById('details')?.dataset.order === 'asc') {
+      const ol = c.querySelector('ol.items');
+      if (ol && ol.children.length > 1) ol.replaceChildren(...[...ol.children].reverse());
+    }
     const h = c.querySelector<HTMLElement>('h2');
     if (h) { h.id = 'detail-title'; h.tabIndex = -1; }   // 초점을 둘 곳이 없을 때 제목으로 옮긴다
     /* 목록의 사건은 키보드로도 고를 수 있다(Tab, Enter·Space) */
@@ -111,6 +116,13 @@ export function initDetail(): void {
     syncLang('#' + at);
     document.dispatchEvent(new CustomEvent('detail-open', { detail: at }));
     if (!dlg!.open) { opener = back === undefined ? box : back ?? undefined; dlg!.showModal(); }
+    /* 창이 열릴 때 공유 모듈과 판화 카드를 미리 준비한다(iOS 탭 직후 공유 시트가 막히지 않게) */
+    if (!year) {
+      void import('./share-card.ts').then(m => {
+        shareMod = m;
+        if (cur === at) m.warmShareCard(at, dlg!, body, boxOf);
+      }).catch(() => {});
+    }
     return true;
   }
   const step = (d: number) => {
@@ -161,13 +173,21 @@ export function initDetail(): void {
       if (btn.dataset.label) btn.textContent = btn.dataset.label;
     }, 1500);
   };
-  dtools?.addEventListener('click', async e => {
+  dtools?.addEventListener('click', e => {
     const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-share]');
     if (!btn || !cur) return;
-    try {
-      const { runDetailShare } = await import('./share-card.ts');
-      if (await runDetailShare(btn.dataset.share!, cur, dlg, body, src, boxOf)) flashBtn(btn);
-    } catch { /* 무시 */ }
+    const kind = btn.dataset.share!;
+    if (kind === 'card' && shareMod) {
+      /* 이미 불러온 모듈로 await 없이 즉시 호출해 iOS 사용자 활성화를 지킨다 */
+      void shareMod.shareOrDownloadCard(cur, dlg, body, boxOf).then(ok => { if (ok) flashBtn(btn); }).catch(() => {});
+      return;
+    }
+    void import('./share-card.ts').then(m => {
+      shareMod = m;
+      return kind === 'card'
+        ? m.shareOrDownloadCard(cur!, dlg, body, boxOf)
+        : m.runTextShare(kind, cur!, dlg, body, src);
+    }).then(ok => { if (ok) flashBtn(btn); }).catch(() => {});
   });
   /* ← 과거, → 최신. 끝에서 버튼이 꺼지면 초점이 창 밖으로 빠질 수 있어 문서에서 듣는다 */
   document.addEventListener('keydown', e => {

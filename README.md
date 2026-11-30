@@ -12,7 +12,7 @@ https://lucasflatwhite.com/ai-timeline-log/
 
 - A wall of black-and-white woodcut boxes, newest first, with a reading view (`?view=read`, newest-first or chronological) for reading straight through.
 - Open a box for the story, its sources, connected scenes and share tools (scene permalinks with woodcut social cards, citations and square PNG cards).
-- Follow starter trails (`?trail=`), topics (`?topic=`) or labs (`?actor=`), or pin scenes to share a custom set (`?pins=`) and copy it as a Markdown table.
+- Follow starter trails (`?trail=`), topics (`?topic=`) or labs (`?actor=`), press `/` to search right away, or pin scenes to share a custom set (`?pins=`) and copy it as a Markdown table.
 - Each scene is written in English and Korean. Factual corrections are recorded in the scene.
 - Printable edition posters in [Releases](https://github.com/lucas-flatwhite/ai-timeline-log/releases), plus JSON, RSS and plain-text exports for reading elsewhere.
 

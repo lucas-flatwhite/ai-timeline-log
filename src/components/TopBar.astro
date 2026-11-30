@@ -9,7 +9,7 @@ const u = view.ui;
   <b class="name">{view.name}</b>
   {/* 찾기: 검색, 시기, 주제를 한 창에 둔다. 고르면 그 상자만 남기고 흐리게 한다. 스크립트가 있을 때만 보인다(html.js) */}
   <div class="tp">
-    <button class="tp-btn" type="button" aria-expanded="false" aria-controls="tp-list">{u.find}</button>
+    <button class="tp-btn" type="button" aria-expanded="false" aria-controls="tp-list" title={`${u.find} (/)`}>{u.find}</button><kbd class="tp-kbd" aria-hidden="true">/</kbd>
     <div id="tp-list" class="tp-list" hidden>
       <p class="tp-q">
         <input type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder={u.findPlaceholder} aria-label={u.findLabel} aria-describedby="tp-n">
@@ -46,7 +46,7 @@ const u = view.ui;
   </div>
   <button class="vm-btn" type="button" data-view-toggle aria-pressed="false" data-read={u.viewRead} data-wall={u.viewWall}>{u.viewRead}</button>
   {view.trails.length > 0 && <button class="tr-btn" type="button" aria-pressed="false" data-first-trail={view.trails[0]!.id}>{u.trailStart}</button>}
-  <button class="pn-btn" type="button" hidden aria-pressed="false" data-tpl={u.pinsTop}></button>
+  <button class="pn-btn" type="button" data-empty="1" tabindex="-1" aria-hidden="true" aria-pressed="false" data-tpl={u.pinsTop}>{u.pinsTop.replace('{n}', '0')}</button>
   <a class="gh" href={view.repo.href} target="_blank" rel="noopener" aria-label={view.repo.label} title={view.repo.label}><GithubIcon /></a>
   <LangSwitch view={view} />
   <a class="report" href={view.report.href} target="_blank" rel="noopener" data-report aria-haspopup="dialog">{view.report.label}</a>

@@ -41,7 +41,7 @@ export function checkContent(c: Content): { errors: string[]; warnings: string[]
     if (text) pieces.push({ where, text, relative });
   };
 
-  const sceneIds = new Set(c.scenes.map(s => s.id));
+  const sceneById = new Map(c.scenes.map(s => [s.id, s]));
 
   for (const s of c.scenes) {
     const sw = `scene ${s.id}`;
@@ -88,10 +88,12 @@ export function checkContent(c: Content): { errors: string[]; warnings: string[]
     for (const t of s.topics) if (!(t in c.topics)) errors.push(`${sw}: topic "${t}" is not in topics.yaml`);
     if (s.topics.length === 0 && Object.keys(c.topics).length > 0) warnings.push(`${sw}: has no topic`);
 
-    // 이어지는 장면: 자기 자신이거나 모르는 장면 id면 오류
+    // 이어지는 장면: 자기 자신이거나 모르는 장면 id이거나, 반대쪽에서 되돌아 연결하지 않았으면 오류
     for (const r of s.related) {
+      const target = sceneById.get(r);
       if (r === s.id) errors.push(`${sw}: related contains itself "${r}"`);
-      else if (!sceneIds.has(r)) errors.push(`${sw}: related scene "${r}" does not exist`);
+      else if (!target) errors.push(`${sw}: related scene "${r}" does not exist`);
+      else if (!target.related.includes(s.id)) errors.push(`${sw}: related scene "${r}" does not link back to "${s.id}"`);
     }
 
     // 첫 판 이후에 더한 장면은 장면이나 사건에 출처가 하나는 있어야 한다.
@@ -151,7 +153,7 @@ export function checkContent(c: Content): { errors: string[]; warnings: string[]
     if (trailIds.has(tr.id)) errors.push(`trails.yaml: duplicate trail id "${tr.id}"`);
     trailIds.add(tr.id);
     for (const sid of tr.scenes) {
-      if (!sceneIds.has(sid)) errors.push(`trails.yaml ${tr.id}: scene "${sid}" does not exist`);
+      if (!sceneById.has(sid)) errors.push(`trails.yaml ${tr.id}: scene "${sid}" does not exist`);
     }
     for (const loc of ['ko', 'en'] as const) {
       add(`trails.yaml ${tr.id}.${loc}.title`, tr[loc].title, true);

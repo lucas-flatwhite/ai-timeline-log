@@ -95,9 +95,9 @@ export function pickedSeq(): string[] | null {
 /** 고른 상자 가운데 첫(가장 최신) 상자가 위 막대와 강조 띠 바로 아래에 오도록 내린다 */
 export function scrollToPicked(): void {
   const read = document.documentElement.dataset.view === 'read';
-  const asc = document.getElementById('details')?.dataset.order === 'asc';
-  const list = read ? [...document.querySelectorAll<HTMLElement>('#details article.detail.on:not(.year)')] : [];
-  const b = read ? (asc ? list.at(-1) : list[0]) : document.querySelector<HTMLElement>('.wall .box.on');
+  const b = read
+    ? document.querySelector<HTMLElement>('#details article.detail.on:not(.year)')
+    : document.querySelector<HTMLElement>('.wall .box.on');
   if (!b) return;
   const over = [...document.querySelectorAll<HTMLElement>('.top, #pickbar')].reduce((h, e) => h + (e.hidden ? 0 : e.offsetHeight), 0);
   /* 휴대폰에서는 시기 글이 띠 아래에 겹쳐 뜬다(흐름 밖). 그 높이만큼 더 비워 둔다 */

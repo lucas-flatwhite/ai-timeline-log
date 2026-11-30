@@ -28,9 +28,20 @@ export function setReadView(read: boolean): void {
   document.dispatchEvent(new CustomEvent('viewchange'));
 }
 
+function reverseChildren(el: Element | null): void {
+  if (el && el.children.length > 1) el.replaceChildren(...[...el.children].reverse());
+}
+
+/* 스크린리더와 Tab 초점 순서도 함께 바뀌도록 실제 HTML(DOM) 순서를 뒤집는다 */
 export function setReadOrder(asc: boolean): void {
   const details = document.getElementById('details');
   if (!details) return;
+  const wasAsc = details.dataset.order === 'asc';
+  if (wasAsc !== asc) {
+    reverseChildren(details.querySelector('.rd-groups'));
+    details.querySelectorAll('.yr-scenes').forEach(reverseChildren);
+    details.querySelectorAll('article.detail:not(.year) > ol.items').forEach(reverseChildren);
+  }
   if (asc) details.dataset.order = 'asc';
   else delete details.dataset.order;
   details.querySelectorAll<HTMLButtonElement>('.rd-ord[data-order-set]').forEach(b => {

@@ -8,8 +8,6 @@ html:not(.js) .rd-bar,html:not(.js) .rd-yhead{display:none}
 .rd-ord{font:500 11.5px/1.2 var(--mono);padding:5px 9px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
 .rd-ord[aria-pressed="true"],.rd-ord:hover,.rd-ord:focus-visible{background:var(--ink);color:var(--paper);outline:none}
 .rd-yhead{padding:36px 0 22px;border-top:4px solid var(--ink);font:400 30px/1.15 var(--display)}
-#details[data-order="asc"] .rd-groups,#details[data-order="asc"] .yr-scenes,#details[data-order="asc"] .detail .items{display:flex;flex-direction:column-reverse}
-#details[data-order="asc"] .detail .items{gap:10px}
 #details .detail,#details li,.rd-yhead{scroll-margin-top:8px}   /* html의 scroll-padding-top(위 막대)에 더해진다 */
 #details .detail{padding:28px 0;border-top:2px solid var(--ink)}
 #details .detail.year{padding:36px 0 22px;border-top:4px solid var(--ink)}

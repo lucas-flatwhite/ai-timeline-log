@@ -26,6 +26,7 @@ export function initFind(): void {
   const close = () => { open(false); btn.focus(); };
 
   btn.addEventListener('click', () => open(list.hidden));
+  tp.querySelector('.tp-kbd')?.addEventListener('click', () => open(list.hidden));
   list.addEventListener('click', e => {
     const b = (e.target as Element).closest<HTMLButtonElement>('button[data-topic], button[data-actor], button[data-trail], button[data-pins], button[data-era], button[data-new]');
     if (!b) return;
