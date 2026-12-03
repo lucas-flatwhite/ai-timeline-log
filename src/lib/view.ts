@@ -104,8 +104,8 @@ export interface PageView {
     newFirstLine: string; newFirstLabel: string; recentShow: string;
     find: string; findLabel: string; findPlaceholder: string; eras: string; eraShow: string; eraPrev: string; eraNext: string; eraText: string;
     viewRead: string; viewWall: string; orderNewest: string; orderOldest: string; openScene: string; related: string; scrubLabel: string; actors: string;
-    pinsTop: string; pinsShow: string; pinsShare: string; pinsTable: string; pinsClearAll: string; tableCols: [string, string, string];
-    pick: { era: string; topic: string; actor: string; pins: string; find: string; new: string; clear: string; boxes: string; box1: string; none: string };
+    pinsTop: string; pinsShow: string; pinsShare: string; pinsTable: string; pinsClose: string; pinsClearAll: string; tableCols: [string, string, string];
+    pick: { era: string; topic: string; actor: string; pins: string; pinsShared: string; find: string; new: string; clear: string; boxes: string; box1: string; none: string };
   };
   dialog: { prev: string; next: string; close: string; fix: string; sources: string; sceneSources: string };
   share: {
@@ -408,9 +408,9 @@ export function buildView(c: Content, locale: Locale, today: string = todayISO()
       find: t.find, findLabel: t.findLabel, findPlaceholder: t.findPlaceholder, eras: t.eras, eraShow: t.eraShow, eraPrev: t.eraPrev, eraNext: t.eraNext, eraText: t.eraText,
       viewRead: t.viewRead, viewWall: t.viewWall, orderNewest: t.orderNewest, orderOldest: t.orderOldest,
       openScene: t.openScene, related: t.related, scrubLabel: t.scrubLabel, actors: t.actors,
-      pinsTop: t.pinsTop, pinsShow: t.pinsShow, pinsShare: t.pinsShare, pinsTable: t.pinsTable, pinsClearAll: t.pinsClearAll, tableCols: t.tableCols,
+      pinsTop: t.pinsTop, pinsShow: t.pinsShow, pinsShare: t.pinsShare, pinsTable: t.pinsTable, pinsClose: t.pinsClose, pinsClearAll: t.pinsClearAll, tableCols: t.tableCols,
       pick: {
-        era: t.pickEra('{i}', '{n}'), topic: t.pickTopic, actor: t.pickActor, pins: t.pickPins,
+        era: t.pickEra('{i}', '{n}'), topic: t.pickTopic, actor: t.pickActor, pins: t.pickPins, pinsShared: t.pickPinsShared,
         find: t.pickFind, new: t.pickNew, clear: t.pickClear,
         boxes: t.boxes('{n}'), box1: t.boxes('1'), none: t.noBoxes,
       },

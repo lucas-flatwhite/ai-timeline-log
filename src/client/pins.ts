@@ -72,7 +72,8 @@ export function initPins(): void {
     saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id];
     storeSaved(saved);
     sync();
-    if (currentPick()?.kind === 'pins') {
+    const p = currentPick();
+    if (p?.kind === 'pins' && !p.shared) {
       if (saved.length) { renderChips(saved); setPick({ kind: 'pins', ids: [...saved] }); }
       else setPick(null);
     }
@@ -92,16 +93,22 @@ export function initPins(): void {
   };
   document.addEventListener('show-pins', openPins);
   pnTopBtn?.addEventListener('click', () => {
-    if (currentPick()?.kind === 'pins') setPick(null);
+    const p = currentPick();
+    if (p?.kind === 'pins' && !p.shared) setPick(null);
     else openPins();
   });
+  const bundle = document.getElementById('bundle-pins');
+  const clearBtn = bundle?.querySelector<HTMLButtonElement>('button[data-pin-act="clear"]');
+  const closeBtn = bundle?.querySelector<HTMLButtonElement>('button[data-pin-act="close"]');
   document.addEventListener('pick', () => {
     const p = currentPick();
-    pnTopBtn?.setAttribute('aria-pressed', String(p?.kind === 'pins'));
+    const shared = p?.kind === 'pins' && !!p.shared;
+    pnTopBtn?.setAttribute('aria-pressed', String(p?.kind === 'pins' && !shared));
+    if (clearBtn) clearBtn.hidden = shared;
+    if (closeBtn) closeBtn.hidden = !shared;
     if (p?.kind === 'pins') renderChips(p.ids);
   });
 
-  const bundle = document.getElementById('bundle-pins');
   bundle?.addEventListener('click', async e => {
     const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-pin-act]');
     if (!btn) return;
@@ -120,7 +127,10 @@ export function initPins(): void {
         const { copyPinsMarkdownTable } = await import('./export-pins.ts');
         if (await copyPinsMarkdownTable(ids, sceneMap, JSON.parse(bundle.dataset.cols || '[]'))) flash();
       } catch { /* 무시 */ }
+    } else if (act === 'close') {
+      setPick(null);
     } else if (act === 'clear') {
+      if (p?.kind === 'pins' && p.shared) { setPick(null); return; }
       saved = []; storeSaved(saved); sync(); setPick(null);
     }
   });
@@ -128,7 +138,7 @@ export function initPins(): void {
   sync();
   const pn = new URLSearchParams(location.search).get('pins');
   if (pn) {
-    const ids = pn.split(',').map(s => s.trim()).filter(id => validScenes.has(id));
-    if (ids.length) { renderChips(ids); setPick({ kind: 'pins', ids }); scrollToPicked(); }
+    const ids = [...new Set(pn.split(',').map(s => s.trim()).filter(id => validScenes.has(id)))];
+    if (ids.length) { renderChips(ids); setPick({ kind: 'pins', ids, shared: true }); scrollToPicked(); }
   }
 }

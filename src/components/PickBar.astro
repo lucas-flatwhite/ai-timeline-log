@@ -7,7 +7,7 @@ const p = view.ui.pick;
 const seq = [...view.editions.map(e => `edition-${e.n}`), 'recent'];
 ---
 <div class="pickbar" id="pickbar" hidden
-  data-era={p.era} data-topic={p.topic} data-actor={p.actor} data-pins={p.pins} data-find={p.find} data-new={p.new} data-recent={view.ui.recentShow}
+  data-era={p.era} data-topic={p.topic} data-actor={p.actor} data-pins={p.pins} data-pins-shared={p.pinsShared} data-find={p.find} data-new={p.new} data-recent={view.ui.recentShow}
   data-edition-k={view.lang === 'ko' ? '판' : 'Edition'}
   data-seq={JSON.stringify(seq)}
   data-boxes={p.boxes} data-box1={p.box1} data-none={p.none}>
@@ -50,6 +50,7 @@ const seq = [...view.editions.map(e => `edition-${e.n}`), 'recent'];
       <p class="pb-acts">
         <button type="button" class="pb-act" data-pin-act="share" data-label={view.ui.pinsShare} data-ok={view.share.copied}>{view.ui.pinsShare}</button>
         <button type="button" class="pb-act" data-pin-act="table" data-label={view.ui.pinsTable} data-ok={view.share.copied}>{view.ui.pinsTable}</button>
+        <button type="button" class="pb-act" data-pin-act="close" hidden>{view.ui.pinsClose}</button>
         <button type="button" class="pb-act" data-pin-act="clear">{view.ui.pinsClearAll}</button>
       </p>
     </div>

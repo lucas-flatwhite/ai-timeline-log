@@ -74,7 +74,7 @@ export function initFind(): void {
     btn.setAttribute('aria-pressed', String(!!p && p.kind !== 'new' && p.kind !== 'recent'));
     topics.forEach(b => b.setAttribute('aria-current', String(p?.kind === 'topic' && b.dataset.topic === p.id)));
     actors.forEach(b => b.setAttribute('aria-current', String(p?.kind === 'actor' && b.dataset.actor === p.id)));
-    list.querySelector('button[data-pins]')?.setAttribute('aria-current', String(p?.kind === 'pins'));
+    list.querySelector('button[data-pins]')?.setAttribute('aria-current', String(p?.kind === 'pins' && !p.shared));
     list.querySelector('button[data-new]')?.setAttribute('aria-current', String(p?.kind === 'new' || p?.kind === 'recent'));
     list.querySelectorAll<HTMLButtonElement>('button[data-era]').forEach(b =>
       b.setAttribute('aria-current', String(p?.kind === 'era' && b.dataset.era === p.from)));

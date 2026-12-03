@@ -61,10 +61,6 @@ export function initDetail(): void {
     c.removeAttribute('id');
     c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
     c.querySelectorAll('.src').forEach(e => e.remove());
-    if (document.getElementById('details')?.dataset.order === 'asc') {
-      const ol = c.querySelector('ol.items');
-      if (ol && ol.children.length > 1) ol.replaceChildren(...[...ol.children].reverse());
-    }
     const h = c.querySelector<HTMLElement>('h2');
     if (h) { h.id = 'detail-title'; h.tabIndex = -1; }   // 초점을 둘 곳이 없을 때 제목으로 옮긴다
     /* 목록의 사건은 키보드로도 고를 수 있다(Tab, Enter·Space) */

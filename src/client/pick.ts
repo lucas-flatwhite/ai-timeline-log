@@ -4,7 +4,7 @@
 export type Pick =
   | { kind: 'topic'; id: string }
   | { kind: 'actor'; id: string }
-  | { kind: 'pins'; ids: string[] }
+  | { kind: 'pins'; ids: string[]; shared?: boolean }
   | { kind: 'era'; from: string }
   | { kind: 'q'; q: string }
   | { kind: 'new' }
@@ -31,7 +31,7 @@ let cur: Pick = null;
 const param = (p: Pick): [string, string] | null =>
   p?.kind === 'topic' ? ['topic', p.id]
     : p?.kind === 'actor' ? ['actor', p.id]
-      : p?.kind === 'pins' && p.ids.length ? ['pins', p.ids.join(',')]
+      : p?.kind === 'pins' && p.shared && p.ids.length ? ['pins', p.ids.join(',')]
         : p?.kind === 'era' ? ['era', `${p.from.slice(0, 4)}-${p.from.slice(4)}`]
           : p?.kind === 'q' ? ['q', p.q] : null;
 
