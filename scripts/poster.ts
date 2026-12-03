@@ -19,7 +19,7 @@ const BAND: Record<Locale, { edition: (n: number) => string; counts: (s: number,
   en: { edition: n => `Edition ${n}`, counts: (s, i, d) => `${s} scenes · ${i} events · ${d}` },
 };
 const CSS = `html,body{background:var(--paper)!important}
-  .top,#details,.outro,dialog{display:none!important}
+  .top,.pickbar,.since,.scrub,#details,.outro,dialog{display:none!important}
   #poster{position:absolute;left:0;top:0;padding:40px;background:var(--paper)}
   #poster .wall{padding:0!important;justify-content:start}
   #poster .band{margin-top:28px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:28px;padding:26px 32px}

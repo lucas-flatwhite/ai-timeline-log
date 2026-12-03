@@ -7,14 +7,14 @@ const p = view.ui.pick;
 const seq = [...view.editions.map(e => `edition-${e.n}`), 'recent'];
 ---
 <div class="pickbar" id="pickbar" hidden
-  data-era={p.era} data-topic={p.topic} data-find={p.find} data-new={p.new} data-recent={view.ui.recentShow}
+  data-era={p.era} data-topic={p.topic} data-actor={p.actor} data-pins={p.pins} data-pins-shared={p.pinsShared} data-find={p.find} data-new={p.new} data-recent={view.ui.recentShow}
   data-edition-k={view.lang === 'ko' ? '판' : 'Edition'}
   data-seq={JSON.stringify(seq)}
   data-boxes={p.boxes} data-box1={p.box1} data-none={p.none}>
   <div class="pb-row">
     <button class="pb-prev" type="button" aria-label={view.ui.eraPrev}>‹</button>
-    <p class="pb-t" aria-live="polite"><b class="pb-k"></b><span class="pb-name"></span><span class="pb-n"></span></p>
     <button class="pb-next" type="button" aria-label={view.ui.eraNext}>›</button>
+    <p class="pb-t" aria-live="polite"><b class="pb-k"></b><span class="pb-name"></span><span class="pb-n"></span></p>
     {/* 휴대폰에서 접힌 시기 글을 다시 펴는 단추(넓은 화면에서는 숨긴다) */}
     <button class="pb-more" type="button" aria-expanded="true" aria-controls="pb-body" aria-label={view.ui.eraText}>▾</button>
     <button class="pb-x" type="button" aria-label={p.clear}>×</button>
@@ -45,6 +45,15 @@ const seq = [...view.editions.map(e => `edition-${e.n}`), 'recent'];
         </div>
       </div>
     ))}
+    <div class="pb-bundle" id="bundle-pins" data-bundle="pins" data-cols={JSON.stringify(view.ui.tableCols)} hidden>
+      <div class="pb-chips" id="pins-chips"></div>
+      <p class="pb-acts">
+        <button type="button" class="pb-act" data-pin-act="share" data-label={view.ui.pinsShare} data-ok={view.share.copied}>{view.ui.pinsShare}</button>
+        <button type="button" class="pb-act" data-pin-act="table" data-label={view.ui.pinsTable} data-ok={view.share.copied}>{view.ui.pinsTable}</button>
+        <button type="button" class="pb-act" data-pin-act="close" hidden>{view.ui.pinsClose}</button>
+        <button type="button" class="pb-act" data-pin-act="clear">{view.ui.pinsClearAll}</button>
+      </p>
+    </div>
   </div>
 </div>
 <script type="application/json" id="eras" is:inline set:html={JSON.stringify(view.eras).replace(/</g, '\\u003c')}></script>

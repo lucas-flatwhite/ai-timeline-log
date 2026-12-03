@@ -11,7 +11,9 @@ export function initFind(): void {
   const btn = tp.querySelector<HTMLButtonElement>('.tp-btn')!, list = tp.querySelector<HTMLElement>('.tp-list')!;
   const input = list.querySelector<HTMLInputElement>('input')!, count = list.querySelector<HTMLElement>('.tp-n')!;
   const topics = [...list.querySelectorAll<HTMLButtonElement>('button[data-topic]')];
+  const actors = [...list.querySelectorAll<HTMLButtonElement>('button[data-actor]')];
   const names = new Set(topics.map(b => b.dataset.topic).filter(Boolean));
+  const actorNames = new Set(actors.map(b => b.dataset.actor).filter(Boolean));
 
   const open = (v: boolean) => {
     list.hidden = !v;
@@ -24,12 +26,18 @@ export function initFind(): void {
   const close = () => { open(false); btn.focus(); };
 
   btn.addEventListener('click', () => open(list.hidden));
+  tp.querySelector('.tp-kbd')?.addEventListener('click', () => open(list.hidden));
   list.addEventListener('click', e => {
-    const b = (e.target as Element).closest<HTMLButtonElement>('button[data-topic], button[data-era], button[data-new]');
+    const b = (e.target as Element).closest<HTMLButtonElement>('button[data-topic], button[data-actor], button[data-pins], button[data-era], button[data-new]');
     if (!b) return;
     if (b.dataset.topic !== undefined) {
       const id = b.dataset.topic;
       setPick(id ? { kind: 'topic', id } : null);
+    } else if (b.dataset.actor !== undefined) {
+      setPick({ kind: 'actor', id: b.dataset.actor });
+      scrollToPicked();
+    } else if (b.dataset.pins !== undefined) {
+      document.dispatchEvent(new CustomEvent('show-pins'));
     }
     close();   // 시기는 문서의 클릭이 이어서 고른다(eras.ts)
     if (b.dataset.new !== undefined) {
@@ -50,12 +58,23 @@ export function initFind(): void {
   });
   document.addEventListener('click', e => { if (!list.hidden && !tp.contains(e.target as Node)) open(false); });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !list.hidden) close();
+    if (e.key === 'Escape' && !list.hidden) { close(); return; }
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !document.querySelector('dialog[open]')) {
+      const a = document.activeElement;
+      if (!a || !a.matches('input, textarea, [contenteditable]')) {
+        e.preventDefault();
+        open(true);
+        input.focus();
+        input.select();
+      }
+    }
   });
   document.addEventListener('pick', () => {
     const p = currentPick();
     btn.setAttribute('aria-pressed', String(!!p && p.kind !== 'new' && p.kind !== 'recent'));
     topics.forEach(b => b.setAttribute('aria-current', String(p?.kind === 'topic' && b.dataset.topic === p.id)));
+    actors.forEach(b => b.setAttribute('aria-current', String(p?.kind === 'actor' && b.dataset.actor === p.id)));
+    list.querySelector('button[data-pins]')?.setAttribute('aria-current', String(p?.kind === 'pins' && !p.shared));
     list.querySelector('button[data-new]')?.setAttribute('aria-current', String(p?.kind === 'new' || p?.kind === 'recent'));
     list.querySelectorAll<HTMLButtonElement>('button[data-era]').forEach(b =>
       b.setAttribute('aria-current', String(p?.kind === 'era' && b.dataset.era === p.from)));
@@ -65,6 +84,9 @@ export function initFind(): void {
   });
 
   btn.setAttribute('aria-pressed', 'false');
-  const id = new URLSearchParams(location.search).get('topic');
+  const params = new URLSearchParams(location.search);
+  const id = params.get('topic');
+  const actorId = params.get('actor');
   if (id && names.has(id)) setPick({ kind: 'topic', id });
+  else if (actorId && actorNames.has(actorId)) setPick({ kind: 'actor', id: actorId });
 }

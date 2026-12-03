@@ -18,9 +18,10 @@ export function initPickbar(): void {
   const $ = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
   const k = $('.pb-k'), name = $('.pb-name'), n = $('.pb-n'), body = $('.pb-body');
   const prev = $<HTMLButtonElement>('.pb-prev'), next = $<HTMLButtonElement>('.pb-next'), more = $<HTMLButtonElement>('.pb-more');
-  /* 휴대폰: 시기·판 글은 고른 직후에만 펴 두고, 손으로 벽을 굴리면 접어서 제목 줄만 위에 남긴다(접는 모양은 CSS가 좁은 화면에서만 따른다) */
+  /* 휴대폰: 시기·판·갈피 글은 고른 직후에만 펴 두고, 손으로 벽을 굴리면 접어서 제목 줄만 위에 남긴다(접는 모양은 CSS가 좁은 화면에서만 따른다) */
   const fold = (v: boolean) => { el.classList.toggle('tight', v); more.setAttribute('aria-expanded', String(!v)); };
   const topicName = (id: string) => document.querySelector<HTMLElement>(`.tp-list button[data-topic="${CSS.escape(id)}"]`)?.dataset.name ?? id;
+  const actorName = (id: string) => document.querySelector<HTMLElement>(`.tp-list button[data-actor="${CSS.escape(id)}"]`)?.dataset.name ?? id;
   let at = -1;   // 고른 시기의 순서(오래된 것부터)
 
   const render = () => {
@@ -29,21 +30,25 @@ export function initPickbar(): void {
     el.classList.toggle('era', p?.kind === 'era');
     el.classList.toggle('edition', p?.kind === 'edition');
     el.classList.toggle('recent', p?.kind === 'recent');
+    el.classList.toggle('pins', p?.kind === 'pins');
     if (!p) return;
     at = p.kind === 'era' ? eras.findIndex(e => e.from === p.from) : -1;
-    const bId = p.kind === 'edition' ? `edition-${p.n}` : p.kind === 'recent' ? 'recent' : '';
-    const bIdx = bId ? seq.indexOf(bId) : -1;
+    const bId = p.kind === 'edition' ? `edition-${p.n}` : p.kind === 'recent' ? 'recent' : p.kind === 'pins' ? 'pins' : '';
+    const bIdx = (p.kind === 'edition' || p.kind === 'recent') && bId ? seq.indexOf(bId) : -1;
     fold(false);
     const era = eras[at];
-    const bundle = bId ? el.querySelector<HTMLElement>(`[data-bundle="${bId}"]`) : null;
+    const bundle = bId ? el.querySelector<HTMLElement>(`[data-bundle="${CSS.escape(bId)}"]`) : null;
     k.textContent = p.kind === 'era' ? d.era!.replace('{i}', String(at + 1)).replace('{n}', String(eras.length))
       : p.kind === 'edition' ? (d.editionK ?? '판')
       : p.kind === 'recent' ? (d.recent ?? '최근')
+      : p.kind === 'pins' ? (p.shared ? (d.pinsShared ?? d.pins ?? '갈피') : (d.pins ?? '갈피'))
       : p.kind === 'topic' ? d.topic!
+      : p.kind === 'actor' ? (d.actor ?? '주체')
       : p.kind === 'q' ? d.find! : d.new!;
     name.textContent = p.kind === 'era' ? `${era?.title ?? ''} · ${era?.span ?? ''}`
       : p.kind === 'edition' ? (bundle?.dataset.label ?? `제 ${p.n}판`)
       : p.kind === 'topic' ? topicName(p.id)
+      : p.kind === 'actor' ? actorName(p.id)
       : p.kind === 'q' ? `“${p.q.trim()}”` : '';
     n.textContent = countLabel(document.querySelectorAll('.wall .box.on').length);
     el.querySelectorAll<HTMLElement>('.pb-era, .pb-bundle').forEach(b => { b.hidden = true; });
@@ -64,7 +69,7 @@ export function initPickbar(): void {
   /* 벽을 손가락·휠로 굴릴 때만 접는다. 목록 안의 스크롤은 그대로 둔다 */
   const onUser = (e: Event) => {
     if (e.target instanceof Node && body.contains(e.target)) return;
-    if (!el.hidden && (el.classList.contains('era') || el.classList.contains('edition') || el.classList.contains('recent')) && !el.classList.contains('tight')) fold(true);
+    if (!el.hidden && (el.classList.contains('era') || el.classList.contains('edition') || el.classList.contains('recent') || el.classList.contains('pins')) && !el.classList.contains('tight')) fold(true);
   };
   addEventListener('touchmove', onUser, { passive: true });
   addEventListener('wheel', onUser, { passive: true });
@@ -79,7 +84,7 @@ export function initPickbar(): void {
       const bIdx = bId ? seq.indexOf(bId) : -1;
       const nextIdx = bIdx + dir;
       if (nextIdx >= 0 && nextIdx < seq.length) {
-        const id = seq[nextIdx];
+        const id = seq[nextIdx]!;
         if (id === 'recent') setPick({ kind: 'recent' });
         else setPick({ kind: 'edition', n: Number(id.replace('edition-', '')) });
         scrollToPicked();

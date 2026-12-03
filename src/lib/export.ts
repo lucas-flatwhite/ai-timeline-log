@@ -19,6 +19,12 @@ const pagePath = (locale: Locale) => ORIGIN + localePath(locale);
 export function sceneUrl(locale: Locale, id: string): string {
   return `${pagePath(locale)}#${id}`;
 }
+export function sceneShareUrl(locale: Locale, id: string): string {
+  return `${pagePath(locale)}s/${id}/`;
+}
+export function sceneOgUrl(locale: Locale, id: string): string {
+  return `${ORIGIN}og/s/${locale}/${id}.png`;
+}
 export function posterUrl(repo: string, n: number, locale: Locale, ext: 'pdf' | 'png'): string {
   return `${repo}/releases/download/edition-${n}/poster-${locale}.${ext}`;
 }
@@ -44,13 +50,15 @@ export interface TimelineJson {
   };
   topics: Topics;
   scenes: {
-    id: string; date: string; span: { from: string; to?: string }; added: string; updated?: string; topics: string[];
-    url: { ko: string; en: string };
+    id: string; date: string; span: { from: string; to?: string }; added: string; updated?: string;
+    topics: string[]; related?: string[];
+    url: { ko: string; en: string }; shareUrl: { ko: string; en: string };
     ko: { kicker: string; title: string; lede: string }; en: { kicker: string; title: string; lede: string };
     sources: Src[]; corrections: { date: string; ko: string; en?: string }[];
     items: { addr: string; date: string; url: { ko: string; en: string }; ko: string; en: string; glyph: { ko: string; en: string }; sources: Src[] }[];
   }[];
-  years: Content['years']; arcs: Content['arcs']; ledger: Content['ledger']; glossary: GlossaryEntry[]; editions: Edition[];
+  years: Content['years']; arcs: Content['arcs']; ledger: Content['ledger']; glossary: GlossaryEntry[];
+  editions: Omit<Edition, 'files'>[];
 }
 
 const text = (t: Scene['ko']) => ({ kicker: t.kicker, title: t.title, lede: t.lede });
@@ -65,8 +73,10 @@ export function buildTimeline(c: Content, glossary: GlossaryEntry[]): TimelineJs
     scenes: newestFirst(c.scenes).map(s => {
       const addrs = itemAddresses(s.id, s.items.map(it => it.date));
       return {
-        id: s.id, date: s.date, span: s.span, added: s.added, ...(s.updated ? { updated: s.updated } : {}), topics: s.topics,
+        id: s.id, date: s.date, span: s.span, added: s.added, ...(s.updated ? { updated: s.updated } : {}),
+        topics: s.topics, ...(s.related.length ? { related: s.related } : {}),
         url: { ko: sceneUrl('ko', s.id), en: sceneUrl('en', s.id) },
+        shareUrl: { ko: sceneShareUrl('ko', s.id), en: sceneShareUrl('en', s.id) },
         ko: text(s.ko), en: text(s.en), sources: s.sources, corrections: s.corrections,
         items: s.items.map((it, k) => ({
           addr: addrs[k], date: it.date, url: { ko: sceneUrl('ko', addrs[k]), en: sceneUrl('en', addrs[k]) },
@@ -75,7 +85,8 @@ export function buildTimeline(c: Content, glossary: GlossaryEntry[]): TimelineJs
       };
     }),
     // 판의 files(포스터 파일 크기)는 사이트의 받기 버튼용이라 내보내지 않는다
-    years: c.years, arcs: c.arcs, ledger: c.ledger, glossary, editions: c.editions.map(({ files: _, ...e }) => e),
+    years: c.years, arcs: c.arcs, ledger: c.ledger, glossary,
+    editions: c.editions.map(({ files: _, ...e }) => e),
   };
 }
 

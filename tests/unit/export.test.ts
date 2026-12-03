@@ -33,12 +33,15 @@ describe('buildTimeline', () => {
     expect(t.glossary.length).toBeGreaterThan(0);
   });
 
-  test('timeline items carry addresses and urls', () => {
+  test('timeline items carry addresses, share urls and related links', () => {
     const s = t.scenes.find(s => s.id === '2026-10-eth-review')!;
     expect(s.items[0].addr).toBe('2026-10-eth-review~20261026');
     expect(s.url.en).toBe(`${ORIGIN}#2026-10-eth-review`);
+    expect(s.shareUrl.ko).toBe(`${ORIGIN}ko/s/2026-10-eth-review/`);
     expect(s.items[0].url.ko).toBe(`${ORIGIN}ko/#2026-10-eth-review~20261026`);
     expect(s.topics).toEqual(['science']);
+    const sora = t.scenes.find(s => s.id === '2024-02-sora')!;
+    expect(sora.related).toEqual(['2026-03-sora-shutdown']);
   });
 
   test('timeline leaves out print settings', () => {

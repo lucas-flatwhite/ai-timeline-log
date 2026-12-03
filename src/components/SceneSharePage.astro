@@ -1,0 +1,81 @@
+---
+import type { Content } from '../lib/content.ts';
+import { formatDot, type Locale } from '../lib/dates.ts';
+import { sceneOgUrl, sceneShareUrl } from '../lib/export.ts';
+import type { Scene } from '../lib/schema.ts';
+import { uiFor } from '../i18n/index.ts';
+
+interface Props {
+  content: Content;
+  scene: Scene;
+  lang: Locale;
+}
+
+const { content, scene, lang } = Astro.props;
+const t = uiFor(lang);
+const text = scene[lang];
+const date = formatDot(scene.date);
+const pageTitle = `${text.title} · ${content.site.name}`;
+const desc = `${date} · ${text.lede}`;
+const canonical = sceneShareUrl(lang, scene.id);
+const ogImage = sceneOgUrl(lang, scene.id);
+const enUrl = sceneShareUrl('en', scene.id);
+const koUrl = sceneShareUrl('ko', scene.id);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const wallHref = `${base}${lang === 'ko' ? 'ko/' : ''}#${scene.id}`;
+const targetPrefix = `${base}${lang === 'ko' ? 'ko/' : ''}`;
+const redirectJs = `try{var h=location.hash||${JSON.stringify('#' + scene.id)};location.replace(${JSON.stringify(targetPrefix)}+location.search+h)}catch(e){}`;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script is:inline set:html={redirectJs}></script>
+<title>{pageTitle}</title>
+<meta name="description" content={desc}>
+<link rel="canonical" href={canonical}>
+<link rel="alternate" hreflang="en" href={enUrl}>
+<link rel="alternate" hreflang="ko" href={koUrl}>
+<link rel="alternate" hreflang="x-default" href={enUrl}>
+<meta property="og:type" content="article">
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={pageTitle}>
+<meta property="og:description" content={desc}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32.png`}>
+<style is:inline>
+  body{margin:0;padding:40px 20px;background:#E3E1D9;color:#111110;font-family:Georgia,serif;line-height:1.65}
+  main{max-width:680px;margin:0 auto;border-top:2px solid #111110;padding-top:24px}
+  .meta{margin:0 0 8px;font:500 12px/1.4 ui-monospace,monospace;color:#3B3A35}
+  h1{margin:0 0 12px;font-size:30px;line-height:1.2}
+  .lede{margin:0 0 20px;font-size:16px}
+  ol{margin:0 0 20px;padding-left:20px}
+  li{margin:0 0 8px}
+  .src{font-size:13px;color:#3B3A35}
+  .src a,.go{color:#111110}
+  .go{display:inline-block;margin-top:20px;padding:8px 12px;border:2px solid #111110;text-decoration:none;font:600 13px/1.2 ui-monospace,monospace}
+</style>
+</head>
+<body>
+<main>
+  <p class="meta">{date} · {text.kicker}</p>
+  <h1>{text.title}</h1>
+  <p class="lede">{text.lede}</p>
+  <ol>
+    {scene.items.map(it => (
+      <li><strong>{formatDot(it.date)}</strong> {it[lang]}</li>
+    ))}
+  </ol>
+  {scene.sources.length > 0 && (
+    <p class="src">
+      {t.sources}: {scene.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url}>{s.title}</a></>)}
+    </p>
+  )}
+  <p><a class="go" href={wallHref}>{t.backToWall} →</a></p>
+</main>
+</body>
+</html>

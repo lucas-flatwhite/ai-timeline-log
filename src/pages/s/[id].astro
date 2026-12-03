@@ -1,0 +1,16 @@
+---
+import SceneSharePage from '../../components/SceneSharePage.astro';
+import { loadContent } from '../../lib/content.ts';
+import type { Scene } from '../../lib/schema.ts';
+
+export function getStaticPaths() {
+  const content = loadContent();
+  return content.scenes.map(scene => ({
+    params: { id: scene.id },
+    props: { content, scene },
+  }));
+}
+
+const { content, scene } = Astro.props as { content: ReturnType<typeof loadContent>; scene: Scene };
+---
+<SceneSharePage content={content} scene={scene} lang="en" />

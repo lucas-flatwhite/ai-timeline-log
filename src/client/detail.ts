@@ -1,5 +1,5 @@
 import { boxSpec, carveTile, readPics } from './tiles.ts';
-import { currentPick, pickedSeq } from './pick.ts';
+import { currentPick, pickedSeq, scrollToPicked, setPick } from './pick.ts';
 
 /* 상세 창. 글은 #details의 article을 복제해 쓴다(문구는 모두 빌드 때 마크업에 들어 있다).
    주소: 장면 id, 사건 주소(li id), year-YYYY, 장면 별칭. 열면 주소를 바꾸고 닫으면 지운다(방문 기록은 쌓지 않는다) */
@@ -10,6 +10,7 @@ export function initDetail(): void {
   const $ = <T extends Element>(s: string) => dlg.querySelector<T>(s)!;
   const cv = $<HTMLCanvasElement>('.dcv'), body = $<HTMLElement>('.dbody'), src = $<HTMLElement>('.dsrc');
   const fix = $<HTMLAnchorElement>('a.fix'), prev = $<HTMLButtonElement>('.prev'), next = $<HTMLButtonElement>('.next'), pos = $<HTMLElement>('.pos');
+  const dtools = dlg.querySelector<HTMLElement>('.dtools');
   const pics = readPics(), langs = [...document.querySelectorAll<HTMLAnchorElement>('nav.lang a')];
   const boxOf = new Map([...wall.querySelectorAll<HTMLElement>('a.box')].map(b => [b.dataset.addr!, b]));
   /* 앞뒤 순서는 격자의 DOM 순서(최신이 앞, 연도 판 제외). 앞(이전 인덱스)이 다음 사건, 뒤가 이전(과거) 사건.
@@ -19,15 +20,15 @@ export function initDetail(): void {
   const items = new Set(all.filter(b => b.dataset.kind === 'item').map(b => b.dataset.addr!));
   const inSceneBundle = (addr: string) => {
     const p = currentPick();
-    return (p?.kind === 'recent' || p?.kind === 'edition') && !!boxOf.get(addr)?.matches('.scene.on');
+    return (p?.kind === 'recent' || p?.kind === 'edition' || p?.kind === 'pins') && !!boxOf.get(addr)?.matches('.scene.on');
   };
-  /* 강조(주제·시기·검색·새 상자·판·최근)가 켜져 있고 지금 주소가 그 안에 있으면 그 사건(또는 장면)들 사이에서만 움직인다. 밖이면 전체 순서 */
+  /* 강조(주제·시기·검색·새 상자·판·최근·갈피)가 켜져 있고 지금 주소가 그 안에 있으면 그 사건(또는 장면)들 사이에서만 움직인다. 밖이면 전체 순서 */
   const orderFor = (addr: string) => {
-    const p = pickedSeq(), inPick = !!p && p.includes(addr);
     if (inSceneBundle(addr)) {
       return [...wall.querySelectorAll<HTMLElement>('.box.scene.on')].map(b => b.dataset.addr!);
     }
-    const ok = new Set(inPick ? p!.filter(a => items.has(a)) : items);
+    const ps = pickedSeq(), inPick = !!ps && ps.includes(addr);
+    const ok = new Set(inPick ? ps!.filter(a => items.has(a)) : items);
     return seq.filter(a => a === addr || ok.has(a));
   };
   const alias = new Map<string, string>();
@@ -35,6 +36,7 @@ export function initDetail(): void {
     a.dataset.aliases!.split(/\s+/).filter(Boolean).forEach(k => alias.set(k, a.dataset.addr!)));
   /* cur: 지금 보이는 주소. opener: 창을 연 상자(앞뒤로 옮겨 다녀도 바뀌지 않는다. 닫으면 여기로 초점을 돌린다) */
   let cur: string | null = null, opener: HTMLElement | undefined;
+  let shareMod: typeof import('./share-card.ts') | null = null;
 
   /* 주소를 글(장면·연도 article, 사건이면 그 li)로 바꾼다. 모르는 주소면 null */
   function resolve(addr: string): { article: HTMLElement; li?: HTMLElement } | null {
@@ -81,8 +83,15 @@ export function initDetail(): void {
     src.replaceChildren(...(from ? [...from.children].map(x => x.cloneNode(true)) : []));
     const label = li && !own ? src.dataset.borrowed : from?.dataset.label;
     if (label) src.dataset.label = label;
-    /* 정정 링크·앞뒤: 연도 판에는 없다 */
+    /* 정정 링크·공유 도구·앞뒤: 연도 판에는 없다 */
     fix.hidden = year;
+    if (dtools) {
+      dtools.hidden = year;
+      dtools.querySelectorAll<HTMLButtonElement>('button[data-share]').forEach(b => {
+        delete b.dataset.state;
+        if (b.dataset.label) b.textContent = b.dataset.label;
+      });
+    }
     if (!year) fix.href = (li ?? article).dataset.fix!;
     const order = orderFor(at), i = year ? -1 : order.indexOf(at);
     prev.disabled = i < 0 || i >= order.length - 1;
@@ -96,7 +105,15 @@ export function initDetail(): void {
     cur = at;
     setUrl('#' + at);
     syncLang('#' + at);
+    document.dispatchEvent(new CustomEvent('detail-open', { detail: at }));
     if (!dlg!.open) { opener = back === undefined ? box : back ?? undefined; dlg!.showModal(); }
+    /* 창이 열릴 때 공유 모듈과 판화 카드를 미리 준비한다(iOS 탭 직후 공유 시트가 막히지 않게) */
+    if (!year) {
+      void import('./share-card.ts').then(m => {
+        shareMod = m;
+        if (cur === at) m.warmShareCard(at, dlg!, body, boxOf);
+      }).catch(() => {});
+    }
     return true;
   }
   const step = (d: number) => {
@@ -111,7 +128,25 @@ export function initDetail(): void {
     if (b && show(b.dataset.addr!)) e.preventDefault();
   });
   const itemOf = (e: Event) => (e.target as Element).closest<HTMLElement>('ol.items > li')?.dataset.addr;
-  body.addEventListener('click', e => { const a = itemOf(e); if (a) show(a); });
+  body.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const tp = (e.target as Element).closest<HTMLAnchorElement>('.dtopics a[data-topic]');
+    if (tp) {
+      e.preventDefault();
+      dlg.close();
+      setPick({ kind: 'topic', id: tp.dataset.topic! });
+      scrollToPicked();
+      return;
+    }
+    const rel = (e.target as Element).closest<HTMLAnchorElement>('.drel-a[data-scene]');
+    if (rel) {
+      e.preventDefault();
+      if (show(rel.dataset.scene!)) dlg.scrollTop = 0;
+      return;
+    }
+    const a = itemOf(e);
+    if (a) show(a);
+  });
   body.addEventListener('keydown', e => {
     const a = itemOf(e);
     if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(a); }
@@ -119,6 +154,32 @@ export function initDetail(): void {
   prev.addEventListener('click', () => step(1));
   next.addEventListener('click', () => step(-1));
   $<HTMLButtonElement>('.x').addEventListener('click', () => dlg.close());
+
+  /* 공유 도구: 링크 복사, 인용 복사, 판화 카드(PNG) 지연 합성 저장 */
+  const flashBtn = (btn: HTMLButtonElement) => {
+    btn.dataset.state = 'done';
+    if (btn.dataset.ok) btn.textContent = btn.dataset.ok;
+    window.setTimeout(() => {
+      delete btn.dataset.state;
+      if (btn.dataset.label) btn.textContent = btn.dataset.label;
+    }, 1500);
+  };
+  dtools?.addEventListener('click', e => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-share]');
+    if (!btn || !cur) return;
+    const kind = btn.dataset.share!;
+    if (kind === 'card' && shareMod) {
+      /* 이미 불러온 모듈로 await 없이 즉시 호출해 iOS 사용자 활성화를 지킨다 */
+      void shareMod.shareOrDownloadCard(cur, dlg, body, boxOf).then(ok => { if (ok) flashBtn(btn); }).catch(() => {});
+      return;
+    }
+    void import('./share-card.ts').then(m => {
+      shareMod = m;
+      return kind === 'card'
+        ? m.shareOrDownloadCard(cur!, dlg, body, boxOf)
+        : m.runTextShare(kind, cur!, dlg, body, src);
+    }).then(ok => { if (ok) flashBtn(btn); }).catch(() => {});
+  });
   /* ← 과거, → 최신. 끝에서 버튼이 꺼지면 초점이 창 밖으로 빠질 수 있어 문서에서 듣는다 */
   document.addEventListener('keydown', e => {
     if (!dlg.open || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;

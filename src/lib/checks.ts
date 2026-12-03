@@ -41,6 +41,8 @@ export function checkContent(c: Content): { errors: string[]; warnings: string[]
     if (text) pieces.push({ where, text, relative });
   };
 
+  const sceneById = new Map(c.scenes.map(s => [s.id, s]));
+
   for (const s of c.scenes) {
     const sw = `scene ${s.id}`;
 
@@ -85,6 +87,14 @@ export function checkContent(c: Content): { errors: string[]; warnings: string[]
     // 주제: 모르는 id는 오류, 주제가 없는 장면은 경고(주제 목록이 비어 있으면 묻지 않는다)
     for (const t of s.topics) if (!(t in c.topics)) errors.push(`${sw}: topic "${t}" is not in topics.yaml`);
     if (s.topics.length === 0 && Object.keys(c.topics).length > 0) warnings.push(`${sw}: has no topic`);
+
+    // 이어지는 장면: 자기 자신이거나 모르는 장면 id이거나, 반대쪽에서 되돌아 연결하지 않았으면 오류
+    for (const r of s.related) {
+      const target = sceneById.get(r);
+      if (r === s.id) errors.push(`${sw}: related contains itself "${r}"`);
+      else if (!target) errors.push(`${sw}: related scene "${r}" does not exist`);
+      else if (!target.related.includes(s.id)) errors.push(`${sw}: related scene "${r}" does not link back to "${s.id}"`);
+    }
 
     // 첫 판 이후에 더한 장면은 장면이나 사건에 출처가 하나는 있어야 한다.
     if (s.added > c.site.firstEdition && s.sources.length === 0 && s.items.every(it => it.sources.length === 0)) {
