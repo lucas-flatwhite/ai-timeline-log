@@ -2,9 +2,9 @@ id: 2026-10-rosalind
 date: 2026-10-30
 span:
   from: 2026-04-16
-  to: 2026-10-30
+  to: 2026-11-24
 added: 2026-11-03
-updated: 2026-11-03
+updated: 2026-12-04
 topics:
   - science
   - models
@@ -24,6 +24,10 @@ sources:
   - &a3
     url: https://help.openai.com/en/articles/20001193-gpt-rosalind-for-life-sciences-research
     title: GPT-Rosalind for life sciences research
+    publisher: OpenAI
+  - &a4
+    url: https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/
+    title: GPT-6 models demonstrate intrinsic protein-design capabilities
     publisher: OpenAI
 items:
   - date: 2026-04-16
@@ -49,12 +53,20 @@ items:
     sources:
       - *a2
       - *a3
+  - date: 2026-11-24
+    ko: OpenAI, 범용 GPT-6 계열 모델이 전문 생물학 모델 호출 없이 추론과 코드 실행으로 초기 설계를 수행하고 기존 생물정보학 도구(SolubleMPNN·Boltz-2 등)로 서열 보완과 후보 선별을 병행한 소형 결합 단백질 322개 중 35개가 파트너 Onava의 실험실 검증에서 결합을 보였다고 발표.
+    en: OpenAI reports that 35 of 322 small binding proteins initially designed by general-purpose GPT-6 models through reasoning and code without calling specialized biology models, then refined and filtered with existing bioinformatics tools such as SolubleMPNN and Boltz-2, showed binding in lab tests with partner Onava.
+    glyph:
+      ko: 단백질
+      en: PROTEIN
+    sources:
+      - *a4
 ko:
   kicker: 생명과학
   title: 생명과학을 위한 모델
-  lede: 생물학 연구를 위한 전문 모델과 문헌·데이터베이스를 연결하는 도구가 나왔다. GPT-6 Rosalind는 승인된 기관의 내부 연구에 한정해 공개됐다. 모델 접근 승인과 연구 도구 공개는 서로 다른 범위였다.
+  lede: 생물학 연구를 위한 전문 모델과 문헌·데이터베이스를 연결하는 도구가 나왔다. GPT-6 Rosalind는 승인된 기관의 내부 연구에 한정해 공개됐고, 11월에는 범용 GPT-6 모델이 추론과 코드로 설계한 단백질 결합체의 실험실 검증 결과도 발표됐다.
 en:
   kicker: Life Sciences
   title: Models for Life Sciences
-  lede: A specialized model for biology arrived alongside tools connecting literature and scientific databases. GPT-6 Rosalind was released for internal research at approved organizations. The research tools were available more broadly than the model.
+  lede: Specialized biology models and literature tools arrived for approved research. In November, OpenAI also reported lab binding results for proteins designed by general-purpose GPT-6 models.
   glyph: BIO

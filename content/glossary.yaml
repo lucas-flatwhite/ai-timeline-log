@@ -447,3 +447,18 @@
 - { ko: "Gemini 4", en: "Gemini 4", source: "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/" }
 - { ko: "Google Quantum AI", en: "Google Quantum AI", source: "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/" }
 - { ko: "Jakub Pachocki", en: "Jakub Pachocki", source: "https://openai.com/index/perplexity-and-intelligence/" }
+- { ko: "양자 내성 암호", en: "post-quantum cryptography", source: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" }
+- { ko: "NIST", en: "NIST (National Institute of Standards and Technology)", source: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" }
+- { ko: "백악관 국가사이버국장실", en: "ONCD (Office of the National Cyber Director)", source: "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf" }
+- { ko: "CIRG", en: "Cryptography Incident Review Group", source: "https://cirg.org/statements/1/" }
+- { ko: "Cloudflare", en: "Cloudflare", source: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" }
+- { ko: "ML-KEM", en: "ML-KEM", source: "https://cirg.org/statements/1/" }
+- { ko: "ML-DSA", en: "ML-DSA", source: "https://cirg.org/statements/1/" }
+- { ko: "그렉 브록먼", en: "Greg Brockman", source: "https://openai.com/index/people-must-remain-in-control-of-the-future/" }
+- { ko: "Amazon Ergo", en: "Amazon Ergo", source: "https://www.aboutamazon.com/amazon-ergo" }
+- { ko: "Trainium3", en: "Trainium3", source: "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" }
+- { ko: "Trainium3SR", en: "Trainium3SR", source: "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" }
+- { ko: "AWS AI Factories", en: "AWS AI Factories", source: "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents" }
+- { ko: "Onava", en: "Onava", source: "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" }
+- { ko: "SolubleMPNN", en: "SolubleMPNN", source: "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" }
+- { ko: "Boltz-2", en: "Boltz-2", source: "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" }

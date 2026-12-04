@@ -1,0 +1,70 @@
+id: 2026-12-pqc-transition
+date: 2026-12-02
+order: 2
+span:
+  from: 2026-11-30
+  to: 2026-12-02
+added: 2026-12-04
+topics: [safety, science]
+related: [2026-11-formal-proofs]
+print:
+  pattern: c
+  motif: grid
+  glyph: 암호
+sources:
+  - &lattices
+    url: https://github.com/anthropics/formal-math/tree/main/lattices
+    title: "Four papers on lattices: a Lean 4 formalization"
+    publisher: Anthropic
+  - &cirg
+    url: https://cirg.org/statements/1/
+    title: "Initial Assessment of Anthropic’s Findings on Lattice Cryptography"
+    publisher: Cryptography Incident Review Group
+  - &whitehouse
+    url: https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf
+    title: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities
+    publisher: ONCD, NSA and CISA
+  - &nsa
+    url: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+    title: NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems
+    publisher: NSA
+  - &joint-tech
+    url: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
+    title: Joint statement on transition to post-quantum cryptography
+    publisher: Anthropic
+items:
+  - date: 2026-11-30
+    ko: Anthropic, 내부 연구용 Claude 모델이 도출한 격자 암호 이론 논문 4편과 Lean 4 형식 증명을 GitHub에 공개. 사전에 결과를 공유받은 독립 검토 그룹 CIRG는 실용적 키 크기를 크게 웃도는 이론 규모여서 현행 NIST 표준인 ML-KEM과 ML-DSA에 즉각적 위협은 없다고 평가했다.
+    en: "Anthropic publishes four theoretical papers on lattice cryptography derived by an internal research Claude model, along with a Lean 4 formalization, on GitHub; the independent Cryptography Incident Review Group, briefed in advance, assesses that the algorithm operates only at impractical scales and poses no immediate threat to NIST’s ML-KEM or ML-DSA standards."
+    glyph: { ko: 격자, en: LATTICE }
+    sources:
+      - *lattices
+      - *cirg
+  - date: 2026-12-02
+    ko: 미국 NSA, 프론티어 AI의 암호 수학 연구 공개를 계기로 국가안보시스템의 양자 내성 암호(PQC) 전환을 즉시 가속하라고 권고. 같은 날 백악관 국가사이버국장실(ONCD)·NSA·CISA는 배치된 암호에 즉각적이고 광범위한 위협은 없으나 디지털 인프라 전환을 서둘러야 한다고 공동 성명을 냈다.
+    en: "The U.S. NSA advises National Security System operators to immediately accelerate their transition to post-quantum cryptography, while a joint statement from ONCD, the NSA and CISA says frontier AI mathematical advances do not yet pose an immediate, widespread threat to deployed cryptography but warrant faster infrastructure upgrades."
+    glyph: { ko: 권고, en: ALERT }
+    sources:
+      - *nsa
+      - *whitehouse
+      - url: https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
+        title: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities
+        publisher: CISA
+  - date: 2026-12-02
+    ko: 아마존·Anthropic·애플·Cloudflare·구글·메타·마이크로소프트·OpenAI·오라클 등 9개 기업, 미국 정부의 권고를 지지하며 NIST 양자 내성 암호 표준 전환을 가능한 한 빨리 가속하겠다는 공동 성명 발표.
+    en: "Nine companies, including Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle, issue a joint statement backing the U.S. guidance to move to NIST’s post-quantum cryptography standards as quickly as possible."
+    glyph: { ko: 9개사, en: "9\nFIRMS" }
+    sources:
+      - *joint-tech
+      - url: https://openai.com/index/joint-statement-post-quantum-cryptography/
+        title: Joint statement on transition to post-quantum cryptography
+        publisher: OpenAI
+ko:
+  kicker: 암호 보안
+  title: 암호 전환을 앞당긴 AI
+  lede: 내부 연구용 Claude 모델이 격자 암호의 이론 논문을 내놓자, 독립 검토 그룹은 현행 표준에 즉각적 위협은 없다고 평가했다. 이틀 뒤 미국 안보 당국과 주요 기술 기업 9곳은 양자 내성 암호 표준으로의 전환을 앞당기자는 성명을 함께 냈다.
+en:
+  kicker: Cryptography
+  title: AI Speeds Up the PQC Shift
+  lede: After an internal Claude model produced lattice cryptography papers, reviewers found no immediate threat to deployed standards. U.S. agencies and nine tech firms still urged a faster PQC shift.
+  glyph: PQC
