@@ -76,7 +76,7 @@ test.describe('reading view, discovery, permalinks and pins', () => {
 
     await expect(page.locator('#pickbar')).toBeVisible();
     await expect(page.locator('#pickbar .pb-name')).toHaveText('DeepSeek');
-    expect(await page.locator('.wall .box.scene.on').count()).toBe(7);
+    expect(await page.locator('.wall .box.scene.on').count()).toBe(8);
     await expect(page.locator('nav.scrub')).toBeVisible();
 
     await page.goto('./ko/?era=2022-11');

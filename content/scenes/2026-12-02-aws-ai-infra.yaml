@@ -1,0 +1,59 @@
+id: 2026-12-aws-ai-infra
+date: 2026-12-02
+order: 1
+span:
+  from: 2026-12-01
+  to: 2026-12-02
+added: 2026-12-04
+topics: [compute, open]
+print:
+  pattern: h
+  motif: grid
+  glyph: 추론
+sources:
+  - &ergo
+    url: https://www.aboutamazon.com/amazon-ergo
+    title: "Introducing Amazon Ergo: A fast, cost-effective open-weights model"
+    publisher: Amazon
+  - &trainium3sr
+    url: https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip
+    title: "Amazon’s Trainium3SR, Trainium4, Graviton5, and Nitro v7 Explained"
+    publisher: Amazon
+  - &claude-onprem
+    url: https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents
+    title: AWS and Anthropic expand partnership to bring Claude on-premises via AI Factories
+    publisher: Amazon
+items:
+  - date: 2026-12-01
+    ko: 아마존, 소프트웨어 공학과 에이전트 작업용 1.1조 파라미터(토큰당 활성 550억, 100만 토큰 문맥) 오픈 웨이트 모델 Amazon Ergo를 자체 라이선스로 공개.
+    en: "Amazon releases Amazon Ergo, a 1.1-trillion-parameter open-weights model with 55 billion active parameters and a one-million-token context window for software engineering and agentic work, under its own open-weights license."
+    glyph: Ergo
+    sources:
+      - *ergo
+      - url: https://huggingface.co/Amazon-FMR/Ergo
+        title: Amazon-FMR/Ergo
+        publisher: Hugging Face
+  - date: 2026-12-01
+    ko: 아마존, Trainium3에 별도 SRAM 기반 칩을 결합해 추론 디코드 속도를 높인 시스템 Trainium3SR을 제한 프리뷰로 공개. Amazon Ergo 실행 시 초당 최대 2,200토큰을 출력한다고 밝혔다.
+    en: "Amazon unveils Trainium3SR in limited preview, pairing Trainium3 with an SRAM-based chip for inference decoding and reporting up to 2,200 output tokens per second on Amazon Ergo."
+    glyph: SRAM
+    sources:
+      - *trainium3sr
+  - date: 2026-12-02
+    ko: AWS와 Anthropic, AWS AI Factories를 통해 기업이 프론티어 Claude 모델을 고객 자체 데이터센터에서 온프레미스로 구동할 수 있게 한다고 발표.
+    en: "AWS and Anthropic announce that enterprises can run frontier Claude models on-premises inside their own data centers through AWS AI Factories."
+    glyph: { ko: 사내, en: ON-PREM }
+    sources:
+      - *claude-onprem
+      - url: https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories
+        title: Run Claude on-premises via AWS AI Factories
+        publisher: Anthropic
+ko:
+  kicker: 추론 인프라
+  title: 자체 칩, 공개 가중치, 사내 Claude
+  lede: 아마존은 1.1조 파라미터 오픈 웨이트 모델과 SRAM을 결합한 전용 추론 시스템을 함께 내놓았다. 이튿날 AWS와 Anthropic은 프론티어 Claude 모델을 기업 자체 데이터센터에서 돌리는 온프레미스 배포를 열었다.
+en:
+  kicker: Inference Infrastructure
+  title: Custom Silicon, Open Weights and On-Premises Claude
+  lede: Amazon released a 1.1-trillion-parameter open-weights model alongside a custom inference system pairing Trainium3 with SRAM. The next day, AWS and Anthropic opened on-premises deployment so enterprises can run frontier Claude models in their own data centers.
+  glyph: STACK

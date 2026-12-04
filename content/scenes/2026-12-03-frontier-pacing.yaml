@@ -1,0 +1,59 @@
+id: 2026-12-frontier-pacing
+date: 2026-12-03
+span:
+  from: 2026-11-30
+  to: 2026-12-03
+added: 2026-12-04
+topics: [safety, open, rules]
+related: [2026-11-research-brakes]
+print:
+  pattern: w
+  motif: fall
+  glyph: 연기
+sources:
+  - &amodei
+    url: https://darioamodei.com/post/we-must-pace-the-frontier-part-2
+    title: "We Must Pace the Frontier, Part 2"
+    publisher: Dario Amodei
+  - &openai-control
+    url: https://openai.com/index/people-must-remain-in-control-of-the-future/
+    title: People must remain in control of the future
+    publisher: OpenAI
+  - &deepseek-pdf
+    url: https://fe-static.deepseek.com/chat/transparency/b1175a43248a48eecf814aea5f31a97ee12a229b3f11fc782d68e3d89424752e.pdf
+    title: DeepSeek AI Systemic Risk Management Policy Summary
+    publisher: DeepSeek
+items:
+  - date: 2026-11-30
+    ko: Anthropic CEO 다리오 아모데이, 가중치 보안과 정렬 강화를 위해 차세대 모델 사전학습을 11월에서 1월로 최소 6주 연기하고 기술 인력 100명 이상을 추가로 안전·보안 업무로 이동했다고 발표하며 5대 연방 입법 원칙을 제안.
+    en: "Anthropic CEO Dario Amodei announces that Anthropic delayed pretraining of its next frontier model by at least six weeks, from November to January, moved more than 100 additional technical staff to safety and security, and proposes five principles for federal AI legislation."
+    glyph: { ko: 6주, en: 6 WKS }
+    sources:
+      - *amodei
+  - date: 2026-11-30
+    ko: OpenAI의 샘 올트먼과 그렉 브록먼, 초지능에 대비해 공통 안전 기준과 인간 대비 AI 역량의 진화하는 한계선을 두자고 제안하는 원칙문 발표.
+    en: "OpenAI’s Sam Altman and Greg Brockman publish a statement calling for shared safety standards and evolving limits on how capable superintelligence becomes relative to people."
+    glyph: { ko: 통제, en: CONTROL }
+    sources:
+      - *openai-control
+  - date: 2026-12-03
+    ko: 딥시크, 사이버 공격·생화학·유해 조작·통제 상실 4대 위험 평가에서 최상위 프론티어 모델이 안전 여유를 입증하지 못하면 오픈 웨이트 공개를 중단하고 통제된 웹·API로만 제한할 수 있다는 위험 관리 정책 공개(보도 기준).
+    en: "DeepSeek publishes a systemic risk management policy stating that it may withhold open weights and limit access to hosted web and API services if a frontier model fails to show an adequate margin of safety across cyber, chemical and biological, manipulation and loss-of-control risks, as reported."
+    glyph: { ko: 유보, en: HOLD }
+    sources:
+      - *deepseek-pdf
+      - url: https://www.scmp.com/tech/tech-trends/article/3376814/deepseek-may-keep-its-most-powerful-ai-models-closed-source-safety
+        title: DeepSeek may keep its most powerful AI models closed-source over safety risks
+        publisher: South China Morning Post
+      - url: https://www.chinadailyasia.com/article/643756
+        title: DeepSeek releases AI systemic risk management policy summary
+        publisher: China Daily Asia
+ko:
+  kicker: 속도 조절
+  title: 사전학습 연기와 공개 유보
+  lede: Anthropic은 안전과 보안을 이유로 차세대 모델의 사전학습 개시를 실제로 미뤘고, 같은 날 OpenAI는 인간 통제와 역량 한계선 원칙을 내놓았다. 사흘 뒤 오픈 웨이트를 앞세워 온 딥시크도 프론티어 위험 기준을 충족하지 못하면 가중치 공개를 유보할 수 있다는 정책을 밝혔다.
+en:
+  kicker: Pacing
+  title: Delayed Training and Limits on Open Weights
+  lede: Anthropic pushed back pretraining of its next model to strengthen security and alignment, and OpenAI published principles on human control and evolving capability limits the same day. Three days later, DeepSeek, known for open-weight releases, adopted a policy allowing it to withhold weights for frontier models that fall short of its safety margin.
+  glyph: PACE

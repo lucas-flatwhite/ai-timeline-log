@@ -176,7 +176,7 @@ test.describe('Tier 1: Feature Coverage', () => {
 
   test('TC-T1-08: detail view header displays date badges for added and updated scenes', async ({ page }) => {
     // Recently added scene
-    await ready(page, './ko/#2026-11-nvidia-ceo');
+    await ready(page, './ko/#2026-12-frontier-pacing');
     const dlg = page.locator('#detail');
     await expect(dlg).toHaveAttribute('open', '');
     const metaAdded = page.locator('#detail .dbody p.meta');

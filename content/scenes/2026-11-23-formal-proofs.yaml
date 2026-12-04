@@ -5,7 +5,7 @@ span:
   to: 2026-11-23
 added: 2026-11-24
 topics: [science]
-related: [2026-10-math-review]
+related: [2026-10-math-review, 2026-12-pqc-transition]
 print:
   pattern: d
   motif: grid
