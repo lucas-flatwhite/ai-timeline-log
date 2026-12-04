@@ -54,8 +54,8 @@ items:
       - *a2
       - *a3
   - date: 2026-11-24
-    ko: OpenAI, 범용 GPT-6 계열 모델이 전문 생물학 모델 호출 없이 추론과 코드 실행으로 설계한 소형 결합 단백질 322개 중 35개가 파트너 Onava의 실험실 검증에서 결합을 보였다고 발표.
-    en: OpenAI reports that its general-purpose GPT-6 models designed 322 small binding proteins through reasoning and code without calling specialized biology models, and that 35 showed binding in lab tests with partner Onava.
+    ko: OpenAI, 범용 GPT-6 계열 모델이 전문 생물학 모델 호출 없이 추론과 코드 실행으로 초기 설계를 수행하고 기존 생물정보학 도구(SolubleMPNN·Boltz-2 등)로 서열 보완과 후보 선별을 병행한 소형 결합 단백질 322개 중 35개가 파트너 Onava의 실험실 검증에서 결합을 보였다고 발표.
+    en: OpenAI reports that 35 of 322 small binding proteins initially designed by general-purpose GPT-6 models through reasoning and code without calling specialized biology models, then refined and filtered with existing bioinformatics tools such as SolubleMPNN and Boltz-2, showed binding in lab tests with partner Onava.
     glyph:
       ko: 단백질
       en: PROTEIN
@@ -68,5 +68,5 @@ ko:
 en:
   kicker: Life Sciences
   title: Models for Life Sciences
-  lede: A specialized model for biology arrived alongside tools connecting literature and scientific databases. GPT-6 Rosalind was released for internal research at approved organizations, and in November OpenAI reported lab binding results for proteins designed by general-purpose GPT-6 models through reasoning and code.
+  lede: Specialized biology models and literature tools arrived for approved research. In November, OpenAI also reported lab binding results for proteins designed by general-purpose GPT-6 models.
   glyph: BIO

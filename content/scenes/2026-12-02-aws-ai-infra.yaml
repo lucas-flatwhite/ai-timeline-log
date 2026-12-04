@@ -42,7 +42,7 @@ items:
   - date: 2026-12-02
     ko: AWS와 Anthropic, AWS AI Factories를 통해 기업이 프론티어 Claude 모델을 고객 자체 데이터센터에서 온프레미스로 구동할 수 있게 한다고 발표.
     en: "AWS and Anthropic announce that enterprises can run frontier Claude models on-premises inside their own data centers through AWS AI Factories."
-    glyph: { ko: 사내, en: ON-PREM }
+    glyph: { ko: 사내, en: "ON\nPREM" }
     sources:
       - *claude-onprem
       - url: https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories
@@ -54,6 +54,6 @@ ko:
   lede: 아마존은 1.1조 파라미터 오픈 웨이트 모델과 SRAM을 결합한 전용 추론 시스템을 함께 내놓았다. 이튿날 AWS와 Anthropic은 프론티어 Claude 모델을 기업 자체 데이터센터에서 돌리는 온프레미스 배포를 열었다.
 en:
   kicker: Inference Infrastructure
-  title: Custom Silicon, Open Weights and On-Premises Claude
-  lede: Amazon released a 1.1-trillion-parameter open-weights model alongside a custom inference system pairing Trainium3 with SRAM. The next day, AWS and Anthropic opened on-premises deployment so enterprises can run frontier Claude models in their own data centers.
+  title: Custom Chips and On-Premises Claude
+  lede: Amazon released its 1.1-trillion-parameter open-weights model Ergo alongside the SRAM-paired Trainium3SR inference system. The next day, AWS and Anthropic opened on-premises Claude deployment.
   glyph: STACK

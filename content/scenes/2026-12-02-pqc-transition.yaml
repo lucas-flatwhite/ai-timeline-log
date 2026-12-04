@@ -53,7 +53,7 @@ items:
   - date: 2026-12-02
     ko: 아마존·Anthropic·애플·Cloudflare·구글·메타·마이크로소프트·OpenAI·오라클 등 9개 기업, 미국 정부의 권고를 지지하며 NIST 양자 내성 암호 표준 전환을 가능한 한 빨리 가속하겠다는 공동 성명 발표.
     en: "Nine companies, including Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle, issue a joint statement backing the U.S. guidance to move to NIST’s post-quantum cryptography standards as quickly as possible."
-    glyph: { ko: 9개사, en: 9 FIRMS }
+    glyph: { ko: 9개사, en: "9\nFIRMS" }
     sources:
       - *joint-tech
       - url: https://openai.com/index/joint-statement-post-quantum-cryptography/
@@ -65,6 +65,6 @@ ko:
   lede: 내부 연구용 Claude 모델이 격자 암호의 이론 논문을 내놓자, 독립 검토 그룹은 현행 표준에 즉각적 위협은 없다고 평가했다. 이틀 뒤 미국 안보 당국과 주요 기술 기업 9곳은 양자 내성 암호 표준으로의 전환을 앞당기자는 성명을 함께 냈다.
 en:
   kicker: Cryptography
-  title: AI Speeds Up the Shift to Post-Quantum Cryptography
-  lede: After an internal research Claude model produced theoretical papers on lattice cryptography, an independent review group concluded that deployed standards faced no immediate threat. Two days later, U.S. security agencies and nine major technology companies urged organizations to accelerate the move to post-quantum cryptography.
+  title: AI Speeds Up the PQC Shift
+  lede: After an internal Claude model produced lattice cryptography papers, reviewers found no immediate threat to deployed standards. U.S. agencies and nine tech firms still urged a faster PQC shift.
   glyph: PQC

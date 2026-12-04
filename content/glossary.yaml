@@ -460,3 +460,5 @@
 - { ko: "Trainium3SR", en: "Trainium3SR", source: "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" }
 - { ko: "AWS AI Factories", en: "AWS AI Factories", source: "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents" }
 - { ko: "Onava", en: "Onava", source: "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" }
+- { ko: "SolubleMPNN", en: "SolubleMPNN", source: "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" }
+- { ko: "Boltz-2", en: "Boltz-2", source: "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" }
