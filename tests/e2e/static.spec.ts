@@ -24,7 +24,7 @@ for (const path of ['./ko/', './']) {
       const missing = scenes.flatMap(s => [s[lang].title, ...s.items.map(it => it[lang])]).filter(t => !text.includes(t));
       expect(missing).toEqual([]);
       await expect(page.locator('#details article.detail:not(.year)')).toHaveCount(88);
-      await expect(page.locator('#details ol.items > li')).toHaveCount(317);
+      await expect(page.locator('#details ol.items > li')).toHaveCount(329);
       await expect(page.locator('#details article.detail.year')).toHaveCount(4);
     });
 
