@@ -22,7 +22,7 @@ test.describe('reading view, discovery, permalinks and pins', () => {
     await page.locator('#details article.detail .dtopics a[data-topic="agents"]').first().click();
     await expect(page).toHaveURL(/view=read.*topic=agents|topic=agents.*view=read/);
     const visibleArticles = page.locator('#details article.detail:not(.year):visible');
-    expect(await visibleArticles.count()).toBe(14);
+    expect(await visibleArticles.count()).toBe(15);
 
     // Clear filter and switch reading view to chronological order (verifies real DOM order)
     await page.locator('#pickbar .pb-x').click();

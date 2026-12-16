@@ -1,0 +1,59 @@
+id: 2026-12-crypto-attacks
+date: 2026-12-15
+order: 2
+span:
+  from: 2026-12-05
+  to: 2026-12-15
+added: 2026-12-16
+topics: [safety, science]
+related: [2026-12-pqc-transition]
+print:
+  pattern: d
+  motif: grid
+  glyph: 금지
+sources:
+  - &joint
+    url: https://www.anthropic.com/news/joint-statement-cryptography
+    title: Joint statement from Anthropic and OpenAI on recent advances in cryptography
+    publisher: Anthropic
+  - &policy
+    url: https://claude.com/changelog/cyber-safeguards-cryptanalysis
+    title: Updates to our Usage Policy and cyber safeguards for cryptanalysis
+    publisher: Anthropic
+  - &policyPdf
+    url: https://assets.claude.com/2cfdf64a3d6099f2319bb70fab9daf6992f8795d.pdf
+    title: Usage Policy
+    publisher: Anthropic
+  - &cyber
+    url: https://openai.com/index/dynamic-weird-machine-programming/
+    title: Dynamic Weird Machine Programming
+    publisher: OpenAI
+items:
+  - date: 2026-12-05
+    ko: Anthropic과 OpenAI, 미공개 모델을 시험하던 연구자들이 인터넷 암호 일부의 수학적 약점을 각각 발견했다고 공동 발표. NIST의 양자 내성 표준에는 영향이 없고 즉각적인 위협은 아니라고 밝혔다.
+    en: Anthropic and OpenAI say researchers testing unreleased models separately found mathematical weaknesses in some internet cryptography. They say NIST post-quantum standards are unaffected and there is no immediate threat.
+    glyph: { ko: 약점, en: WEAK }
+    sources:
+      - *joint
+  - date: 2026-12-08
+    ko: Anthropic, Claude로 널리 쓰이는 암호를 깨는 새 방법이나 그 안전성이 기대는 수학 문제를 푸는 새 기법을 개발하는 일을 이용 정책으로 금지.
+    en: Anthropic bans using Claude to develop new methods for breaking widely used cryptography or new techniques for solving the mathematical problems behind its security.
+    glyph: { ko: 금지, en: BAN }
+    sources:
+      - *policy
+      - *policyPdf
+  - date: 2026-12-15
+    ko: OpenAI, GPT-6 Cyber가 실행 중인 표적의 상태를 읽어 악용 코드를 바꾸며 NGINX 취약점 시험마다 코드 실행에 성공했다고 발표. 고정된 악용 코드는 같은 조건에서 매번 멈췄다고 밝혔다.
+    en: OpenAI says GPT-6 Cyber read the live state of a target, adapted its exploit and reached code execution in every NGINX vulnerability trial, while a fixed exploit stopped every time under the same conditions.
+    glyph: { ko: 악용, en: EXPLOIT }
+    sources:
+      - *cyber
+ko:
+  kicker: 안전
+  title: 암호 공격을 금지한 Anthropic
+  lede: Anthropic과 OpenAI가 암호 약점을 밝힌 뒤 Anthropic은 Claude로 암호 공격을 개발하는 일을 금지했다. OpenAI는 실행 중인 표적에 맞춰 악용 코드를 바꾸는 모델 시험을 공개했다.
+en:
+  kicker: Safety
+  title: Anthropic Bans Crypto Attacks
+  lede: Anthropic banned Claude from developing cryptographic attacks after it and OpenAI disclosed cryptography weaknesses. OpenAI then showed a model adapting an exploit to a live target.
+  glyph: CRYPTO
