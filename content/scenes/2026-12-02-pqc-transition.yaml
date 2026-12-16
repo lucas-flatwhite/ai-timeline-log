@@ -6,7 +6,7 @@ span:
   to: 2026-12-02
 added: 2026-12-04
 topics: [safety, science]
-related: [2026-11-formal-proofs]
+related: [2026-11-formal-proofs, 2026-12-crypto-attacks]
 print:
   pattern: c
   motif: grid

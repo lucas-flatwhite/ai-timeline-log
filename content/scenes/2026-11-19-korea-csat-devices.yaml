@@ -2,8 +2,9 @@ id: 2026-11-korea-csat-devices
 date: 2026-11-19
 span:
   from: 2026-11-18
-  to: 2026-11-20
+  to: 2026-12-10
 added: 2026-11-21
+updated: 2026-12-16
 topics: [korea, society, rules]
 print:
   pattern: w
@@ -39,12 +40,23 @@ items:
       - url: https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=107745&lev=0&m=020402&s=moe
         title: 교육부, 대학별고사 관련 부정행위 대응방안 점검 및 긴급 대응체계 구축
         publisher: 교육부
+  - date: 2026-12-10
+    ko: 국회, AI나 전자기기를 이용한 수능과 대학별고사의 중대 부정행위에 시험 무효와 다음 해부터 10년 응시 정지를 적용하는 고등교육법 개정안을 본회의에서 가결.
+    en: Korea’s National Assembly passes a Higher Education Act amendment voiding the exam and barring candidates for 10 years from the following year for serious cheating in the national entrance exam or university-run exams using AI or electronic devices.
+    glyph: { ko: 10년, en: "10\nYEARS" }
+    sources:
+      - url: https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108067&lev=0&m=0204
+        title: 교육부 소관 법안 고등교육법 국회 본회의 통과
+        publisher: 교육부
+      - url: https://m.etnews.com/20261210000412
+        title: 수능 AI 활용 부정행위 땐 10년간 응시 제한, 고등교육법 국회 통과
+        publisher: 전자신문
 ko:
   kicker: 한국
   title: 수능 시험장의 전자기기
-  lede: 세무사 시험 부정행위가 드러난 뒤 정부는 수능 시험장에 필기구를 지급하고 위급재난문자로 제출하지 않은 전자기기를 찾았다. 전체 적발 111건 중 54건이 재난문자로 드러났다.
+  lede: 세무사 시험 부정행위가 드러난 뒤 정부는 수능 시험장에 필기구를 지급하고 위급재난문자로 제출하지 않은 전자기기를 찾았다. 전체 적발 111건 중 54건이 재난문자로 드러났다. 2026년 12월 10일 국회는 AI를 이용한 중대 부정행위에 10년 응시 정지를 적용하는 법안을 가결했다.
 en:
   kicker: Korea
   title: Electronic Devices at Korea’s Entrance Exam
-  lede: After cheating came to light in the tax accountant exam, Korea supplied stationery at national college entrance exam sites and sent emergency alerts to detect devices that had not been handed in. The alerts revealed 54 of the 111 recorded violations.
+  lede: After cheating came to light in the tax accountant exam, Korea supplied stationery at national college entrance exam sites and sent emergency alerts to detect devices that had not been handed in. The alerts revealed 54 of the 111 recorded violations. On December 10, 2026, the National Assembly passed a law barring candidates for 10 years for serious AI-assisted cheating.
   glyph: EXAM
