@@ -127,6 +127,7 @@
 - 오리건주 제소: https://www.doj.state.or.us/media-home/news-media-releases/ag-rayfield-takes-legal-action-against-grok-for-failing-to-block-child-exploitation/
 - 뉴멕시코주 소장: https://nmdoj.gov/wp-content/uploads/2026-12-01-NM-Grok-Complaint-Filed.pdf
 - 네 개 주 공동 소송: https://kentucky.gov/Pages/Activity-stream.aspx?n=AttorneyGeneral&prId=2034
+- 네 개 주 공동 소송 로드아일랜드주 발표: https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent
 - Claude Duet: https://claude.com/resources/articles/claude-duet-waitlist-lifted
 - 제미나이 에이전트: https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/
 - Skydive: https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315
