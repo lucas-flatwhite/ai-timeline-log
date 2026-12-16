@@ -35,10 +35,10 @@ sources:
     url: https://www.engadget.com/2325111/two-states-sue-spacex-over-sexually-explicit-grok-deepfakes/
     title: Two states sue SpaceX over sexually explicit Grok deepfakes
     publisher: Engadget
-  - &reuters
-    url: https://www.reuters.com/legal/litigation/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-2026-12-16/
-    title: US states sue American, Chinese AI giants, demand independent safety checks
-    publisher: Reuters
+  - &rhodeisland
+    url: https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent
+    title: Attorney General Neronha, bipartisan coalition sue AI companies seeking independent safety oversight and halt to unsafe development
+    publisher: Rhode Island Attorney General
   - &multistate
     url: https://kentucky.gov/Pages/Activity-stream.aspx?n=AttorneyGeneral&prId=2034
     title: Attorney General Coleman Joins Bipartisan Lawsuit Against Major AI Companies
@@ -72,7 +72,7 @@ items:
     glyph: { ko: 중지, en: HALT }
     sources:
       - *multistate
-      - *reuters
+      - *rhodeisland
 ko:
   kicker: 규칙
   title: 개발 중지를 청구한 주 정부
