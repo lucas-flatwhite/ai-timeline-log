@@ -1,6 +1,6 @@
 # 2026년 12월 16일 사건 조사
 
-확인일은 2026년 12월 16일이다. 저장소의 `asOf`는 2026년 12월 4일이고, 마지막 콘텐츠 커밋은 2026년 12월 4일 한국 시간에 반영된 12월 장면 추가다. 아래 순위는 편집 제안이다. 2026년 12월 16일 후보 1, 2, 4, 5를 반영하기로 정했고, 각 사건은 1차 출처로 다시 확인했다.
+확인일은 2026년 12월 16일이다. 저장소의 `asOf`는 2026년 12월 4일이고, 마지막 콘텐츠 커밋은 2026년 2026년 12월 5일 00시 41분 한국 시간에 반영된 12월 장면 추가다. 아래 순위는 편집 제안이다. 2026년 12월 16일 후보 1, 2, 4, 5를 반영하기로 정했고, 각 사건은 1차 출처로 다시 확인했다.
 
 ## 핵심 판단
 
@@ -15,7 +15,7 @@
 | 순위 | 날짜 | 사건 묶음 | 반영 방식 제안 |
 | --- | --- | --- | --- |
 | 1 | 12월 5일, 12월 8일, 12월 15일 | OpenAI와 Anthropic의 암호 약점 공동 발표, Anthropic의 암호 공격 연구 금지, OpenAI의 GPT-6 Cyber 악용 사례 공개 | 새 장면, `safety`와 `science`. 기존 `2026-12-pqc-transition`의 후속 장면으로 연결 |
-| 2 | 11월 16일, 11월 22일부터 23일, 12월 1일, 12월 16일 | 캘리포니아, 버지니아와 오리건, 뉴멕시코의 주 정부 소송에 이어 복수 주가 독립 안전 감독 없이는 고위험 AI 개발과 공개를 막아 달라고 제소 | 새 장면 4개 사건, `rules`와 `safety` |
+| 2 | 11월 16일, 11월 23일, 12월 1일, 12월 16일 | 캘리포니아, 버지니아와 오리건, 뉴멕시코의 주 정부 소송에 이어 복수 주가 독립 안전 감독 없이는 고위험 AI 개발과 공개를 막아 달라고 제소 | 새 장면 4개 사건, `rules`와 `safety` |
 | 3 | 12월 8일, 12월 14일, 12월 15일 | Microsoft의 연방 안전 입법 요구, 미 상원의 프론티어 모델 감독 법안, OpenAI의 연방 AI 기관 제안 | 새 장면 3개 사건, `rules`와 `safety`. 기존 `2026-12-frontier-pacing`의 후속 장면으로 연결 |
 | 4 | 12월 10일, 12월 14일, 12월 15일 | Claude Duet의 연구 미리보기 종료, Gemini 에이전트의 한국 포함 4개국 배포와 OpenAI Skydive 공개, 한국 모두의 AI 서비스 개시 | 새 장면 4개 사건, `agents`와 `society` |
 | 5 | 12월 10일 | 한국 국회가 AI를 이용한 수능과 대학별고사 중대 부정행위에 10년 응시 정지를 적용하는 고등교육법 개정안을 본회의에서 가결 | 기존 `2026-11-korea-csat-devices`의 4번째 사건 |
@@ -38,7 +38,7 @@
 ### 2. 주 정부가 법원에 개발 중지를 요구하다
 
 - 2026년 11월 16일 캘리포니아주는 OpenAI를 제소했다.
-- 2026년 11월 22일부터 23일 사이 버지니아주와 오리건주는 Grok 관련 소송을 제기했다.
+- 2026년 11월 23일 사이 버지니아주와 오리건주는 Grok 관련 소송을 제기했다.
 - 2026년 12월 1일 뉴멕시코주는 머스크와 xAI 등을 제소했다.
 - 2026년 12월 16일 복수 주 법무장관은 미국과 중국의 주요 AI 기업을 상대로 독립 안전 감독이 없으면 고위험 AI의 개발과 공개를 막아 달라는 금지명령을 청구했다.
 
@@ -114,3 +114,23 @@
 2. 후보 3과 6은 Anthropic 위험 평가를 어느 장면에 둘지 정한 뒤 하나 또는 둘로 나눈다.
 3. 캐릭터AI와 엔비디아는 며칠 안에 결정과 청문회 결과가 나오므로 기다린다.
 4. 비얼 추측은 수학계 검토가 나올 때까지 보류하되, Lean 검사 사실만으로 먼저 기록할지 편집 판단이 필요하다.
+
+## 확인한 1차 출처와 영어 표기
+
+확인일은 2026년 12월 16일이다.
+
+- 암호 약점 공동 발표: https://www.anthropic.com/news/joint-statement-cryptography
+- Anthropic 이용 정책 안내: https://claude.com/changelog/cyber-safeguards-cryptanalysis
+- GPT-6 Cyber 시험: https://openai.com/index/dynamic-weird-machine-programming/
+- 캘리포니아주 제소: https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over
+- 버지니아주 제소: https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform
+- 오리건주 제소: https://www.doj.state.or.us/media-home/news-media-releases/ag-rayfield-takes-legal-action-against-grok-for-failing-to-block-child-exploitation/
+- 뉴멕시코주 소장: https://nmdoj.gov/wp-content/uploads/2026-12-01-NM-Grok-Complaint-Filed.pdf
+- 네 개 주 공동 소송: https://kentucky.gov/Pages/Activity-stream.aspx?n=AttorneyGeneral&prId=2034
+- Claude Duet: https://claude.com/resources/articles/claude-duet-waitlist-lifted
+- 제미나이 에이전트: https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/
+- Skydive: https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315
+- 모두의 AI: https://www.korea.kr/news/policyNewsView.do?newsId=148977912
+- 고등교육법 개정안: https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108067&lev=0&m=0204
+
+영어 표기는 Claude Duet, Gemini agent, Skydive, GPT-6 Cyber, NGINX, Higher Education Act로 적는다. 모두의 AI와 서비스별 이름은 공식 영어 표기를 확인하지 못해 영어 본문에서 풀어 쓴다.

@@ -17,6 +17,10 @@ sources:
     title: Joint statement from Anthropic and OpenAI on recent advances in cryptography
     publisher: Anthropic
   - &policy
+    url: https://claude.com/changelog/cyber-safeguards-cryptanalysis
+    title: Updates to our Usage Policy and cyber safeguards for cryptanalysis
+    publisher: Anthropic
+  - &policyPdf
     url: https://assets.claude.com/2cfdf64a3d6099f2319bb70fab9daf6992f8795d.pdf
     title: Usage Policy
     publisher: Anthropic
@@ -37,6 +41,7 @@ items:
     glyph: { ko: 금지, en: BAN }
     sources:
       - *policy
+      - *policyPdf
   - date: 2026-12-15
     ko: OpenAI, GPT-6 Cyber가 실행 중인 표적의 상태를 읽어 악용 코드를 바꾸며 NGINX 취약점 시험마다 코드 실행에 성공했다고 발표. 고정된 악용 코드는 같은 조건에서 매번 멈췄다고 밝혔다.
     en: OpenAI says GPT-6 Cyber read the live state of a target, adapted its exploit and reached code execution in every NGINX vulnerability trial, while a fixed exploit stopped every time under the same conditions.
@@ -45,10 +50,10 @@ items:
       - *cyber
 ko:
   kicker: 안전
-  title: 암호 공격을 금지한 연구소
-  lede: 두 연구소가 미공개 모델 시험에서 암호의 약점을 찾았다고 밝힌 뒤, Anthropic은 Claude로 암호 공격을 개발하는 일을 금지했다. OpenAI는 모델이 실행 중인 표적에 맞춰 악용 코드를 바꾸는 시험 결과를 공개했다.
+  title: 암호 공격을 금지한 Anthropic
+  lede: Anthropic과 OpenAI가 암호 약점을 밝힌 뒤 Anthropic은 Claude로 암호 공격을 개발하는 일을 금지했다. OpenAI는 실행 중인 표적에 맞춰 악용 코드를 바꾸는 모델 시험을 공개했다.
 en:
   kicker: Safety
-  title: Labs Ban Cryptographic Attacks
-  lede: After two labs said unreleased models had helped find weaknesses in cryptography, Anthropic banned using Claude to develop cryptographic attacks. OpenAI published tests in which a model adapted an exploit to a live target.
+  title: Anthropic Bans Crypto Attacks
+  lede: Anthropic banned Claude from developing cryptographic attacks after it and OpenAI disclosed cryptography weaknesses. OpenAI then showed a model adapting an exploit to a live target.
   glyph: CRYPTO

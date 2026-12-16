@@ -10,7 +10,7 @@ related: [2026-09-always-on]
 print:
   pattern: w
   motif: rays
-  glyph: 상시
+  glyph: 기본
 sources:
   - &duet
     url: https://claude.com/resources/articles/claude-duet-waitlist-lifted
@@ -36,29 +36,29 @@ items:
     sources:
       - *duet
   - date: 2026-12-14
-    ko: Google, 미국과 캐나다, 호주, 한국에서 Gemini 에이전트의 무료 배포 시작. 하나의 이어지는 대화에서 질문에 답하고 계획을 세우며 배경 작업을 맡는다.
-    en: Google begins rolling out the Gemini agent free in the United States, Canada, Australia and South Korea, handling questions, plans and background work in one continuing conversation.
+    ko: 구글, 미국과 캐나다, 호주, 한국에서 제미나이 에이전트의 무료 배포 시작. 하나의 이어지는 대화에서 질문에 답하고 계획을 세우며 배경 작업을 맡는다.
+    en: Google begins rolling out the Gemini agent free in the United States, Canada, Australia and South Korea, in one continuing conversation.
     glyph: { ko: 대화, en: CHAT }
     sources:
       - *gemini
   - date: 2026-12-14
-    ko: OpenAI, ChatGPT 데스크톱 앱에서 음성이나 글로 지시하면 화면을 보며 Mac을 클릭하고 입력하는 Skydive 공개. ChatGPT Pro와 Business Premium 요금제부터 배포됐다.
-    en: OpenAI launches Skydive in the ChatGPT desktop app, letting users speak or type while it watches the screen and clicks and types on a Mac. Rollout starts with ChatGPT Pro and Business Premium.
+    ko: OpenAI, ChatGPT 데스크톱 앱에서 음성이나 글로 지시하면 화면을 보며 Mac을 클릭하고 입력하는 Skydive 공개. Business Premium은 전 세계, Pro는 유럽경제지역과 영국, 스위스를 빼고 배포됐다.
+    en: OpenAI launches Skydive in the ChatGPT desktop app, letting users speak or type while it watches the screen and operates a Mac. Business Premium gets it worldwide, Pro outside the EEA, United Kingdom and Switzerland.
     glyph: { ko: 음성, en: VOICE }
     sources:
       - *skydive
   - date: 2026-12-15
     ko: 한국에서 SK텔레콤의 에이닷올, KT의 이음큐브, 카카오의 톡톡박사로 이뤄진 모두의 AI 서비스 개시. 앱과 웹, 전화와 문자, 카카오톡, TV로 무료 이용할 수 있다.
-    en: South Korea launches AI for All through SK Telecom’s A.ll, KT’s Ieum Cube and Kakao’s Toktok Baksa, free through apps and the web, phone and text, KakaoTalk and TV.
+    en: South Korea launches a free national AI service through SK Telecom, KT and Kakao, by app and web, phone and text, KakaoTalk and TV.
     glyph: { ko: 모두, en: ALL }
     sources:
       - *korea
 ko:
   kicker: 에이전트
   title: 기본 서비스가 된 에이전트
-  lede: Claude Duet은 대기자 명단을 없앴고 Gemini 에이전트는 한국을 포함한 네 나라에서 무료 배포를 시작했다. OpenAI는 음성으로 Mac을 조작하는 Skydive를 내놓았고, 한국에서는 전화와 문자, 메신저로 쓰는 모두의 AI가 개시됐다.
+  lede: Claude Duet은 대기자 명단을 없앴고 제미나이 에이전트는 한국을 포함한 네 나라에서 무료 배포를 시작했다. OpenAI는 음성으로 Mac을 조작하는 Skydive를 내놓았고, 한국에서는 모두의 AI가 개시됐다.
 en:
   kicker: Agents
   title: Agents Become a Default Service
-  lede: Claude Duet dropped its waitlist and the Gemini agent began a free rollout in four countries including South Korea. OpenAI released Skydive for voice control of a Mac, and South Korea launched AI for All through phone, text and messenger services.
+  lede: Claude Duet dropped its waitlist, the Gemini agent began a free rollout in four countries, and OpenAI released Skydive for voice control of a Mac. South Korea launched a free national AI service.
   glyph: AGENT

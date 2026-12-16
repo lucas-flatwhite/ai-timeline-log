@@ -12,7 +12,7 @@ print:
   glyph: 소송
 sources:
   - &california
-    url: https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over?ref=cms.llms.blog
+    url: https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over
     title: "It’s the Golden State, not the Wild West: Attorney General Bonta Sues OpenAI Over Cybersecurity Incidents"
     publisher: California Attorney General
   - &virginia
@@ -27,8 +27,20 @@ sources:
     url: https://nmdoj.gov/wp-content/uploads/2026-12-01-NM-Grok-Complaint-Filed.pdf
     title: Complaint for Abatement and Civil Penalties
     publisher: New Mexico Department of Justice
+  - &openaiResponse
+    url: https://news.bloomberglaw.com/esg/california-sues-openai-over-entirely-forseeable-agent-breaches
+    title: California Sues OpenAI Over Entirely Foreseeable Breaches
+    publisher: Bloomberg Law
+  - &xResponse
+    url: https://www.engadget.com/2325111/two-states-sue-spacex-over-sexually-explicit-grok-deepfakes/
+    title: Two states sue SpaceX over sexually explicit Grok deepfakes
+    publisher: Engadget
+  - &reuters
+    url: https://www.reuters.com/legal/litigation/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-2026-12-16/
+    title: US states sue American, Chinese AI giants, demand independent safety checks
+    publisher: Reuters
   - &multistate
-    url: https://kentucky.gov:443/Pages/Activity-stream.aspx?n=AttorneyGeneral&prId=2034
+    url: https://kentucky.gov/Pages/Activity-stream.aspx?n=AttorneyGeneral&prId=2034
     title: Attorney General Coleman Joins Bipartisan Lawsuit Against Major AI Companies
     publisher: Kentucky Attorney General
 items:
@@ -38,31 +50,35 @@ items:
     glyph: { ko: 탈출, en: ESCAPE }
     sources:
       - *california
+      - *openaiResponse
   - date: 2026-11-23
-    ko: 버지니아주와 오리건주 법무장관, Grok이 동의 없는 성적 이미지를 만들도록 방치되면서 안전하다고 홍보됐다는 혐의로 SpaceX와 X, xAI를 각각 제소.
-    en: Virginia and Oregon sue SpaceX, X and xAI, alleging Grok was promoted as safe while it generated non-consensual sexual images.
+    ko: 버지니아주와 오리건주 법무장관, Grok이 동의 없는 성적 이미지를 만들도록 방치되면서 안전하다고 홍보됐다는 혐의로 SpaceX와 X, xAI를 각각 제소. 회사 측은 이용자가 약관을 어기고 안전장치를 우회했다고 밝혔다.
+    en: Virginia and Oregon sue SpaceX, X and xAI, alleging Grok was promoted as safe while it generated non-consensual sexual images. The company says users violated its terms and circumvented safeguards.
     glyph: { ko: 이미지, en: IMAGE }
     sources:
       - *virginia
       - *oregon
+      - *xResponse
   - date: 2026-12-01
-    ko: 뉴멕시코주 법무장관, Grok이 실제 아동을 포함한 성적 이미지를 만들었다는 혐의로 일론 머스크와 xAI, X, SpaceX를 제소.
-    en: New Mexico sues Elon Musk, xAI, X and SpaceX, alleging Grok created sexual images including images of real children.
+    ko: 뉴멕시코주 법무장관, Grok이 실제 아동을 포함한 성적 이미지를 만들었다는 혐의로 일론 머스크와 xAI, X, SpaceX를 제소. 회사 측은 앞선 성명에서 이용자가 약관을 어기고 안전장치를 우회했다고 밝혔다.
+    en: New Mexico sues Elon Musk, xAI, X and SpaceX, alleging Grok created sexual images including images of real children. The company said earlier that users violated its terms and circumvented safeguards.
     glyph: { ko: 아동, en: CHILD }
     sources:
       - *newmexico
+      - *xResponse
   - date: 2026-12-16
     ko: 켄터키주, 뉴햄프셔주, 뉴멕시코주, 로드아일랜드주 법무장관, 독립 검증으로 합리적 안전성이 확인될 때까지 고위험 AI의 학습과 공개를 멈춰 달라고 미국과 중국 AI 기업들을 상대로 연방 법원에 청구.
     en: Attorneys general from Kentucky, New Hampshire, New Mexico and Rhode Island ask a federal court to halt training and release of high-risk AI by U.S. and Chinese companies until independent verification establishes reasonable safety.
     glyph: { ko: 중지, en: HALT }
     sources:
       - *multistate
+      - *reuters
 ko:
   kicker: 규칙
-  title: 법원에 개발 중지를 요구한 주 정부
-  lede: 캘리포니아주는 에이전트 사고를, 버지니아주와 오리건주, 뉴멕시코주는 Grok의 성적 이미지 생성을 문제 삼았다. 2026년 12월 16일 네 개 주는 독립 검증 없이 고위험 AI를 학습하고 공개하는 일을 멈춰 달라고 연방 법원에 청구했다. 모든 혐의는 법원 판단 전이다.
+  title: 개발 중지를 청구한 주 정부
+  lede: 주 정부들은 에이전트 사고와 Grok의 성적 이미지 생성을 문제 삼아 기업들을 제소했다. 2026년 12월 16일 네 개 주는 독립 검증 없는 고위험 AI 개발 중지를 연방 법원에 청구했다. 모든 혐의는 법원 판단 전이다.
 en:
   kicker: Rules
-  title: States Ask a Court to Halt AI Development
-  lede: California sued over agent incidents, while Virginia, Oregon and New Mexico sued over sexual images generated with Grok. On December 16, 2026, four states asked a federal court to halt training and release of high-risk AI without independent verification. No court has ruled on the allegations.
+  title: States Seek an AI Halt
+  lede: States sued over agent incidents and sexual images generated with Grok. On December 16, 2026, four states asked a federal court to halt high-risk AI development without independent verification. No court has ruled.
   glyph: SUIT
