@@ -176,3 +176,33 @@
 1. **확정된 기존 장면 완결(후속 5건)**: 후보 6(캐릭터AI 매각 승인), 후보 7(Anthropic 나스닥 100), 후보 8(뉴욕 데이터센터법), 후보 9(Google·OpenAI 암호해독 방지), 후보 10(한국 AI 비서 전화 지침)은 기존 장면의 빈자리에 바로 들어간다.
 2. **핵심 새 장면 3개**: 후보 1(미 의회 ECMA와 딥시크 Ascend 공동 학습), 후보 2(AI 사이버 공격 급증·방어 모델·Gemini 4 유출), 후보 3(연구소 내부 에이전트 감독 공백: OpenAI·METR·EIM-1, 12-15 Anthropic 보고서 합산 여부 선택).
 3. **추가 선택 장면**: 후보 4(소비자 AI 규제: 영국 CMA·미 FTC 10억 달러·네덜란드 Meta 안경 금지)와 후보 5(Anthropic 사전학습 차단·14일 속도 제한 시범 -> `2026-12-frontier-pacing` 4번째 사건으로 넣을지 별도 장면으로 뺄지 선택).
+
+## 모델 계보(`content/ledger.yaml`) 2026년 11~12월 현행화
+
+기준은 기존(`docs/review/2026-10-31-events-and-lineage.md`)과 같다. 대표 범용 모델의 최초 공개 월(제한 공개·프리뷰 포함)을 기록하고, 전문 음성·영상·이미지·라우팅 모델과 같은 이름의 서비스 갱신은 제외한다. 장면에 등장한 `Amazon Ergo`(`2026-12-02-aws-ai-infra.yaml`)에 맞춰 `Amazon` 연구소를 새로 추가했다.
+
+| 연구소 | 추가한 모델 | 월·근거 |
+| --- | --- | --- |
+| OpenAI | GPT-6.2 Astra, GPT-6.2 Sol | 2026-11. [11월 17일 발표](https://openai.com/index/introducing-gpt-6-2-astra-sol/). |
+| OpenAI | GPT-6.3 Astra | 2026-12. [12월 11일 발표](https://openai.com/index/introducing-gpt-6-3-astra/) 및 [시스템 카드](https://deploymentsafety.openai.com/gpt-6-3-astra). |
+| OpenAI | GPT-6.2 Cyber | 2026-12. [12월 21일 발표](https://openai.com/index/introducing-gpt-6-2-cyber/), Daybreak 제한 공개. |
+| OpenAI | GPT-Ada | 2026-12. [12월 21일 시스템 카드 부록](https://deploymentsafety.openai.com/gpt-ada), 초대 기업 제한 프리뷰. |
+| Anthropic | Fable 5.2, Mythos 5.2 | 2026-11. [11월 9일 발표](https://www.anthropic.com/claude-fable-and-mythos-5-2) 및 [시스템 카드 목록](https://www.anthropic.com/system-cards). |
+| Anthropic | Opus 5.6, Sonnet 5.6 | 2026-12. [12월 21일 발표](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). |
+| Google | Gemini 4 Hydrogen | 2026-11. [11월 12일 발표](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/). |
+| Google | Gemini 4 Neon | 2026-11. [11월 18일 발표](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/). |
+| Google | Gemini Titanium | 2026-12. [12월 16일 발표](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/), Fairwind Beacon 제한 공개. |
+| Google | Gemini Helium | 2026-12. [12월 18일 발표](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/). |
+| Meta | Muse Glimmer | 2026-08. [8월 10일 30B 가중치 공개](https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model). 10월 검토 누락분 보충. |
+| Meta | Muse Ember, Muse Ember 1.1 | 2026-11([11월 9일](https://research.meta.ai/blog/muse-ember)), 2026-12([12월 8일](https://research.meta.ai/blog/muse-ember-1-1)). |
+| Meta | Muse Glimmer 1.5 | 2026-12. [12월 18일 30B 가중치 공개](https://research.meta.ai/blog/muse-glimmer-1-5). |
+| Amazon (신규) | Amazon Nova, Amazon Nova 2, Amazon Ergo | 2024-12([12월 3일](https://www.aboutamazon.com/news/aws/amazon-nova-artificial-intelligence-bedrock-aws)), 2025-12([12월 2일](https://www.aboutamazon.com/news/aws/aws-agentic-ai-amazon-bedrock-nova-models)), 2026-12([12월 1일 1.1T 가중치 공개](https://www.aboutamazon.com/amazon-ergo)). |
+| NVIDIA | Nemotron 3.5 Super, Nemotron 3.5 Lightning | 2026-10. [10월 14일 가중치 공개](https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/). 10월 검토 누락분 보충. |
+| DeepSeek | V4.1 Flash 1214 | 2026-12. [12월 14일 발표](https://api-docs.deepseek.com/news/news261214/). |
+| Alibaba · Qwen | Qwen4-Max, Qwen4-35B-A3B | 2026-11([11월 15일 발표](https://qwen.ai/)), 2026-12([12월 4일 가중치 공개](https://huggingface.co/Qwen/Qwen4-35B-A3B)). |
+| Moonshot AI | Kimi K3.2 Flash | 2026-12. [12월 22일 발표](https://www.kimi.com/en/blog/kimi-k3-2-flash). |
+| Zhipu · Z.ai | GLM-5.4 | 2026-11. [11월 23일 발표](https://z.ai/blog/glm-5.4). |
+| MiniMax | MiniMax-M3.1 Flash, MiniMax-M4 | 2026-10([10월 19일](https://platform.minimax.io/docs/release-notes/models)), 2026-12([12월 3일 2.74T 가중치 공개](https://github.com/MiniMax-AI/MiniMax-M4)). |
+| Mistral AI | Mistral 5 Nano, Mistral 5 Flash | 2026-12. [12월 17일 프리뷰·가중치 공개](https://mistral.ai/news/mistral-5/). |
+
+- **유지 및 제외 확인**: `xAI · SpaceXSI`(9월 `Grok 4.7` 이후 새 범용 모델 없음; 10월 `Grok Voice 3.0`은 음성 전용)와 `NAVER`(2025년 12월 `HyperCLOVA X SEED Think 32B` 이후 새 범용 기반 모델 없음; 12월 16일 `Bird`는 소비자 에이전트 서비스)는 기존 항목을 유지했다. 전문 음성·영상·이미지·임베딩·라우팅 모델(`GPT-Live-1.2`, `Nano Banana 3`, `Gemini 4 Live`, `Gemini Decision 2`, `CellGemma`, `Muse Video 2`, `Muse Image 2`, `Muse Realtime Voice`, `Nemotron 3.5 Transcribe`, `Nemotron 3.5 Decision`, `Qwen-Image-3.5`, `MiniMax H3 Image`, `Voxtral Transcribe 3`, `Mistral Multimodal Embed`)과 아직 출시되지 않은 예고 모델(`Nemotron 4 Super`, 2027년 초 예정)은 제외했다. `Microsoft MAI`는 11월 Ignite에서 코딩·보안·이미지·음성 특화 모델을 공개했으나 연표 장면에서 직접 다루지 않아 별도 연구소로 추가하지 않았다.
