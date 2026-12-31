@@ -60,7 +60,7 @@ items:
       - *korea
   - date: 2026-12-30
     ko: 한국 행정안전부·고용노동부 등 관계부처, 이용자 대신 공공기관에 전화를 거는 AI 에이전트가 AI임을 숨기거나 반복·장시간 통화를 하면 상담사가 자율적으로 통화를 종료할 수 있게 하는 긴급 가이드라인 발표.
-    en: South Korean ministries issue an emergency guideline letting public agency call center staff end calls from AI agents that hide their AI identity or make repeated or prolonged calls, while barring personal-data disclosures that require identity verification.
+    en: South Korean ministries issue an emergency guideline letting public agency call center staff end calls from AI agents that hide their AI identity or make repeated or prolonged calls.
     glyph: { ko: "전화\n종료", en: "HANG\nUP" }
     sources:
       - *koreaCallGuide
