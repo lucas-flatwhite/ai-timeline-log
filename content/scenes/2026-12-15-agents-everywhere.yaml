@@ -3,8 +3,9 @@ date: 2026-12-15
 order: 1
 span:
   from: 2026-12-10
-  to: 2026-12-15
+  to: 2026-12-30
 added: 2026-12-16
+updated: 2026-12-31
 topics: [agents, society, korea]
 related: [2026-09-always-on]
 print:
@@ -27,6 +28,10 @@ sources:
   - &korea
     url: https://www.korea.kr/news/policyNewsView.do?newsId=148977912
     title: 전화와 문자와 메신저와 TV로 AI 쓴다, 모두의 AI 15일 첫 선
+    publisher: 대한민국 정책브리핑
+  - &koreaCallGuide
+    url: https://www.korea.kr/news/policyNewsView.do?newsId=148979038
+    title: AI비서 반복·장시간 전화 땐 상담 종료, 공공분야 응대 기준 마련
     publisher: 대한민국 정책브리핑
 items:
   - date: 2026-12-10
@@ -53,12 +58,18 @@ items:
     glyph: { ko: 모두, en: ALL }
     sources:
       - *korea
+  - date: 2026-12-30
+    ko: 한국 행정안전부·고용노동부 등 관계부처, 이용자 대신 공공기관에 전화를 거는 AI 에이전트가 AI임을 숨기거나 반복·장시간 통화를 하면 상담사가 자율적으로 통화를 종료할 수 있게 하는 긴급 가이드라인 발표.
+    en: South Korean ministries issue an emergency guideline letting public agency call center staff end calls from AI agents that hide their AI identity or make repeated or prolonged calls, while barring personal-data disclosures that require identity verification.
+    glyph: { ko: "전화\n종료", en: "HANG\nUP" }
+    sources:
+      - *koreaCallGuide
 ko:
   kicker: 에이전트
   title: 기본 서비스가 된 에이전트
-  lede: Claude Duet은 대기자 명단을 없앴고 제미나이 에이전트는 한국을 포함한 네 나라에서 무료 배포를 시작했다. OpenAI는 음성으로 Mac을 조작하는 Skydive를 내놓았고, 한국에서는 모두의 AI가 개시됐다.
+  lede: Claude Duet은 대기자 명단을 없앴고 제미나이 에이전트는 한국을 포함한 네 나라에서 무료 배포를 시작했다. OpenAI는 음성으로 Mac을 조작하는 Skydive를 내놓았고, 한국에서는 모두의 AI 개시에 이어 AI 비서 대리 전화에 대응하는 공공기관 긴급 가이드라인이 나왔다.
 en:
   kicker: Agents
   title: Agents Become a Default Service
-  lede: Claude Duet dropped its waitlist, the Gemini agent began a free rollout in four countries, and OpenAI released Skydive for voice control of a Mac. South Korea launched a free national AI service.
+  lede: Claude Duet dropped its waitlist, the Gemini agent began a free rollout in four countries, and OpenAI released Skydive for voice control of a Mac. South Korea launched a free national AI service and issued an emergency guideline letting public call center staff end AI agent calls.
   glyph: AGENT

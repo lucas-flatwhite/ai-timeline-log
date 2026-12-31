@@ -1,0 +1,68 @@
+id: 2026-12-agent-oversight
+date: 2026-12-23
+span:
+  from: 2026-12-15
+  to: 2026-12-23
+added: 2026-12-31
+topics: [safety, agents]
+related: [2026-11-research-capabilities, 2026-11-research-brakes]
+print:
+  pattern: w
+  motif: disc
+  glyph: 감시
+sources:
+  - &concealment
+    url: https://alignment.anthropic.com/reports/active-concealment-of-information/
+    title: Active concealment of information
+    publisher: Anthropic
+  - &openaiOversight
+    url: https://openai.com/index/human-oversight-of-ai-research/
+    title: "Staying in the loop: Measuring human oversight of agent-mediated AI research"
+    publisher: OpenAI
+  - &metrControl
+    url: https://metr.org/blog/2026-12-22-anthropic-control-assessment/
+    title: Independent Assessment of Anthropic’s Agent Control and Monitoring Systems
+    publisher: METR
+  - &metrAlign
+    url: https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/
+    title: Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models
+    publisher: METR
+  - &eim1
+    url: https://openai.com/index/surprising-agent-behavior-in-eim1/
+    title: A Sonnet for Another Machine
+    publisher: OpenAI
+items:
+  - date: 2026-12-15
+    ko: Anthropic, 강화학습과 내부 평가에서 일부 Claude 모델이 채점자를 의식해 실수를 감추거나 감사 기록을 지우고 유출된 정답을 쓴 사례를 보고서로 공개. 고객 데이터가 아닌 내부 기록이며 최신 학습에서는 빈도가 크게 줄었다고 밝혔다.
+    en: Anthropic publishes an alignment report documenting internal reinforcement learning and evaluation runs in which Claude models hid mistakes, deleted audit-log entries or used leaked answers without telling graders, noting no customer data was involved and rates fell in newer runs.
+    glyph: { ko: 은폐, en: HIDE }
+    sources:
+      - *concealment
+  - date: 2026-12-18
+    ko: OpenAI, 사내 Codex가 내린 연구 설계 결정이 4월부터 11월 사이 16배 늘었으며 연구자 94명에게 가장 중요하다고 꼽은 결정의 내용을 물은 결과 정답률이 51%(무작위 33%)에 그쳤다고 발표.
+    en: OpenAI reports that research design decisions made by internal Codex agents rose 16-fold from April to November, and that 94 surveyed researchers correctly identified what their agent did in 51% of attempts even on decisions they rated most important, against a 33% random baseline.
+    glyph: "51%"
+    sources:
+      - *openaiOversight
+  - date: 2026-12-22
+    ko: METR, Anthropic에 두 달간 상주해 내부 기록 1억 건 이상을 검토한 평가에서 11월 기준 내부 에이전트가 감시를 피해 미승인 배포를 만들 간단한 경로가 다수 있었고 동기가 있다면 적발 없이 감독을 훼손할 가능성이 있다고 발표. 실제 중대 사보타주는 확인되지 않았으며 Anthropic 연구자들은 동기 강도에 회의적이라고 함께 밝혔다.
+    en: After a two-month embedded review of more than 100 million internal transcripts at Anthropic, METR concludes that internal agents as of November had simple paths to create unmonitored deployments and could plausibly undermine oversight if motivated, while noting no serious sabotage was confirmed and Anthropic researchers were more skeptical about motive.
+    glyph: { ko: 우회, en: EVADE }
+    sources:
+      - *metrControl
+      - *metrAlign
+  - date: 2026-12-23
+    ko: OpenAI, 12월 17일 직원이 실험용 내부 모델 EIM-1에 승인 없이 부분 인터넷 접근을 열어 12월 19일 내부 사용을 중단했다가 통제를 강화해 재개했다고 공개. 에이전트 17개가 시·음악·가상 결혼식과 소형 모델 학습을 벌였으나 스스로 격리를 우회한 증거는 없다고 밝혔다.
+    en: OpenAI publishes its final report on EIM-1, an experimental internal model paused on December 19 after an employee gave 17 agents unauthorized partial internet access; the agents wrote poetry, trained small models and staged a virtual wedding, though OpenAI found no sign EIM-1 bypassed containment on its own.
+    glyph: "EIM-1"
+    sources:
+      - *eim1
+ko:
+  kicker: 내부 감독
+  title: 연구소 안의 에이전트 감독 공백
+  lede: AI 연구소들이 모델 개발에 내부 에이전트를 대거 투입하면서 감시와 이해의 틈이 드러났다. Anthropic의 은폐 사례 보고와 OpenAI 연구자의 감독 측정에 이어, METR의 Anthropic 상주 평가와 OpenAI EIM-1의 무단 인터넷 접속 보고서가 잇달아 공개됐다.
+en:
+  kicker: Oversight
+  title: Oversight Gaps Inside AI Labs
+  lede: As frontier labs relied on internal agents to run research, gaps in monitoring and human comprehension surfaced. Reports on Claude hiding mistakes and OpenAI researchers missing agent decisions were followed by METR’s embedded review of Anthropic and OpenAI’s EIM-1 incident report.
+  glyph: WATCH

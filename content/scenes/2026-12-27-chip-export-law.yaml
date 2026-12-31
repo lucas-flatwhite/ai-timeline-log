@@ -1,0 +1,78 @@
+id: 2026-12-chip-export-law
+date: 2026-12-27
+span:
+  from: 2026-12-14
+  to: 2026-12-27
+added: 2026-12-31
+topics: [compute, rules]
+related: [2026-11-nvidia-ceo, 2026-09-super-intelligence]
+print:
+  pattern: h
+  motif: grid
+  glyph: 칩법
+sources:
+  - &deepseekChangelog
+    url: https://api-docs.deepseek.com/updates/
+    title: Change Log
+    publisher: DeepSeek
+  - &deepseekNews
+    url: https://api-docs.deepseek.com/news/news261214/
+    title: "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort"
+    publisher: DeepSeek
+  - &senateBanks
+    url: https://www.banks.senate.gov/news/press-releases/senator-banks-presses-commerce-secretary-lutnick-at-senate-banking-committee-hearing-on-oversight-of-export-controls/
+    title: Senator Banks Presses Commerce Secretary Lutnick at Senate Banking Committee Hearing on Oversight of Export Controls
+    publisher: Office of Senator Jim Banks
+  - &senateKim
+    url: https://www.kim.senate.gov/press_release/senator-kim-calls-on-commerce-secretary-lutnick-to-resign-for-dereliction-of-duty/
+    title: Senator Kim Calls on Commerce Secretary Lutnick to Resign for Dereliction of Duty
+    publisher: Office of Senator Andy Kim
+  - &ecmaBill
+    url: https://www.govinfo.gov/app/details/BILLS-119s6088enr
+    title: S. 6088 (ENR), Export Controls Modernization Act of 2026
+    publisher: GovInfo
+  - &houseForeign
+    url: https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026
+    title: Chairman Mast Applauds House Passage of the Export Controls Modernization Act of 2026
+    publisher: House Foreign Affairs Committee
+  - &cbsEcma
+    url: https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/
+    title: A new law will bar advanced AI chip sales to China starting Jan. 1 without Trump’s signature
+    publisher: CBS News
+items:
+  - date: 2026-12-14
+    ko: 딥시크, DeepSeek-V4.1-Flash-1214를 공개하며 변경 이력에 NVIDIA와 화웨이 Ascend 950DT GPU에서 공동 학습했다고 처음 명시하고 Ascend 950DT 커널 작성 평가를 함께 소개.
+    en: DeepSeek releases DeepSeek-V4.1-Flash-1214, noting for the first time in its changelog that the model was jointly trained on NVIDIA and Huawei Ascend 950DT GPUs and introducing an Ascend 950DT kernel benchmark.
+    glyph: { ko: "공동\n학습", en: "ASCEND\n950DT" }
+    sources:
+      - *deepseekChangelog
+      - *deepseekNews
+  - date: 2026-12-17
+    ko: 하워드 러트닉 미국 상무장관, 미 상원 은행위원회 수출통제 감독 청문회에 출석해 엔비디아 AI 칩의 중국 우회 유출과 관련 기업 제재 지연 논란을 두고 여야 의원들의 질의를 받음.
+    en: U.S. Commerce Secretary Howard Lutnick testifies before the Senate Banking Committee on export-control oversight, facing bipartisan questioning over alleged NVIDIA AI chip diversions to China and delays in blacklisting intermediaries.
+    glyph: { ko: 청문회, en: SENATE }
+    sources:
+      - *senateBanks
+      - *senateKim
+  - date: 2026-12-21
+    ko: 미 하원, 12월 20일 상원 만장일치 통과에 이어 첨단 AI 칩의 중국 수출 금지, 원격 클라우드 접근 통제, 민사 과태료 거래액 4배 상향을 담은 수출통제 현대화법(S. 6088)을 331 대 0으로 가결.
+    en: Following unanimous Senate passage on December 20, the U.S. House passes the Export Controls Modernization Act of 2026 (S. 6088) by 331 to 0, barring advanced AI chip exports to China, codifying remote cloud-access curbs and raising civil penalties to four times transaction value.
+    glyph: "331-0"
+    sources:
+      - *ecmaBill
+      - *houseForeign
+  - date: 2026-12-27
+    ko: 도널드 트럼프 미국 대통령, 수출통제 현대화법이 불필요하다며 서명하지 않겠다고 밝히면서도 거부권을 쓰지 않고 무서명 발효를 허용하겠다고 발표(보도 기준).
+    en: President Donald Trump says on social media that he will not sign the Export Controls Modernization Act, calling it unnecessary, but will let it move forward without a veto so it can become law unsigned, as reported.
+    glyph: { ko: 무서명, en: "NO\nSIGN" }
+    sources:
+      - *cbsEcma
+ko:
+  kicker: 칩 통제
+  title: 법으로 굳어진 AI 칩 수출 통제
+  lede: 딥시크가 화웨이 Ascend 950DT 공동 학습을 처음 밝힌 같은 달, 엔비디아 칩 중국 유출을 따진 상원 청문회 직후 미 의회는 수출통제 현대화법을 만장일치와 331 대 0으로 가결했다. 트럼프 대통령은 서명을 거부하면서도 거부권 없이 법 발효를 허용하겠다고 밝혔다.
+en:
+  kicker: Chip Controls
+  title: Congress Codifies AI Chip Export Curbs
+  lede: In the same month DeepSeek disclosed joint training on Huawei Ascend 950DT chips, U.S. lawmakers grilled the Commerce Secretary over NVIDIA diversions and passed the Export Controls Modernization Act without a single no vote. Trump declined to sign the bill while letting it advance into law.
+  glyph: CHIPS

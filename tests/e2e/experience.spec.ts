@@ -22,7 +22,7 @@ test.describe('reading view, discovery, permalinks and pins', () => {
     await page.locator('#details article.detail .dtopics a[data-topic="agents"]').first().click();
     await expect(page).toHaveURL(/view=read.*topic=agents|topic=agents.*view=read/);
     const visibleArticles = page.locator('#details article.detail:not(.year):visible');
-    expect(await visibleArticles.count()).toBe(15);
+    expect(await visibleArticles.count()).toBe(16);
 
     // Clear filter and switch reading view to chronological order (verifies real DOM order)
     await page.locator('#pickbar .pb-x').click();
@@ -76,7 +76,7 @@ test.describe('reading view, discovery, permalinks and pins', () => {
 
     await expect(page.locator('#pickbar')).toBeVisible();
     await expect(page.locator('#pickbar .pb-name')).toHaveText('DeepSeek');
-    expect(await page.locator('.wall .box.scene.on').count()).toBe(8);
+    expect(await page.locator('.wall .box.scene.on').count()).toBe(9);
     await expect(page.locator('nav.scrub')).toBeVisible();
 
     await page.goto('./ko/?era=2022-11');
