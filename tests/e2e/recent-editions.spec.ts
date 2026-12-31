@@ -176,15 +176,15 @@ test.describe('Tier 1: Feature Coverage', () => {
 
   test('TC-T1-08: detail view header displays date badges for added and updated scenes', async ({ page }) => {
     // Recently added scene
-    await ready(page, './ko/#2026-12-frontier-pacing');
+    await ready(page, './ko/#2026-12-ai-cyber-wave');
     const dlg = page.locator('#detail');
     await expect(dlg).toHaveAttribute('open', '');
     const metaAdded = page.locator('#detail .dbody p.meta');
     await expect(metaAdded).toContainText(/ · 추가 \d{4}\.\d{2}\.\d{2}/);
 
-    // Recently updated scene (korea-csat-devices has added: 2026-11-21 and updated: 2026-12-16)
+    // Recently updated scene (frontier-pacing has added: 2026-12-04 and updated: 2026-12-31)
     await page.locator('#detail .x').click();
-    await page.locator('a.box[href="#2026-11-korea-csat-devices"]').click();
+    await page.locator('a.box[href="#2026-12-frontier-pacing"]').click();
     await expect(dlg).toHaveAttribute('open', '');
     const metaUpdated = page.locator('#detail .dbody p.meta');
     await expect(metaUpdated).toContainText(/ · 보강 \d{4}\.\d{2}\.\d{2}/);
@@ -551,7 +551,7 @@ test.describe('Tier 4: Real-World Application Scenarios', () => {
     await expect(page.locator('#pickbar')).toBeVisible();
 
     // 6. Opens an updated scene and confirms enriched badge
-    await page.locator('a.box[href="#2026-11-korea-csat-devices"]').click();
+    await page.locator('a.box[href="#2026-12-frontier-pacing"]').click();
     const dlg = page.locator('#detail');
     await expect(dlg).toHaveAttribute('open', '');
     await expect(page.locator('#detail .dbody p.meta')).toContainText(/ · 보강 \d{4}\.\d{2}\.\d{2}/);

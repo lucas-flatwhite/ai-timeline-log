@@ -1,0 +1,58 @@
+id: 2026-12-consumer-ai-limits
+date: 2026-12-24
+span:
+  from: 2026-12-14
+  to: 2026-12-24
+added: 2026-12-31
+topics: [rules, society]
+related: [2026-10-training-controls, 2026-12-state-ai-lawsuits]
+print:
+  pattern: c
+  motif: fall
+  glyph: 제동
+sources:
+  - &cmaOrder
+    url: https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp
+    title: CMA orders Meta to allow rival AI agents access to WhatsApp
+    publisher: UK Competition and Markets Authority
+  - &ftcGoogle
+    url: https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law
+    title: FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children’s Privacy Law by Turning its Gemini Service on by Default for Children
+    publisher: Federal Trade Commission
+  - &dutchCourt
+    url: https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden
+    title: Verkoop Meta-bril in Nederland verboden
+    publisher: Rechtbank Amsterdam
+  - &dutchAppeal
+    url: https://www.taipeitimes.com/News/biz/archives/2026/12/26/2003870097
+    title: Meta to appeal Dutch sales ban on smart glasses
+    publisher: Taipei Times
+items:
+  - date: 2026-12-14
+    ko: 영국 경쟁시장청(CMA), Meta가 WhatsApp에서 자체 에이전트 Meta Muse를 노출하며 경쟁 에이전트를 막은 혐의를 조사하는 동안 영국 이용자에게 외부 AI 에이전트 접근을 종전 조건대로 유지하라는 임시조치를 명령.
+    en: While investigating whether Meta excluded rival AI agents from WhatsApp in favor of Meta Muse, the UK CMA imposes interim measures requiring Meta to keep WhatsApp open to third-party AI agents for UK users on prior terms.
+    glyph: { ko: "임시\n조치", en: "UK\nORDER" }
+    sources:
+      - *cmaOrder
+  - date: 2026-12-16
+    ko: 미국 연방거래위원회(FTC), 13세 미만 아동에게 Gemini와 검색 AI를 동의 없이 기본 활성화한 혐의와 관련해 Google과 아동 온라인 개인정보 보호법(COPPA) 사상 최대인 10억 달러 합의 명령안을 2 대 0으로 의결해 연방법원에 제출. 부모와 학교의 Google Search Web mode 선택권과 무단 수집 정보 삭제를 요구했다.
+    en: The U.S. FTC votes 2 to 0 to file a record $1 billion COPPA settlement order with Google over enabling Gemini by default for children under 13, requiring Google to let parents and schools choose Google Search Web mode without Gemini chat and delete unconsented child data, pending court approval.
+    glyph: "$1B"
+    sources:
+      - *ftcGoogle
+  - date: 2026-12-24
+    ko: 네덜란드 암스테르담 지방법원, 가처분 판결로 Meta의 카메라 탑재 AI 안경의 네덜란드 내 판매를 즉시 금지하고 네덜란드 거주자 촬영 영상의 AI 모델 학습 등 개인정보 처리를 금지. Meta는 항소 의사를 밝혔다(보도 기준).
+    en: The Amsterdam District Court issues interim rulings immediately barring Meta from selling its camera-equipped AI glasses in the Netherlands and prohibiting it from processing recordings of Dutch residents for AI training. Meta says it intends to appeal, as reported.
+    glyph: { ko: "판매\n금지", en: "DUTCH\nBAN" }
+    sources:
+      - *dutchCourt
+      - *dutchAppeal
+ko:
+  kicker: 소비자 규제
+  title: 소비자 AI에 걸린 동의와 판매 제동
+  lede: 일상 서비스와 기기에 AI가 기본 탑재되면서 규제기관과 법원의 직접 제동이 잇달았다. 영국의 WhatsApp 외부 에이전트 유지 임시조치, 미국 FTC의 Google 아동 개인정보 10억 달러 합의, 네덜란드 법원의 Meta AI 안경 판매·학습 금지가 열흘 사이에 나왔다.
+en:
+  kicker: Consumer Rules
+  title: Regulators Curb Default AI and Smart Glasses
+  lede: As AI became a default layer in everyday apps and hardware, regulators and courts intervened directly. Within ten days, the UK ordered WhatsApp kept open to rival agents, the U.S. FTC reached a record $1 billion COPPA settlement with Google, and a Dutch court banned Meta’s AI glasses.
+  glyph: LIMIT

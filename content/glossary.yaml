@@ -468,3 +468,39 @@
 - { ko: "NGINX", en: "NGINX", source: "https://openai.com/index/dynamic-weird-machine-programming/" }
 - { ko: "GPT-6 Cyber", en: "GPT-6 Cyber", source: "https://openai.com/index/dynamic-weird-machine-programming/" }
 - { ko: "고등교육법", en: "Higher Education Act", source: "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108067&lev=0&m=0204" }
+- { ko: "수출통제 현대화법", en: "Export Controls Modernization Act of 2026", source: "https://www.govinfo.gov/app/details/BILLS-119s6088enr" }
+- { ko: "하워드 러트닉", en: "Howard Lutnick", source: "https://www.banks.senate.gov/news/press-releases/this-morning-sen-banks-to-question-secretary-lutnick-at-senate-banking-hearing/" }
+- { ko: "DeepSeek-V4.1-Flash-1214", en: "DeepSeek-V4.1-Flash-1214", source: "https://api-docs.deepseek.com/updates/" }
+- { ko: "Ascend 950DT", en: "Ascend 950DT", source: "https://api-docs.deepseek.com/updates/" }
+- { ko: "Gemini Titanium", en: "Gemini Titanium", source: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" }
+- { ko: "Fairwind Beacon", en: "Fairwind Beacon", source: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" }
+- { ko: "GPT-6.2 Cyber", en: "GPT-6.2 Cyber", source: "https://openai.com/index/introducing-gpt-6-2-cyber/" }
+- { ko: "Daybreak", en: "Daybreak", source: "https://openai.com/index/introducing-gpt-6-2-cyber/" }
+- { ko: "Zero Energy", en: "Zero Energy", source: "https://openai.com/index/introducing-gpt-6-2-cyber/" }
+- { ko: "Gemini 4 Hydrogen", en: "Gemini 4 Hydrogen", source: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" }
+- { ko: "Gemini 4 Neon", en: "Gemini 4 Neon", source: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" }
+- { ko: "EIM-1", en: "EIM-1", source: "https://openai.com/index/surprising-agent-behavior-in-eim1/" }
+- { ko: "Claude Opus 5.6", en: "Claude Opus 5.6", source: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" }
+- { ko: "Claude Sonnet 5.6", en: "Claude Sonnet 5.6", source: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" }
+- { ko: "아동 온라인 개인정보 보호법(COPPA)", en: "Children’s Online Privacy Protection Act (COPPA)", source: "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law" }
+- { ko: "Google Search Web mode", en: "Google Search Web mode", source: "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law" }
+- { ko: "Meta Muse", en: "Meta Muse", source: "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk" }
+- { ko: "GPT-6.3 Astra", en: "GPT-6.3 Astra", source: "https://openai.com/index/introducing-gpt-6-3-astra/" }
+- { ko: "GPT-Ada", en: "GPT-Ada", source: "https://deploymentsafety.openai.com/gpt-ada" }
+- { ko: "Gemini Helium", en: "Gemini Helium", source: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" }
+- { ko: "Muse Glimmer", en: "Muse Glimmer", source: "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model" }
+- { ko: "Muse Ember", en: "Muse Ember", source: "https://research.meta.ai/blog/muse-ember" }
+- { ko: "Muse Ember 1.1", en: "Muse Ember 1.1", source: "https://research.meta.ai/blog/muse-ember-1-1" }
+- { ko: "Muse Glimmer 1.5", en: "Muse Glimmer 1.5", source: "https://research.meta.ai/blog/muse-glimmer-1-5" }
+- { ko: "Amazon Nova", en: "Amazon Nova", source: "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-intelligence-bedrock-aws" }
+- { ko: "Amazon Nova 2", en: "Amazon Nova 2", source: "https://www.aboutamazon.com/news/aws/aws-agentic-ai-amazon-bedrock-nova-models" }
+- { ko: "Nemotron 3.5 Super", en: "Nemotron 3.5 Super", source: "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/" }
+- { ko: "Nemotron 3.5 Lightning", en: "Nemotron 3.5 Lightning", source: "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/" }
+- { ko: "Qwen4-Max", en: "Qwen4-Max", source: "https://qwen.ai/" }
+- { ko: "Qwen4-35B-A3B", en: "Qwen4-35B-A3B", source: "https://huggingface.co/Qwen/Qwen4-35B-A3B" }
+- { ko: "Kimi K3.2 Flash", en: "Kimi K3.2 Flash", source: "https://www.kimi.com/en/blog/kimi-k3-2-flash" }
+- { ko: "GLM-5.4", en: "GLM-5.4", source: "https://z.ai/blog/glm-5.4" }
+- { ko: "MiniMax-M3.1 Flash", en: "MiniMax-M3.1 Flash", source: "https://platform.minimax.io/docs/release-notes/models" }
+- { ko: "MiniMax-M4", en: "MiniMax-M4", source: "https://github.com/MiniMax-AI/MiniMax-M4" }
+- { ko: "Mistral 5 Nano", en: "Mistral 5 Nano", source: "https://mistral.ai/news/mistral-5/" }
+- { ko: "Mistral 5 Flash", en: "Mistral 5 Flash", source: "https://mistral.ai/news/mistral-5/" }

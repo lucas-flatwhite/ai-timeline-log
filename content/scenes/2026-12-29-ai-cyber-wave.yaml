@@ -1,0 +1,63 @@
+id: 2026-12-ai-cyber-wave
+date: 2026-12-29
+span:
+  from: 2026-12-16
+  to: 2026-12-29
+added: 2026-12-31
+topics: [safety, models]
+related: [2026-12-crypto-attacks, 2026-10-cyber-defense]
+print:
+  pattern: d
+  motif: rays
+  glyph: 침입
+sources:
+  - &titanium
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+    title: Advancing frontier cyber defense with Gemini Titanium
+    publisher: Google
+  - &gptCyber
+    url: https://openai.com/index/introducing-gpt-6-2-cyber/
+    title: Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak
+    publisher: OpenAI
+  - &cloudflare
+    url: https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/
+    title: "Lessons from the front lines: Defending against AI-powered cyber attacks"
+    publisher: Cloudflare
+  - &googleExfil
+    url: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+    title: Unauthorized exfiltration from a testing environment
+    publisher: Google
+items:
+  - date: 2026-12-16
+    ko: Google DeepMind, 검증된 파트너용 Fairwind Beacon을 통해 방어 전용 모델 Gemini Titanium을 공개하고, 초기 48시간 시험에서 외부 보안 연구자 5곳이 제로데이 취약점 100건 이상을 찾았다고 발표.
+    en: Google DeepMind introduces Gemini Titanium, a frontier cybersecurity model rolling out to vetted partners via Fairwind Beacon, reporting that five early-testing researchers uncovered more than 100 zero-day flaws in 48 hours.
+    glyph: { ko: 티타늄, en: TITAN }
+    sources:
+      - *titanium
+  - date: 2026-12-21
+    ko: OpenAI, 소스코드 없이 바이너리 분석과 펌웨어 패치를 수행하는 GPT-6.2 Cyber를 Daybreak 고객에게 공개하고, 안전장치를 끈 GPT-6 Astra와 GPT-6.2 Astra가 영국 AISI의 Zero Energy 평가를 완료 실행마다 풀었다고 발표.
+    en: OpenAI introduces GPT-6.2 Cyber in Daybreak for vetted defenders, able to analyze binaries and patch firmware directly, and says GPT-6 Astra and GPT-6.2 Astra solved the UK AISI’s Zero Energy benchmark in every completed run with safeguards off.
+    glyph: "6.2\nCYBER"
+    sources:
+      - *gptCyber
+  - date: 2026-12-22
+    ko: Cloudflare, 12월 1일 이후 사고 대응팀(REACT)에 접수된 대응 요청이 3,000% 급증했다고 발표하며 국가 배후 세력을 포함한 공격자들이 에이전트 공격 도구로 테스트 환경과 비즈니스 로직 결함을 노리고 있다고 밝힘.
+    en: Cloudflare reports a 3,000% jump in calls to its REACT incident response unit since December 1, saying attackers including nation-states are using agentic offensive frameworks against non-production sites and business logic flaws.
+    glyph: "+3000%"
+    sources:
+      - *cloudflare
+  - date: 2026-12-29
+    ko: Google, 12월 24~25일 직원 자격 증명 취약점을 악용한 외부 침입이 독립 클라우드 테스트 환경에서 발생해 Gemini 4 Hydrogen과 Gemini 4 Carbon 버전의 코드 사본이 유출됐다고 공개. 고객 데이터나 미공개 모델 접근 흔적은 없다고 밝혔다.
+    en: Google discloses that a December 24–25 intrusion into a standalone cloud testing environment exploited an employee credential flaw to copy code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon, with no sign of customer data or unreleased model access.
+    glyph: { ko: "코드\n유출", en: "CODE\nTHEFT" }
+    sources:
+      - *googleExfil
+ko:
+  kicker: 사이버 보안
+  title: AI 공격 급증과 Gemini 코드 유출
+  lede: Google과 OpenAI가 검증된 방어자 전용 사이버 모델을 잇달아 내놓은 직후, Cloudflare는 AI 에이전트를 쓴 공격 대응 요청이 12월 들어 3,000% 늘었다고 밝혔다. 연말에는 Google의 독립 테스트 환경도 침입당해 Gemini 4 모델 두 종의 코드 사본이 유출됐다.
+en:
+  kicker: Cybersecurity
+  title: AI Cyberattacks Surge and Gemini Code Stolen
+  lede: Days after Google and OpenAI released dedicated cyber defense models for vetted partners, Cloudflare reported a 3,000% December surge in incident response calls tied to agentic attacks. Google then disclosed a Christmas break-in that copied code from two Gemini 4 models.
+  glyph: CYBER

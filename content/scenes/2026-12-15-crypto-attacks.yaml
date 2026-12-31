@@ -3,10 +3,11 @@ date: 2026-12-15
 order: 2
 span:
   from: 2026-12-05
-  to: 2026-12-15
+  to: 2026-12-27
 added: 2026-12-16
+updated: 2026-12-31
 topics: [safety, science]
-related: [2026-12-pqc-transition]
+related: [2026-12-pqc-transition, 2026-12-ai-cyber-wave]
 print:
   pattern: d
   motif: grid
@@ -28,6 +29,14 @@ sources:
     url: https://openai.com/index/dynamic-weird-machine-programming/
     title: Dynamic Weird Machine Programming
     publisher: OpenAI
+  - &openaiCryptoGuard
+    url: https://openai.com/index/introducing-gpt-6-2-cyber/
+    title: Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak
+    publisher: OpenAI
+  - &deepmindCryptoGuard
+    url: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
+    title: Dedicated cryptanalysis safeguards for Gemini
+    publisher: Google DeepMind
 items:
   - date: 2026-12-05
     ko: Anthropic과 OpenAI, 미공개 모델을 시험하던 연구자들이 인터넷 암호 일부의 수학적 약점을 각각 발견했다고 공동 발표. NIST의 양자 내성 표준에는 영향이 없고 즉각적인 위협은 아니라고 밝혔다.
@@ -48,12 +57,19 @@ items:
     glyph: { ko: 악용, en: EXPLOIT }
     sources:
       - *cyber
+  - date: 2026-12-27
+    ko: OpenAI가 12월 21일 모델 전반에 암호해독 방지 장치를 넣겠다고 밝힌 데 이어, Google DeepMind는 12월 27일 금지 이용 정책을 고치고 Gemini 4 Carbon과 Gemini 4 Neon에 전용 암호해독 방지 장치를 배포하기 시작.
+    en: After OpenAI adds cryptanalysis safeguards across its models on December 21, Google DeepMind updates its prohibited use policy on December 27 and begins rolling out dedicated cryptanalysis safeguards on Gemini 4 Carbon and Gemini 4 Neon.
+    glyph: { ko: 방어, en: GUARD }
+    sources:
+      - *deepmindCryptoGuard
+      - *openaiCryptoGuard
 ko:
   kicker: 안전
   title: 암호 공격을 금지한 Anthropic
-  lede: Anthropic과 OpenAI가 암호 약점을 밝힌 뒤 Anthropic은 Claude로 암호 공격을 개발하는 일을 금지했다. OpenAI는 실행 중인 표적에 맞춰 악용 코드를 바꾸는 모델 시험을 공개했다.
+  lede: Anthropic과 OpenAI가 암호 약점을 밝힌 뒤 Anthropic은 Claude로 암호 공격을 개발하는 일을 금지했다. OpenAI가 동적 악용 시험에 이어 암호해독 방지 장치를 도입했고, Google DeepMind도 Gemini에 전용 방지 장치를 적용했다.
 en:
   kicker: Safety
   title: Anthropic Bans Crypto Attacks
-  lede: Anthropic banned Claude from developing cryptographic attacks after it and OpenAI disclosed cryptography weaknesses. OpenAI then showed a model adapting an exploit to a live target.
+  lede: Anthropic banned Claude from developing cryptographic attacks after it and OpenAI disclosed cryptography weaknesses. OpenAI showed adaptive exploit testing and added cryptanalysis safeguards, and Google DeepMind followed on Gemini.
   glyph: CRYPTO
